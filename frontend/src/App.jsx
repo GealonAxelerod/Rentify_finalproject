@@ -51,6 +51,7 @@ import Reports from './pages/Reports'
 import Complaints from './pages/Complaints'
 import Settings from './pages/Settings'
 import AdminStub from './pages/AdminStub'
+import Customers from './pages/Customers'
 import ActiveTracking from './pages/ActiveTracking'
 import CategoriesSearch from './pages/CategoriesSearch'
 
@@ -521,7 +522,7 @@ export default function App() {
         <Route path="listings" element={<Rentals />} />
         <Route path="listings/new" element={<AdminStub title="Add New Item" />} />
         <Route path="categories" element={<CategoriesSearch />} />
-        <Route path="customers" element={<AdminStub title="Customers" />} />
+        <Route path="customers" element={<Customers />} />
         <Route path="owners" element={<AdminStub title="Owners" />} />
         {/* Business */}
         <Route path="earnings" element={<AdminStub title="Earnings & Payments" />} />
