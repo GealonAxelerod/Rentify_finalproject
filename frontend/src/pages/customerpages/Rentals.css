@@ -1,0 +1,203 @@
+
+/* Add Listing and Review panels */
+
+.rentals-form-panel,
+.rentals-review-panel {
+  background: #ffffff;
+  padding: 24px;
+  margin-bottom: 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  max-width: 520px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.rentals-form-panel h2,
+.rentals-review-panel h2 {
+  color: #172b4d;
+  font-size: 20px;
+  margin: 0 0 20px;
+}
+
+.rentals-form-panel form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rentals-form-panel label {
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.rentals-form-panel input,
+.rentals-form-panel select {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font-size: 14px;
+  color: #172b4d;
+  background: #ffffff;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.rentals-form-panel input:focus,
+.rentals-form-panel select:focus {
+  border-color: #2863eb;
+  box-shadow: 0 0 0 3px rgba(40, 99, 235, 0.12);
+}
+
+.rentals-form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.rentals-form-actions button,
+.rentals-review-actions button {
+  padding: 10px 16px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.rentals-cancel-btn {
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+}
+
+.rentals-review-panel p {
+  color: #475569;
+  font-size: 14px;
+  margin: 12px 0;
+}
+
+.rentals-review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+/* Modal overlay */
+
+.rentals-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+/* Modal form */
+
+.rentals-modal-overlay .rentals-form-panel {
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  margin: 0;
+  box-sizing: border-box;
+}
+/* Review modal */
+
+.rentals-modal-overlay .rentals-review-panel {
+  width: 100%;
+  max-width: 480px;
+  margin: 0;
+  box-sizing: border-box;
+}
+/* Approve button */
+
+.rentals-approve-btn {
+  background-color: #2863eb !important;
+  color: #ffffff !important;
+  border: 1px solid #2863eb !important;
+  padding: 10px 16px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rentals-approve-btn:hover {
+  background-color: #1d4ed8 !important;
+  border-color: #1d4ed8 !important;
+}
+/* Reject button */
+
+.rentals-reject-btn {
+  background-color: #dc2626 !important;
+  color: #ffffff !important;
+  border: 1px solid #dc2626 !important;
+  padding: 10px 16px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rentals-reject-btn:hover {
+  background-color: #b91c1c !important;
+  border-color: #b91c1c !important;
+}
+/* Close button */
+
+.rentals-close-btn {
+  background-color: #e2e8f0 !important;
+  color: #1e293b !important;
+  border: 1px solid #cbd5e1 !important;
+  padding: 10px 16px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rentals-close-btn:hover {
+  background-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+/* Save Listing button */
+
+.rentals-save-btn {
+  background-color: #2863eb !important;
+  color: #ffffff !important;
+  border: 1px solid #2863eb !important;
+  padding: 10px 16px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rentals-save-btn:hover {
+  background-color: #1d4ed8 !important;
+  border-color: #1d4ed8 !important;
+}
+
+/* Cancel button */
+
+.rentals-cancel-btn {
+  background-color: #e2e8f0 !important;
+  color: #1e293b !important;
+  border: 1px solid #cbd5e1 !important;
+  padding: 10px 16px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rentals-cancel-btn:hover {
+  background-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}

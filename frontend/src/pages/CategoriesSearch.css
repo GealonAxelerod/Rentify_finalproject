@@ -378,3 +378,40 @@
     padding: 20px;
   }
 }
+
+/* FIX TEXT COLORS ON WHITE CARDS */
+
+
+/* IMPROVED TEXT READABILITY */
+
+.cs-summary-card p {
+  color: #475569;
+  font-size: 13px;
+}
+
+.cs-summary-card h2 {
+  color: #0F172A;
+  font-size: 24px;
+}
+
+.cs-content-header h2 {
+  color: #0F172A;
+  font-size: 17px;
+}
+
+.cs-category-card h3 {
+  color: #0F172A;
+  font-size: 15px;
+}
+
+.cs-category-card > p {
+  color: #475569;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.cs-category-footer {
+  color: #475569;
+  font-size: 12px;
+}
+
