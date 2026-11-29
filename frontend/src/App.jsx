@@ -64,6 +64,7 @@ const RentalsLazy = lazy(() => import(/* webpackChunkName: "chunk.rentals" */ '.
 const BookingsLazy = lazy(() => import(/* webpackChunkName: "chunk.bookings" */ './pages/customerpages/Bookings'))
 const ReportsLazy = lazy(() => import(/* webpackChunkName: "chunk.reports" */ './pages/customerpages/Reports'))
 const ComplaintsLazy = lazy(() => import(/* webpackChunkName: "chunk.complaints" */ './pages/customerpages/Complaints'))
+const AdminProfileLazy = lazy(() => import(/* webpackChunkName: "chunk.admin-profile" */ './pages/adminpages/AdminProfile'))
 const SettingsLazy = lazy(() => import(/* webpackChunkName: "chunk.settings" */ './pages/customerpages/Settings'))
 
 const PUBLIC_ROUTES = ['/login', '/register', '/landing']
@@ -264,6 +265,7 @@ export default function App() {
         <Route path="bookings" element={<Bookings />} />
         <Route path="reports" element={<Reports />} />
         <Route path="complaints" element={<Complaints />} />
+        <Route path="profile" element={<AdminProfileLazy />} />
         <Route path="settings" element={<Settings />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />

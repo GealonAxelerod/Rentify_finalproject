@@ -114,10 +114,14 @@ export default function AdminLayout() {
             {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
           </button>
 
-          <div className="admin-header-user">
+          <button
+            className="admin-header-user"
+            onClick={() => navigate('/admin/profile')}
+            aria-label="Open admin profile"
+          >
             <span className="admin-header-avatar">{admin.avatar}</span>
             <span className="admin-header-username">{admin.name}</span>
-          </div>
+          </button>
 
           {/* Hamburger button + dropdown */}
           <div className="admin-hamburger-wrap" ref={hamburgerRef}>

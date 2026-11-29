@@ -28,7 +28,22 @@ export default function AdminStub({ title = 'Coming Soon' }) {
       <button
         className="btn-outline"
         onClick={() => navigate('/admin')}
-        style={{ display: 'inline-flex', alignItems: 'center', gap: 8, marginTop: 4 }}
+        style={{
+          width: 'auto',
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: 8,
+          padding: '10px 20px',
+          borderRadius: 999,
+          fontSize: 14,
+          background: 'var(--surface-1)',
+          color: 'var(--ink-2)',
+          border: '1.5px solid var(--line-1)',
+          cursor: 'pointer',
+          transition: 'all 0.15s',
+        }}
+        onMouseEnter={e => { e.currentTarget.style.borderColor = 'var(--accent-line)'; e.currentTarget.style.color = 'var(--accent)'; e.currentTarget.style.transform = 'translateY(-1px)'; }}
+        onMouseLeave={e => { e.currentTarget.style.borderColor = ''; e.currentTarget.style.color = ''; e.currentTarget.style.transform = ''; }}
       >
         <ArrowLeft size={16} /> Back to Dashboard
       </button>

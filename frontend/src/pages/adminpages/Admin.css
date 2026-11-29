@@ -190,6 +190,16 @@
   display: flex;
   align-items: center;
   gap: 9px;
+  /* Rendered as a <button> linking to /admin/profile — reset native button chrome */
+  padding: 4px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 999px;
+  transition: background 0.15s;
+}
+.admin-header-user:hover {
+  background: var(--surface-2);
 }
 
 .admin-header-avatar {
