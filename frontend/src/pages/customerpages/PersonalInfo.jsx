@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { ChevronLeft, User, Mail, MapPin, Camera, CheckCircle, X } from 'lucide-react';
-import { useApp } from '../contexts/AppContext';
+import { useApp } from '../../contexts/AppContext';
 
 export default function PersonalInfo() {
   const navigate = useNavigate();

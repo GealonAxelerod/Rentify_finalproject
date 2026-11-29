@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Search, TrendingUp } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import ItemCard from '../components/ItemCard';
-import { categories } from '../data/mockData';
-import { useApp } from '../contexts/AppContext';
+import ItemCard from '../../components/ItemCard';
+import { categories } from '../../data/mockData';
+import { useApp } from '../../contexts/AppContext';
 
 export default function Home() {
   const navigate = useNavigate();

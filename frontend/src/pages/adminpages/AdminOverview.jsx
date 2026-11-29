@@ -24,7 +24,7 @@ import {
   Wind,
   Navigation,
 } from 'lucide-react'
-import { useAdmin } from '../contexts/AdminContext'
+import { useAdmin } from '../../contexts/AdminContext'
 import './AdminOverview.css'
 
 // ─── Mock Data ──────────────────────────────────────────────

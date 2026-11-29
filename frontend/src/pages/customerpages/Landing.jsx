@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { ArrowDown, ArrowRight, ArrowUpRight, BadgeCheck, Camera, ChevronRight, Clock3, Heart, MapPin, Menu, Search, ShieldCheck, Sparkles, Star, Truck, X } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { useApp } from '../contexts/AppContext';
-import RentalAssistant from '../components/RentalAssistant';
-import RentifyLogo from '../components/RentifyLogo';
+import { useApp } from '../../contexts/AppContext';
+import RentalAssistant from '../../components/RentalAssistant';
+import RentifyLogo from '../../components/RentifyLogo';
 import './Landing.css';
 
 const categories = [

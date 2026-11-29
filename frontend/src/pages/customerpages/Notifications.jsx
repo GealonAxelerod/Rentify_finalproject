@@ -1,7 +1,7 @@
 import { Bell, Trash2, XCircle } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useState } from 'react';
-import { useApp } from '../contexts/AppContext';
+import { useApp } from '../../contexts/AppContext';
 
 export default function Notifications() {
   const navigate = useNavigate();

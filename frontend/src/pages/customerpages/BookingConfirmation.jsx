@@ -1,7 +1,7 @@
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
-import { mockItems } from '../data/mockData';
+import { mockItems } from '../../data/mockData';
 import { Star, MapPin } from 'lucide-react';
-import { useApp } from '../contexts/AppContext';
+import { useApp } from '../../contexts/AppContext';
 
 export default function BookingConfirmation() {
   const { id } = useParams();

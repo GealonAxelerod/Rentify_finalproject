@@ -1,7 +1,7 @@
 import { Heart } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import ItemCard from '../components/ItemCard';
-import { useApp } from '../contexts/AppContext';
+import ItemCard from '../../components/ItemCard';
+import { useApp } from '../../contexts/AppContext';
 
 export default function Favorites() {
   const navigate = useNavigate();

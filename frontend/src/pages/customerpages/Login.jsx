@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { Eye, EyeOff, LockKeyhole, LogIn, Mail } from 'lucide-react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { useApp } from '../contexts/AppContext'
-import AuthLayout from '../components/AuthLayout'
+import { useApp } from '../../contexts/AppContext'
+import AuthLayout from '../../components/AuthLayout'
 
 export default function Login() {
   const location = useLocation()

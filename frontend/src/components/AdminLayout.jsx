@@ -21,7 +21,7 @@ import {
 } from 'lucide-react'
 import { useAdmin } from '../contexts/AdminContext'
 import { useApp } from '../contexts/AppContext'
-import '../pages/Admin.css'
+import '../pages/adminpages/Admin.css'
 import RentifyLogo from './RentifyLogo'
 
 // ── Sidebar navigation (Customers, Owners, Account & Settings removed) ──

@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { Eye, EyeOff, LockKeyhole, Mail, UserRound, UserPlus } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
-import { useApp } from '../contexts/AppContext'
-import AuthLayout from '../components/AuthLayout'
+import { useApp } from '../../contexts/AppContext'
+import AuthLayout from '../../components/AuthLayout'
 
 export default function Register() {
   const navigate = useNavigate()

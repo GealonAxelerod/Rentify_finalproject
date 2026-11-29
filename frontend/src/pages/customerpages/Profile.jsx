@@ -1,7 +1,7 @@
 import { useRef, useState, useMemo } from 'react';
 import { Camera, User, Mail, MapPin, Calendar, Edit2, Shield, Bell, LogOut, Trash2, LayoutDashboard, Check } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { useApp } from '../contexts/AppContext';
+import { useApp } from '../../contexts/AppContext';
 
 export default function Profile() {
   const navigate = useNavigate();

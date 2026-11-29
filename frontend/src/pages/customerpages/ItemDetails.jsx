@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { ChevronLeft, Heart, Share2, MapPin, Star, ArrowRight, ShoppingCart, Check } from 'lucide-react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { mockItems } from '../data/mockData';
-import { useApp } from '../contexts/AppContext';
-import ShareSheet from '../components/ShareSheet';
+import { mockItems } from '../../data/mockData';
+import { useApp } from '../../contexts/AppContext';
+import ShareSheet from '../../components/ShareSheet';
 
 export default function ItemDetails() {
   const { id } = useParams();

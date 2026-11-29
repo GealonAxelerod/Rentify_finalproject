@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { SlidersHorizontal, Search as SearchIcon } from 'lucide-react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import ItemCard from '../components/ItemCard';
-import { categories } from '../data/mockData';
-import { useApp } from '../contexts/AppContext';
+import ItemCard from '../../components/ItemCard';
+import { categories } from '../../data/mockData';
+import { useApp } from '../../contexts/AppContext';
 
 export default function Search() {
   const navigate = useNavigate();

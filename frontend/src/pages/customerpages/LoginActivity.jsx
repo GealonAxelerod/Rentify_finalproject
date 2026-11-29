@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ChevronLeft, Monitor, Smartphone, ShieldCheck, Laptop, Globe, CheckCircle } from 'lucide-react';
-import { useApp } from '../contexts/AppContext';
+import { useApp } from '../../contexts/AppContext';
 
 const sessions = [
   { id: 1, device: 'Current session', icon: Monitor, os: 'Windows 11 · Chrome 126', location: 'Berlin, Germany', ip: '88.214.6.12', last: 'Now', current: true },

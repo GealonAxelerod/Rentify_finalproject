@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { ChevronLeft, CalendarDays, Smartphone, Wallet, Truck } from 'lucide-react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { mockItems } from '../data/mockData';
-import { useApp } from '../contexts/AppContext';
-import { apiFetch } from '../lib/api';
+import { mockItems } from '../../data/mockData';
+import { useApp } from '../../contexts/AppContext';
+import { apiFetch } from '../../lib/api';
 
 // ── Shared payment logic (used by Reserve and multi-item Checkout) ──
 export const PAYMENT_METHODS = [

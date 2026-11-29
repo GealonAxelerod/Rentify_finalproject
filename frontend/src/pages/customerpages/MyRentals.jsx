@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Clock, CheckCircle, XCircle, CalendarDays, RefreshCw, FileText, X } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { useApp } from '../contexts/AppContext';
+import { useApp } from '../../contexts/AppContext';
 
 const tabs = [
   { id: 'active', label: 'Active', icon: Clock },

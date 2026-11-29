@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { Calendar, Clock, AlertCircle, CheckCircle, XCircle, Loader2, ChevronLeft, CreditCard, Smartphone, Wallet, Truck } from 'lucide-react';
-import { mockItems } from '../data/mockData';
-import { useApp } from '../contexts/AppContext';
+import { mockItems } from '../../data/mockData';
+import { useApp } from '../../contexts/AppContext';
 
 export default function ExtendRental() {
   const { id } = useParams();

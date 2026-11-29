@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { LocateFixed, MapPin, Search } from 'lucide-react'
-import ItemCard from '../components/ItemCard'
-import { apiFetch } from '../lib/api'
+import ItemCard from '../../components/ItemCard'
+import { apiFetch } from '../../lib/api'
 import './Nearby.css'
 
 export default function Nearby() {

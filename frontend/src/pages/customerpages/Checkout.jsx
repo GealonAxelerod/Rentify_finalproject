@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ShoppingCart, CalendarDays, Smartphone, Wallet, Truck, Trash2, ArrowRight } from 'lucide-react';
-import { useApp } from '../contexts/AppContext';
-import { apiFetch } from '../lib/api';
+import { useApp } from '../../contexts/AppContext';
+import { apiFetch } from '../../lib/api';
 import {
   PAYMENT_METHODS,
   getPaymentDetailsForSubtotal,

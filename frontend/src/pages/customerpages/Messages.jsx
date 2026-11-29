@@ -1,5 +1,5 @@
 import { MessageCircle, Paperclip } from 'lucide-react';
-import { mockMessages, mockUsers } from '../data/mockData';
+import { mockMessages, mockUsers } from '../../data/mockData';
 import { useState, useRef } from 'react';
 
 const ChatView = ({ conversation, onBack, onClearUnread }) => {

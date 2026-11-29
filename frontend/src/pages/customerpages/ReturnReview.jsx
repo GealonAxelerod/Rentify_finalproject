@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { Star, Camera, Send, ChevronLeft, CheckCircle, Image, Smile, Meh, Frown, XCircle } from 'lucide-react';
-import { mockItems } from '../data/mockData';
-import { useApp } from '../contexts/AppContext';
+import { mockItems } from '../../data/mockData';
+import { useApp } from '../../contexts/AppContext';
 
 export default function ReturnReview() {
   const { id } = useParams();

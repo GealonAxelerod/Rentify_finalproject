@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { Eye, EyeOff, LockKeyhole } from 'lucide-react'
 import { Link, useSearchParams } from 'react-router-dom'
-import AuthLayout from '../components/AuthLayout'
-import { apiFetch } from '../lib/api'
+import AuthLayout from '../../components/AuthLayout'
+import { apiFetch } from '../../lib/api'
 
 export default function ResetPassword() {
   const [searchParams] = useSearchParams()

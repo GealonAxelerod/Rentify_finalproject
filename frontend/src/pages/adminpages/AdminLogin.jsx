@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { Eye, EyeOff, LockKeyhole, Mail, ShieldCheck } from 'lucide-react'
 import { Link, Navigate } from 'react-router-dom'
-import { useAdmin } from '../contexts/AdminContext'
-import RentifyLogo from '../components/RentifyLogo'
+import { useAdmin } from '../../contexts/AdminContext'
+import RentifyLogo from '../../components/RentifyLogo'
 import './Admin.css'
 
 export default function AdminLogin() {

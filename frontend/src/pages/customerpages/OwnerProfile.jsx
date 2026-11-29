@@ -1,8 +1,8 @@
 import { useState, useMemo } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { MapPin, Star, MessageSquare, Share2, Camera, Heart, ShieldCheck, Users, ChevronLeft, Phone, Mail, Clock } from 'lucide-react';
-import { mockItems } from '../data/mockData';
-import { useApp } from '../contexts/AppContext';
+import { mockItems } from '../../data/mockData';
+import { useApp } from '../../contexts/AppContext';
 
 export default function OwnerProfile() {
   const { id } = useParams();
