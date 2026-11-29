@@ -113,7 +113,7 @@ export default function Home() {
             <h2 style={{ fontSize: 17, fontWeight: 700, color: 'var(--ink-1)' }}>Featured Items</h2>
             <button onClick={() => navigate('/nearby')} style={{ fontSize: 13, color: 'var(--accent)', fontWeight: 600, padding: '4px 0' }}>Find nearby →</button>
           </div>
-          <div style={{ display: 'flex', gap: 12, overflowX: 'auto', scrollbarWidth: 'none', paddingBottom: 4 }}>
+          <div style={{ display: 'flex', gap: 12, overflowX: 'auto', scrollbarWidth: 'none', paddingBottom: 8, paddingTop: 6, paddingLeft: 2, paddingRight: 2 }}>
             {featured.map(item => (
               <div key={item.id} style={{ minWidth: 195, flexShrink: 0 }}>
                 <ItemCard item={item} />
