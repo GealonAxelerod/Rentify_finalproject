@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+﻿import { useRef, useState } from 'react';
 import { Camera, User, Mail, MapPin, Calendar, Edit2, Shield, Bell, LogOut, Trash2, LayoutDashboard, Check } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../contexts/AppContext';
@@ -141,7 +141,7 @@ export default function Profile() {
       }}>
         {[
           { label: 'Rentals', value: '12' },
-          { label: 'Earned', value: '$2,450' },
+          { label: 'Earned', value: '₱2,450' },
           { label: 'Rating', value: '4.8 ★' },
         ].map(stat => (
           <div key={stat.label} style={{ background: 'var(--surface)', padding: '16px 8px', textAlign: 'center' }}>
