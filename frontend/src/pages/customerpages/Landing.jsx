@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowDown, ArrowRight, ArrowUpRight, BadgeCheck, Camera, ChevronRight, Clock3, Heart, MapPin, Menu, Search, ShieldCheck, Sparkles, Star, Truck, X } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUpRight, BadgeCheck, Camera, ChevronRight, Clock3, Heart, MapPin, Menu, Moon, Search, ShieldCheck, Sparkles, Star, Sun, Truck, X } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../../contexts/AppContext';
 import RentalAssistant from '../../components/RentalAssistant';
@@ -23,7 +23,7 @@ const formatPrice = value => new Intl.NumberFormat('en-US', {
 
 export default function Landing() {
   const navigate = useNavigate();
-  const { items, toggleFavorite, isFavorited } = useApp();
+  const { items, toggleFavorite, isFavorited, theme, toggleTheme } = useApp();
   const [query, setQuery] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
   const [loginMenuOpen, setLoginMenuOpen] = useState(false);
@@ -62,6 +62,13 @@ export default function Landing() {
           <a href="#how-it-works" onClick={() => setMenuOpen(false)}>How it works</a>
         </nav>
         <div className="store-account">
+          <button
+            className="store-theme-btn"
+            onClick={toggleTheme}
+            aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+          >
+            {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
+          </button>
           <div className="store-dropdown-wrap">
             <button
               className="store-signin"
@@ -113,7 +120,7 @@ export default function Landing() {
             <button className="hero-note" onClick={() => navigate('/nearby')}><MapPin size={15} /> Explore rentals near you <ArrowRight size={14} /></button>
           </div>
           <div className="hero-art">
-            <img className="hero-image" src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1400&q=85" alt="Laptop and camera ready for a creative project" />
+            <img className="hero-image" src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1400&q=85" alt="Laptop and camera ready for a creative project" loading="lazy" decoding="async" />
             <div className="hero-image-shade" />
             <div className="hero-photo-caption"><span className="caption-pip" /> YOUR NEXT GREAT IDEA STARTS HERE</div>
             <div className="hero-float-card">
@@ -158,7 +165,7 @@ export default function Landing() {
               {items.slice(0, 4).map((item, index) => (
                 <article className="listing-card" key={item.id}>
                   <button className="listing-image-button" onClick={() => navigate(`/item/${item.id}`)} aria-label={`View ${item.title}`}>
-                    <img className="listing-image" src={item.image} alt={item.title} loading={index > 1 ? 'lazy' : 'eager'} />
+                    <img className="listing-image" src={item.image} alt={item.title} loading="lazy" decoding="async" />
                     {item.featured && <span className="listing-badge"><Sparkles size={12} /> COMMUNITY PICK</span>}
                   </button>
                   <button className={`listing-favorite${isFavorited(item.id) ? ' is-favorite' : ''}`} onClick={() => toggleFavorite(item.id)} aria-label={isFavorited(item.id) ? `Remove ${item.title} from favorites` : `Add ${item.title} to favorites`}>

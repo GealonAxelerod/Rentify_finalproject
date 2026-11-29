@@ -48,6 +48,8 @@
   background: var(--accent-soft); color: var(--accent);
 }
 .store-signin { color: var(--ink-1); font-size: 13px; font-weight: 600; background: transparent; border: none; cursor: pointer; }
+.store-theme-btn { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 8px; color: var(--ink-3); background: transparent; border: 1px solid var(--line-1); transition: color .15s, background .15s, border-color .15s; flex-shrink: 0; }
+.store-theme-btn:hover { color: var(--accent); background: var(--accent-soft); border-color: var(--accent-line); }
 .store-join { min-height: 42px; padding: 0 17px; border-radius: 8px; display: flex; align-items: center; gap: 9px; color: var(--surface); background: var(--primary); font-size: 12px!important; font-weight: 650!important; transition: background .2s, transform .2s; }
 .store-join:hover,.community-cta button:hover { background: var(--accent); transform: translateY(-1px); }
 .store-menu-button { display: none; }
