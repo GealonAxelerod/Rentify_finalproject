@@ -182,3 +182,21 @@
     border-right-color: var(--border);
   }
 }
+
+.page-loader {
+  min-height: 60vh;
+  display: grid;
+  place-items: center;
+}
+.page-loader::after {
+  content: '';
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px solid var(--line-1);
+  border-top-color: var(--accent);
+  animation: pageLoaderSpin 0.7s linear infinite;
+}
+@keyframes pageLoaderSpin {
+  to { transform: rotate(360deg); }
+}

@@ -1,4 +1,4 @@
-﻿import { useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { ArrowUpRight, MessageCircle, Send, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { apiFetch, isDemoMode } from '../lib/api'
@@ -9,8 +9,88 @@ export default function RentalAssistant() {
   const [message, setMessage] = useState('')
   const [isLoading, setIsLoading] = useState(false)
   const [messages, setMessages] = useState([
-    { id: 'welcome', role: 'assistant', text: 'Tell me what you need for your next project or occasion, and I’ll look through current rentals.' },
+    { id: 'welcome', role: 'assistant', text: 'Tell me what you need for your next project or occasion, and I\'ll look through current rentals.' },
   ])
+  const [position, setPosition] = useState(() => {
+    try {
+      const stored = JSON.parse(localStorage.getItem('rentify_assistant_position') || 'null')
+      if (stored && Number.isFinite(stored.right) && Number.isFinite(stored.bottom)) {
+        // Clamp any stale/corrupt saved position so the button is always visible.
+        return {
+          right: Math.max(8, Math.min(window.innerWidth - 60, stored.right)),
+          bottom: Math.max(8, Math.min(window.innerHeight - 60, stored.bottom)),
+        }
+      }
+    } catch {}
+    return null
+  })
+  const [dragging, setDragging] = useState(false)
+  const frameRef = useRef(null)
+  const toggleRef = useRef(null)
+  const dragRef = useRef(null)
+  const suppressClick = useRef(false)
+
+  useEffect(() => {
+    if (position) localStorage.setItem('rentify_assistant_position', JSON.stringify(position))
+  }, [position])
+
+  // Drag handling: while moving we write styles straight to the fixed container
+  // (frameRef) so React never re-renders mid-drag → no dropped frames.
+  // Position is committed to state (and localStorage) once on pointer up.
+  const handlePointerDown = (event) => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return
+    const rect = toggleRef.current?.getBoundingClientRect()
+    if (!rect) return
+    dragRef.current = { x: event.clientX, y: event.clientY, right: rect.right, bottom: rect.bottom, moved: false }
+    event.currentTarget.setPointerCapture?.(event.pointerId)
+  }
+
+  const handlePointerMove = (event) => {
+    const drag = dragRef.current
+    if (!drag || !frameRef.current) return
+    const dx = event.clientX - drag.x
+    const dy = event.clientY - drag.y
+    if (!drag.moved && (Math.abs(dx) > 4 || Math.abs(dy) > 4)) {
+      drag.moved = true
+      setDragging(true)
+    }
+    if (drag.moved) {
+      const size = frameRef.current.offsetWidth
+      // right/bottom are distances from viewport edges: moving cursor right/down shrinks them.
+      const DAMP = 0.8 // slight slowdown for smoother drag feel
+      const right = Math.max(8, Math.min(window.innerWidth - size, drag.right - dx * DAMP))
+      const bottom = Math.max(8, Math.min(window.innerHeight - size, drag.bottom - dy * DAMP))
+      frameRef.current.style.right = `${right}px`
+      frameRef.current.style.bottom = `${bottom}px`
+    }
+  }
+
+  const handlePointerUp = () => {
+    const drag = dragRef.current
+    dragRef.current = null
+    if (!drag) return
+    if (drag.moved) {
+      suppressClick.current = true
+      setPosition({
+        right: parseFloat(frameRef.current?.style.right) || 20,
+        bottom: parseFloat(frameRef.current?.style.bottom) || 20,
+      })
+    }
+    setDragging(false)
+  }
+
+  const handlePointerCancel = () => {
+    dragRef.current = null
+    setDragging(false)
+  }
+
+  const handleToggleClick = () => {
+    if (suppressClick.current) {
+      suppressClick.current = false
+      return
+    }
+    setIsOpen(open => !open)
+  }
 
   const sendMessage = async (event) => {
     event.preventDefault()
@@ -45,7 +125,11 @@ export default function RentalAssistant() {
   }
 
   return (
-    <div className="rental-assistant">
+    <div
+      className="rental-assistant"
+      ref={frameRef}
+      style={position ? { right: `${position.right}px`, bottom: `${position.bottom}px` } : undefined}
+    >
       {isOpen && (
         <section className="assistant-panel" aria-label="Rental recommendations">
           <header className="assistant-header">
@@ -78,18 +162,22 @@ export default function RentalAssistant() {
             />
             <button type="submit" aria-label="Send message" disabled={isLoading || !message.trim()}><Send size={17} /></button>
           </form>
-          <p className="assistant-disclaimer">{isDemoMode ? 'Demo mode: recommendations use sample listings in your browser.' : 'Your message may be sent to the configured chatbot API. Don’t include sensitive information.'}</p>
+          <p className="assistant-disclaimer">{isDemoMode ? 'Demo mode: recommendations use sample listings in your browser.' : 'Your message may be sent to the configured chatbot API. Don\'t include sensitive information.'}</p>
         </section>
       )}
       <button
-        className="assistant-toggle"
+        ref={toggleRef}
+        className={`assistant-toggle${dragging ? ' is-dragging' : ''}`}
         type="button"
         aria-label={isOpen ? 'Close rental helper' : 'Ask for rental recommendations'}
         aria-expanded={isOpen}
-        onClick={() => setIsOpen(open => !open)}
+        onClick={handleToggleClick}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerCancel}
       >
-        {isOpen ? <X size={22} /> : <MessageCircle size={22} />}
-        {!isOpen && <span>Need a rental?</span>}
+        {isOpen ? <X size={24} /> : <MessageCircle size={24} />}
       </button>
     </div>
   )

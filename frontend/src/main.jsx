@@ -6,7 +6,7 @@ import { AdminProvider } from './contexts/AdminContext'
 import App from './App'
 import './index.css'
 import './App.css'
-import './pages/Auth.css'
+import './pages/customerpages/Auth.css'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

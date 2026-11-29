@@ -16,10 +16,13 @@ import {
   Menu,
   X,
   ChevronRight,
+  Moon,
+  Sun,
   Users,
 } from 'lucide-react'
 import { useAdmin } from '../contexts/AdminContext'
-import '../pages/Admin.css'
+import { useApp } from '../contexts/AppContext'
+import '../pages/adminpages/Admin.css'
 import RentifyLogo from './RentifyLogo'
 
 // ── Sidebar navigation (Customers, Owners, Account & Settings removed) ──
@@ -54,6 +57,7 @@ const NAV_SECTIONS = [
 
 export default function AdminLayout() {
   const { admin, isAdmin, adminLogout } = useAdmin()
+  const { theme, toggleTheme } = useApp()
   const navigate = useNavigate()
 
   const [sidebarOpen, setSidebarOpen]   = useState(false)   // mobile drawer
@@ -101,12 +105,25 @@ export default function AdminLayout() {
           </Link>
         </div>
 
-        {/* Right: avatar name + hamburger */}
+        {/* Right: theme toggle, avatar name + hamburger */}
         <div className="admin-header-right">
-          <div className="admin-header-user">
+          <button
+            className="admin-theme-toggle"
+            onClick={toggleTheme}
+            aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+            style={{ width: 36, height: 36 }}
+          >
+            {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+          </button>
+
+          <button
+            className="admin-header-user"
+            onClick={() => navigate('/admin/profile')}
+            aria-label="Open admin profile"
+          >
             <span className="admin-header-avatar">{admin.avatar}</span>
             <span className="admin-header-username">{admin.name}</span>
-          </div>
+          </button>
 
           {/* Hamburger button + dropdown */}
           <div className="admin-hamburger-wrap" ref={hamburgerRef}>
