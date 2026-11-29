@@ -219,7 +219,15 @@ export default function ExtendRental() {
     }
   };
 
-  if (!rental || !item) return <div className="page">Loading...</div>;
+  if (!rental || !item) {
+  return (
+    <div className="page" style={{ padding: '60px 20px', textAlign: 'center' }}>
+      <p style={{ fontSize: 16, fontWeight: 700, color: 'var(--ink-1)', marginBottom: 8 }}>Rental not found</p>
+      <p style={{ fontSize: 14, color: 'var(--ink-3)', marginBottom: 20 }}>This rental no longer exists.</p>
+      <button className="btn-primary" onClick={() => navigate('/my-rentals')}>Back to My Rentals</button>
+    </div>
+  );
+}
 
   const steps = [
     { num: 1, label: 'Dates' },

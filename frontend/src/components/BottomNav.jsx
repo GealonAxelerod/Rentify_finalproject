@@ -32,7 +32,7 @@ export default function BottomNav() {
           {({ isActive }) => (
             <>
               <Icon size={22} strokeWidth={isActive ? 2.5 : 2} style={{ transition: 'transform 0.15s' }} />
-              <span style={{ fontSize: 11, fontWeight: isActive ? 600 : 400, transition: 'color 0.15s' }}>{label}</span>
+              <span style={{ fontSize: 12, fontWeight: isActive ? 600 : 400, transition: 'color 0.15s' }}>{label}</span>
             </>
           )}
         </NavLink>

@@ -1,8 +1,11 @@
 // Shared stub component for admin pages not yet fully implemented.
 // Import and use: <AdminStub title="Page Name" />
-import { Construction } from 'lucide-react'
+import { Construction, ArrowLeft } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
 
 export default function AdminStub({ title = 'Coming Soon' }) {
+  const navigate = useNavigate()
+
   return (
     <div
       className="admin-stub"
@@ -22,6 +25,13 @@ export default function AdminStub({ title = 'Coming Soon' }) {
       <p className="admin-stub-desc" style={{ fontSize: '14px', maxWidth: '320px', textAlign: 'center', lineHeight: 1.6 }}>
         This page is under construction. Check back soon.
       </p>
+      <button
+        className="btn-outline"
+        onClick={() => navigate('/admin')}
+        style={{ display: 'inline-flex', alignItems: 'center', gap: 8, marginTop: 4 }}
+      >
+        <ArrowLeft size={16} /> Back to Dashboard
+      </button>
     </div>
   )
 }

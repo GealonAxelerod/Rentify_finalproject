@@ -16,7 +16,15 @@ export default function ItemDetails() {
   const [showAllReviews, setShowAllReviews] = useState(false);
   const [showShareSheet, setShowShareSheet] = useState(false);
 
-  if (!item) return <div className="page">Item not found</div>;
+  if (!item) {
+    return (
+      <div className="page" style={{ padding: '60px 20px', textAlign: 'center' }}>
+        <p style={{ fontSize: 16, fontWeight: 700, color: 'var(--ink-1)', marginBottom: 8 }}>Item not found</p>
+        <p style={{ fontSize: 14, color: 'var(--ink-3)', marginBottom: 20 }}>This listing no longer exists.</p>
+        <button className="btn-primary" onClick={() => navigate('/search')}>Back to Browse</button>
+      </div>
+    );
+  }
 
   const images = item.images && item.images.length ? item.images : [item.image];
   const features = item.features || ['High quality', 'Good condition', 'Available now'];

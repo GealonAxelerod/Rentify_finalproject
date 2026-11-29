@@ -169,7 +169,15 @@ export default function Reserve() {
   const [bookingError, setBookingError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  if (!item) return <div>Item not found</div>;
+  if (!item) {
+    return (
+      <div className="page" style={{ padding: '60px 20px', textAlign: 'center' }}>
+        <p style={{ fontSize: 16, fontWeight: 700, color: 'var(--ink-1)', marginBottom: 8 }}>Item not found</p>
+        <p style={{ fontSize: 14, color: 'var(--ink-3)', marginBottom: 20 }}>This reservation no longer exists.</p>
+        <button className="btn-primary" onClick={() => navigate('/search')}>Back to Browse</button>
+      </div>
+    );
+  }
 
   const days = dates.start && dates.end
     ? Math.ceil((new Date(dates.end) - new Date(dates.start)) / (1000 * 60 * 60 * 24))
@@ -275,31 +283,53 @@ export default function Reserve() {
       </div>
 
       <div style={{ padding: '24px 20px' }}>
-        {/* Step Indicator with connector lines */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 0, marginBottom: 24 }}>
-          {steps.map((label, i) => (
-            <div key={i} style={{ flex: 1, textAlign: 'center', position: 'relative' }}>
-              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', position: 'relative' }}>
-                <div style={{
-                  width: 32, height: 32, borderRadius: '50%',
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  fontSize: 13, fontWeight: 700,
-                  background: i + 1 < step ? 'var(--accent)' : i + 1 === step ? 'var(--accent-soft)' : 'var(--line-2)',
-                  color: i + 1 <= step ? 'var(--accent)' : 'var(--ink-4)',
-                  border: i + 1 === step ? '2px solid var(--accent)' : '2px solid transparent',
-                  transition: 'all 0.3s',
-                  zIndex: 1,
-                }}>{i + 1}</div>
-                <span style={{ fontSize: 11, fontWeight: i + 1 === step ? 600 : 400, color: i + 1 <= step ? 'var(--ink-1)' : 'var(--ink-4)', whiteSpace: 'nowrap' }}>{label}</span>
-              </div>
-              {i < steps.length - 1 && (
-                <div style={{
-                  position: 'absolute', top: 15, left: 'calc(50% + 16px)', right: 'calc(50% + 16px)',
-                  height: 2, background: i + 1 < step ? 'var(--accent)' : 'var(--line-1)', zIndex: 0,
-                }} />
-              )}
-            </div>
-          ))}
+        {/* Unified Horizontal Timeline */}
+        <div style={{ position: 'relative', marginBottom: 28, padding: '0 10px' }}>
+          {/* Background Track Line */}
+          <div style={{
+            position: 'absolute', top: 16, left: 40, right: 40, height: 3,
+            background: 'var(--line-1)', borderRadius: 2, zIndex: 0,
+          }} />
+          {/* Active Fill Line */}
+          <div style={{
+            position: 'absolute', top: 16, left: 40,
+            width: `calc(${(step - 1) / (steps.length - 1)} * (100% - 80px))`,
+            height: 3, background: 'var(--accent)', borderRadius: 2, zIndex: 0,
+            transition: 'width 0.35s ease',
+            boxShadow: '0 0 8px var(--accent-shadow)',
+          }} />
+
+          {/* Timeline Nodes */}
+          <div style={{ display: 'flex', justifyContent: 'space-between', position: 'relative', zIndex: 1 }}>
+            {steps.map((label, i) => {
+              const active = i + 1 === step;
+              const completed = i + 1 < step;
+              return (
+                <div key={i} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: 90 }}>
+                  <div style={{
+                    width: 32, height: 32, borderRadius: '50%',
+                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    fontSize: 13, fontWeight: 700,
+                    background: completed || active ? 'var(--accent)' : 'var(--surface)',
+                    color: completed || active ? '#ffffff' : 'var(--ink-4)',
+                    border: active ? '3px solid var(--accent-soft)' : completed ? '2px solid var(--accent)' : '2px solid var(--line-1)',
+                    boxShadow: active ? '0 0 12px var(--accent-shadow)' : 'none',
+                    transition: 'all 0.3s ease',
+                  }}>
+                    {completed ? '✓' : i + 1}
+                  </div>
+                  <span style={{
+                    fontSize: 12, marginTop: 6,
+                    fontWeight: active ? 700 : 500,
+                    color: active ? 'var(--accent)' : completed ? 'var(--ink-1)' : 'var(--ink-4)',
+                    textAlign: 'center', whiteSpace: 'nowrap',
+                  }}>
+                    {label}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
         </div>
 
         {/* Item Summary */}

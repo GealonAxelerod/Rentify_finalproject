@@ -10,7 +10,15 @@ export default function BookingConfirmation() {
   const { items } = useApp();
   const item = items.find(i => i.id === parseInt(id)) || mockItems.find(i => i.id === parseInt(id));
 
-  if (!item) return <div>Item not found</div>;
+  if (!item) {
+    return (
+      <div className="page" style={{ padding: '60px 20px', textAlign: 'center' }}>
+        <p style={{ fontSize: 16, fontWeight: 700, color: 'var(--ink-1)', marginBottom: 8 }}>Booking not found</p>
+        <p style={{ fontSize: 14, color: 'var(--ink-3)', marginBottom: 20 }}>This reservation no longer exists.</p>
+        <button className="btn-primary" onClick={() => navigate('/my-rentals')}>View My Rentals</button>
+      </div>
+    );
+  }
 
   return (
     <div className="page" style={{ padding: '0 20px' }}>

@@ -26,6 +26,8 @@ export default function Landing() {
   const { items, toggleFavorite, isFavorited } = useApp();
   const [query, setQuery] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
+  const [loginMenuOpen, setLoginMenuOpen] = useState(false);
+  const [signupMenuOpen, setSignupMenuOpen] = useState(false);
 
   const search = (event) => {
     event.preventDefault();
@@ -33,6 +35,12 @@ export default function Landing() {
   };
 
   const browseCategory = (category) => navigate(`/search?category=${category}`);
+
+  const goRole = (path) => {
+    setLoginMenuOpen(false);
+    setSignupMenuOpen(false);
+    navigate(path);
+  };
 
   return (
     <div className="storefront">
@@ -54,18 +62,38 @@ export default function Landing() {
           <a href="#how-it-works" onClick={() => setMenuOpen(false)}>How it works</a>
         </nav>
         <div className="store-account">
-  <button className="store-signin" onClick={() => navigate('/login')}>
-    Log in
-  </button>
+          <div className="store-dropdown-wrap">
+            <button
+              className="store-signin"
+              onClick={() => { setLoginMenuOpen(open => !open); setSignupMenuOpen(false); }}
+              aria-expanded={loginMenuOpen}
+            >
+              Log in ▾
+            </button>
+            {loginMenuOpen && (
+              <div className="store-dropdown-menu">
+                <button onClick={() => goRole('/login')}>Customer Sign In</button>
+                <button onClick={() => goRole('/admin/login')}>Admin Sign In</button>
+              </div>
+            )}
+          </div>
 
-  <button className="store-admin" onClick={() => navigate('/admin/login')}>
-    Admin
-  </button>
-
-  <button className="store-join" onClick={() => navigate('/register')}>
-    Join Rentify <ArrowRight size={15} />
-  </button>
-</div>
+          <div className="store-dropdown-wrap">
+            <button
+              className="store-join"
+              onClick={() => { setSignupMenuOpen(open => !open); setLoginMenuOpen(false); }}
+              aria-expanded={signupMenuOpen}
+            >
+              Sign up <ArrowRight size={15} />
+            </button>
+            {signupMenuOpen && (
+              <div className="store-dropdown-menu store-dropdown-menu-right">
+                <button onClick={() => goRole('/register')}>Customer Sign Up</button>
+                <button onClick={() => goRole('/admin/login')}>Admin Sign In</button>
+              </div>
+            )}
+          </div>
+        </div>
         <button className="store-menu-button" onClick={() => setMenuOpen(open => !open)} aria-label={menuOpen ? 'Close menu' : 'Open menu'}>
           {menuOpen ? <X size={21} /> : <Menu size={21} />}
         </button>
