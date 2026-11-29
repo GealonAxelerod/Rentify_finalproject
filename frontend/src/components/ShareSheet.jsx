@@ -125,9 +125,9 @@ export default function ShareSheet({ item, onClose }) {
           style={{
             width: '100%',
             maxWidth: 400,
-            background: 'var(--surface)',
+            background: 'white',
             borderRadius: 24,
-            boxShadow: 'var(--shadow-lg)',
+            boxShadow: '0 24px 64px rgba(0,0,0,0.18)',
             animation: 'sharePopIn 0.22s ease',
             overflow: 'hidden',
           }}
@@ -136,13 +136,13 @@ export default function ShareSheet({ item, onClose }) {
           <div style={{
             display: 'flex', alignItems: 'center', gap: 8,
             padding: '18px 16px 12px',
-            borderBottom: '1px solid var(--line-1)',
+            borderBottom: '1px solid #E2E8F0',
           }}>
             <button
               onClick={onClose}
               style={{
                 width: 34, height: 34, borderRadius: '50%',
-                background: 'var(--surface-1)', border: 'none', cursor: 'pointer',
+                background: '#F1F5F9', border: 'none', cursor: 'pointer',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 flexShrink: 0,
                 transition: 'all 0.15s',
@@ -204,12 +204,22 @@ export default function ShareSheet({ item, onClose }) {
                 style={{
                   display: 'flex', alignItems: 'center', justifyContent: 'space-between',
                   padding: '10px 12px', borderRadius: 11,
-                  background: 'var(--surface)', border: '1px solid var(--line-1)',
-                  cursor: 'pointer', transition: 'all 0.15s',
+                  background: 'white', border: '1px solid #E2E8F0',
+                  cursor: 'pointer', transition: 'all 0.18s ease',
                   width: '100%',
                 }}
-                onMouseEnter={e => { e.currentTarget.style.background = 'var(--surface-1)'; e.currentTarget.style.borderColor = 'var(--accent-line)'; }}
-                onMouseLeave={e => { e.currentTarget.style.background = ''; e.currentTarget.style.borderColor = ''; }}
+                onMouseEnter={e => {
+                  e.currentTarget.style.background = '#EEF2FF';
+                  e.currentTarget.style.borderColor = '#A5B4FC';
+                  e.currentTarget.style.boxShadow = '0 2px 10px rgba(37,99,235,0.08)';
+                  e.currentTarget.style.transform = 'translateY(-1px)';
+                }}
+                onMouseLeave={e => {
+                  e.currentTarget.style.background = 'white';
+                  e.currentTarget.style.borderColor = '#E2E8F0';
+                  e.currentTarget.style.boxShadow = '';
+                  e.currentTarget.style.transform = '';
+                }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: 11 }}>
                   <div style={{
@@ -222,7 +232,7 @@ export default function ShareSheet({ item, onClose }) {
                   </div>
                   <span style={{ fontSize: 14, fontWeight: 500, color: 'var(--ink-1)' }}>{opt.label}</span>
                 </div>
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--ink-4)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                   <polyline points="9 18 15 12 9 6" />
                 </svg>
               </button>
