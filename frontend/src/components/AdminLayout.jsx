@@ -16,12 +16,9 @@ import {
   Menu,
   X,
   ChevronRight,
-<<<<<<< HEAD
   Moon,
   Sun,
-=======
   Users,
->>>>>>> origin
 } from 'lucide-react'
 import { useAdmin } from '../contexts/AdminContext'
 import { useApp } from '../contexts/AppContext'

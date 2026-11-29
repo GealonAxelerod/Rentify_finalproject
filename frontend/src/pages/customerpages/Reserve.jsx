@@ -523,11 +523,7 @@ export default function Reserve() {
 
             {bookingError && <p role="alert" style={{ marginBottom: 14, color: 'var(--danger)', fontSize: 13 }}>{bookingError}</p>}
             <button onClick={confirmRental} disabled={isSubmitting} className="btn-primary" style={{ opacity: isSubmitting ? 0.7 : 1 }}>
-<<<<<<< HEAD:frontend/src/pages/customerpages/Reserve.jsx
               {isSubmitting ? 'Saving reservation…' : `Confirm reservation · ₱${paymentDetails.total.toFixed(2)}`}
-=======
-              {isSubmitting ? 'Saving reservation…' : `Confirm reservation · $₱{paymentDetails.total.toFixed(2)}`}
->>>>>>> origin:frontend/src/pages/Reserve.jsx
             </button>
           </>
         )}

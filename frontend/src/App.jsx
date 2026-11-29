@@ -1,8 +1,4 @@
-<<<<<<< HEAD
 import { useState, useEffect, Suspense, lazy } from 'react'
-=======
-﻿import { useState } from 'react'
->>>>>>> origin
 import { Routes, Route, Navigate, Link, NavLink, useNavigate, useLocation } from 'react-router-dom'
 import { Bell, User, ShoppingCart, X, Trash2, ArrowRight, Moon, Sun } from 'lucide-react'
 import { useApp } from './contexts/AppContext'
@@ -14,7 +10,6 @@ import RentalAssistant from './components/RentalAssistant'
 import AdminLogin from './pages/adminpages/AdminLogin'
 import AdminRegister from './pages/adminpages/AdminRegister'
 import AdminLayout from './components/AdminLayout'
-<<<<<<< HEAD
 import AdminOverview from './pages/adminpages/AdminOverview'
 import AdminRentalRequests from './pages/adminpages/AdminRentalRequests'
 import Rentals from './pages/customerpages/Rentals'
@@ -23,67 +18,9 @@ import Reports from './pages/customerpages/Reports'
 import Complaints from './pages/customerpages/Complaints'
 import Settings from './pages/customerpages/Settings'
 import AdminStub from './pages/adminpages/AdminStub'
-
-// Lazy-loaded page components — each becomes its own chunk
-const Home = lazy(() => import(/* webpackChunkName: "chunk.home" */ './pages/customerpages/Home'))
-const Search = lazy(() => import(/* webpackChunkName: "chunk.search" */ './pages/customerpages/Search'))
-const ItemDetails = lazy(() => import(/* webpackChunkName: "chunk.item-details" */ './pages/customerpages/ItemDetails'))
-const Reserve = lazy(() => import(/* webpackChunkName: "chunk.reserve" */ './pages/customerpages/Reserve'))
-const Checkout = lazy(() => import(/* webpackChunkName: "chunk.checkout" */ './pages/customerpages/Checkout'))
-const BookingConfirmation = lazy(() => import(/* webpackChunkName: "chunk.booking-confirmation" */ './pages/customerpages/BookingConfirmation'))
-const MyRentals = lazy(() => import(/* webpackChunkName: "chunk.my-rentals" */ './pages/customerpages/MyRentals'))
-const Messages = lazy(() => import(/* webpackChunkName: "chunk.messages" */ './pages/customerpages/Messages'))
-const Notifications = lazy(() => import(/* webpackChunkName: "chunk.notifications" */ './pages/customerpages/Notifications'))
-const Profile = lazy(() => import(/* webpackChunkName: "chunk.profile" */ './pages/customerpages/Profile'))
-const Login = lazy(() => import(/* webpackChunkName: "chunk.login" */ './pages/customerpages/Login'))
-const Register = lazy(() => import(/* webpackChunkName: "chunk.register" */ './pages/customerpages/Register'))
-const Favorites = lazy(() => import(/* webpackChunkName: "chunk.favorites" */ './pages/customerpages/Favorites'))
-const AccountSettings = lazy(() => import(/* webpackChunkName: "chunk.account-settings" */ './pages/customerpages/AccountSettings'))
-const PrivacySettings = lazy(() => import(/* webpackChunkName: "chunk.privacy-settings" */ './pages/customerpages/PrivacySettings'))
-const DataPermissions = lazy(() => import(/* webpackChunkName: "chunk.data-permissions" */ './pages/customerpages/DataPermissions'))
-const ActivityStatus = lazy(() => import(/* webpackChunkName: "chunk.activity-status" */ './pages/customerpages/ActivityStatus'))
-const NotificationPrefs = lazy(() => import(/* webpackChunkName: "chunk.notification-prefs" */ './pages/customerpages/NotificationPrefs'))
-const PersonalInfo = lazy(() => import(/* webpackChunkName: "chunk.personal-info" */ './pages/customerpages/PersonalInfo'))
-const OwnerProfile = lazy(() => import(/* webpackChunkName: "chunk.owner-profile" */ './pages/customerpages/OwnerProfile'))
-const HelpSupport = lazy(() => import(/* webpackChunkName: "chunk.help-support" */ './pages/customerpages/HelpSupport'))
-const ExtendRental = lazy(() => import(/* webpackChunkName: "chunk.extend-rental" */ './pages/customerpages/ExtendRental'))
-const ExtendRentalPending = lazy(() => import(/* webpackChunkName: "chunk.extend-rental-pending" */ './pages/customerpages/ExtendRentalPending'))
-const ReturnReview = lazy(() => import(/* webpackChunkName: "chunk.return-review" */ './pages/customerpages/ReturnReview'))
-const ChangePassword = lazy(() => import(/* webpackChunkName: "chunk.change-password" */ './pages/customerpages/ChangePassword'))
-const TwoFactorAuth = lazy(() => import(/* webpackChunkName: "chunk.two-factor-auth" */ './pages/customerpages/TwoFactorAuth'))
-const LoginActivity = lazy(() => import(/* webpackChunkName: "chunk.login-activity" */ './pages/customerpages/LoginActivity'))
-const ConnectedApps = lazy(() => import(/* webpackChunkName: "chunk.connected-apps" */ './pages/customerpages/ConnectedApps'))
-const DeleteAccount = lazy(() => import(/* webpackChunkName: "chunk.delete-account" */ './pages/customerpages/DeleteAccount'))
-const DeleteAccountSuccess = lazy(() => import(/* webpackChunkName: "chunk.delete-account-success" */ './pages/customerpages/DeleteAccountSuccess'))
-const DownloadData = lazy(() => import(/* webpackChunkName: "chunk.download-data" */ './pages/customerpages/DownloadData'))
-const SubmitRequest = lazy(() => import(/* webpackChunkName: "chunk.submit-request" */ './pages/customerpages/SubmitRequest'))
-const LegalPage = lazy(() => import(/* webpackChunkName: "chunk.legal-page" */ './pages/customerpages/LegalPage'))
-const Nearby = lazy(() => import(/* webpackChunkName: "chunk.nearby" */ './pages/customerpages/Nearby'))
-const ForgotPassword = lazy(() => import(/* webpackChunkName: "chunk.forgot-password" */ './pages/customerpages/ForgotPassword'))
-const ResetPassword = lazy(() => import(/* webpackChunkName: "chunk.reset-password" */ './pages/customerpages/ResetPassword'))
-const Layout = lazy(() => import(/* webpackChunkName: "chunk.admin-layout" */ './components/AdminLayout'))
-const AdminLazy = lazy(() => import(/* webpackChunkName: "chunk.admin-pages" */ './pages/adminpages/AdminOverview'))
-const AdminRentalRequestsLazy = lazy(() => import(/* webpackChunkName: "chunk.admin-pages" */ './pages/adminpages/AdminRentalRequests'))
-const AdminStubLazy = lazy(() => import(/* webpackChunkName: "chunk.admin-stub" */ './pages/adminpages/AdminStub'))
-const RentalsLazy = lazy(() => import(/* webpackChunkName: "chunk.rentals" */ './pages/customerpages/Rentals'))
-const BookingsLazy = lazy(() => import(/* webpackChunkName: "chunk.bookings" */ './pages/customerpages/Bookings'))
-const ReportsLazy = lazy(() => import(/* webpackChunkName: "chunk.reports" */ './pages/customerpages/Reports'))
-const ComplaintsLazy = lazy(() => import(/* webpackChunkName: "chunk.complaints" */ './pages/customerpages/Complaints'))
-const AdminProfileLazy = lazy(() => import(/* webpackChunkName: "chunk.admin-profile" */ './pages/adminpages/AdminProfile'))
-const SettingsLazy = lazy(() => import(/* webpackChunkName: "chunk.settings" */ './pages/customerpages/Settings'))
-=======
-import AdminOverview from './pages/AdminOverview'
-import AdminRentalRequests from './pages/AdminRentalRequests'
-import Rentals from './pages/Rentals'
-import Bookings from './pages/Bookings'
-import Reports from './pages/Reports'
-import Complaints from './pages/Complaints'
-import Settings from './pages/Settings'
-import AdminStub from './pages/AdminStub'
-import Customers from './pages/Customers'
-import ActiveTracking from './pages/ActiveTracking'
-import CategoriesSearch from './pages/CategoriesSearch'
->>>>>>> origin
+const Customers = lazy(() => import('./pages/Customers'))
+const ActiveTracking = lazy(() => import('./pages/ActiveTracking'))
+const CategoriesSearch = lazy(() => import('./pages/CategoriesSearch'))
 
 const PUBLIC_ROUTES = ['/login', '/register', '/landing']
 
@@ -270,12 +207,7 @@ export default function App() {
       <Route path="/admin" element={<AdminLayout />}>
         <Route index element={<AdminOverview />} />
         <Route path="rental-requests" element={<AdminRentalRequests />} />
-<<<<<<< HEAD
-        <Route path="active-tracking" element={<AdminStub title="Active Tracking" />} />
-=======
         <Route path="active-tracking" element={<ActiveTracking />} />
-        {/* Marketplace */}
->>>>>>> origin
         <Route path="listings" element={<Rentals />} />
         <Route path="listings/new" element={<AdminStub title="Add New Item" />} />
         <Route path="categories" element={<CategoriesSearch />} />

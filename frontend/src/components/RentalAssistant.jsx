@@ -1,8 +1,4 @@
-<<<<<<< HEAD
 import { useState, useEffect, useRef } from 'react'
-=======
-﻿import { useState } from 'react'
->>>>>>> origin
 import { ArrowUpRight, MessageCircle, Send, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { apiFetch, isDemoMode } from '../lib/api'

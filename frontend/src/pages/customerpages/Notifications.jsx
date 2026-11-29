@@ -1,12 +1,7 @@
 import { Bell, Trash2, XCircle, AlertTriangle } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-<<<<<<< HEAD:frontend/src/pages/customerpages/Notifications.jsx
-import { useState } from 'react';
-import { useApp } from '../../contexts/AppContext';
-=======
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { useApp } from '../contexts/AppContext';
->>>>>>> origin:frontend/src/pages/Notifications.jsx
+import { useApp } from '../../contexts/AppContext';
 
 export default function Notifications() {
   const navigate = useNavigate();

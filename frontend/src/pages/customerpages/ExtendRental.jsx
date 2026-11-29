@@ -536,11 +536,7 @@ export default function ExtendRental() {
               {processing ? (
                 <> <Loader2 size={18} style={{ animation: 'spin 1s linear infinite' }} /> Processing...</>
               ) : (
-<<<<<<< HEAD:frontend/src/pages/customerpages/ExtendRental.jsx
                 `Confirm & Pay ₱${paymentDetails.total.toFixed(2)}`
-=======
-                `Confirm & Pay $₱{paymentDetails.total.toFixed(2)}`
->>>>>>> origin:frontend/src/pages/ExtendRental.jsx
               )}
             </button>
 
