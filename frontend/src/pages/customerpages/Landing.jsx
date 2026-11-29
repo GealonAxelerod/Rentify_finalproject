@@ -89,7 +89,7 @@ export default function Landing() {
             {signupMenuOpen && (
               <div className="store-dropdown-menu store-dropdown-menu-right">
                 <button onClick={() => goRole('/register')}>Customer Sign Up</button>
-                <button onClick={() => goRole('/admin/login')}>Admin Sign In</button>
+                <button onClick={() => goRole('/admin/register')}>Admin Sign Up</button>
               </div>
             )}
           </div>

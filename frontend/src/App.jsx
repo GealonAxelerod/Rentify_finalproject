@@ -44,6 +44,7 @@ import ForgotPassword from './pages/customerpages/ForgotPassword'
 import ResetPassword from './pages/customerpages/ResetPassword'
 import RentalAssistant from './components/RentalAssistant'
 import AdminLogin from './pages/adminpages/AdminLogin'
+import AdminRegister from './pages/adminpages/AdminRegister'
 import AdminLayout from './components/AdminLayout'
 import AdminOverview from './pages/adminpages/AdminOverview'
 import AdminRentalRequests from './pages/adminpages/AdminRentalRequests'
@@ -542,6 +543,7 @@ export default function App() {
         }
       />
       <Route path="/admin/login" element={<AdminLogin />} />
+      <Route path="/admin/register" element={<AdminRegister />} />
       <Route path="/admin" element={<AdminLayout />}>
         {/* Overview — Marketplace Overview (new Figma page) */}
         <Route index element={<AdminOverview />} />
