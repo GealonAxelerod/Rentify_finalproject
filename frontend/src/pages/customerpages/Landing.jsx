@@ -31,7 +31,8 @@ export default function Landing() {
 
   const search = (event) => {
     event.preventDefault();
-    navigate(`/search${query.trim() ? `?q=${encodeURIComponent(query.trim())}` : ''}`);
+    // Visitors must log in before accessing rental search
+    navigate('/login');
   };
 
   const browseCategory = (category) => navigate(`/search?category=${category}`);
@@ -54,7 +55,7 @@ export default function Landing() {
       <header className="store-header">
         <a className="store-brand" href="/" aria-label="Rentify home">
           <span className="brand-mark"><RentifyLogo size={35} /></span>
-          <span>rentify<span className="brand-period">.</span></span>
+          <span>Rentify</span>
         </a>
         <nav className={`store-nav${menuOpen ? ' is-open' : ''}`} aria-label="Main navigation">
           <a href="#discover" onClick={() => setMenuOpen(false)}>Discover</a>
@@ -96,7 +97,6 @@ export default function Landing() {
             {signupMenuOpen && (
               <div className="store-dropdown-menu store-dropdown-menu-right">
                 <button onClick={() => goRole('/register')}>Customer Sign Up</button>
-                <button onClick={() => goRole('/admin/register')}>Admin Sign Up</button>
               </div>
             )}
           </div>
@@ -208,7 +208,7 @@ export default function Landing() {
       </main>
 
       <footer className="store-footer">
-        <a className="store-brand" href="/" aria-label="Rentify home"><span className="brand-mark"><RentifyLogo size={30} /></span><span>rentify<span className="brand-period">.</span></span></a>
+        <a className="store-brand" href="/" aria-label="Rentify home"><span className="brand-mark"><RentifyLogo size={30} /></span><span>Rentify</span></a>
         <span>Borrow a little. Live a lot.</span>
         <span>© 2025 Rentify · Made for sharing</span>
       </footer>
