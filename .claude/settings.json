@@ -8,7 +8,8 @@
       "Bash(npx -y @modelcontextprotocol/inspector@latest --cli --server-url https://mcp.figma.com/mcp)",
       "Bash(npx -y @modelcontextprotocol/inspector@latest --cli --server-url https://mcp.figma.com/mcp --method initialize)",
       "Bash(MCP_AUTO_OPEN_ENABLED=true npx -y @modelcontextprotocol/inspector@latest --cli --server-url https://mcp.figma.com/mcp --method initialize)",
-      "Bash(curl -s -X POST https://mcp.figma.com/mcp -H \"Content-Type: application/json\" -d '{\"jsonrpc\":\"2.0\",\"method\":\"tools/list\",\"id\":1}')"
+      "Bash(curl -s -X POST https://mcp.figma.com/mcp -H \"Content-Type: application/json\" -d '{\"jsonrpc\":\"2.0\",\"method\":\"tools/list\",\"id\":1}')",
+      "Bash(npm run *)"
     ]
   }
 }
