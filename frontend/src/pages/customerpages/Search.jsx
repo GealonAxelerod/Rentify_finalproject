@@ -50,11 +50,11 @@ export default function Search() {
         </div>
         {/* Search Bar */}
         <div style={{ display: 'flex', gap: 8 }}>
-          <div style={{
+          <div className="rentify-search-input" style={{
             flex: 1, height: 44, display: 'flex', alignItems: 'center', gap: 12,
             background: 'var(--surface-2)', borderRadius: 12, padding: '11px 14px',
-            border: query ? '1.5px solid var(--accent)' : '1.5px solid var(--line-1)',
-            transition: 'border-color 0.15s',
+            border: '1px solid #2563EB',
+            transition: 'border-color 0.15s, box-shadow 0.15s',
           }}>
             <SearchIcon size={16} color="var(--ink-4)" />
             <input value={query} onChange={e => setQuery(e.target.value)}

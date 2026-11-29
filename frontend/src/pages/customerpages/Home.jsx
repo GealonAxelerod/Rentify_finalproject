@@ -65,15 +65,13 @@ export default function Home() {
 
       {/* Search Bar */}
       <div style={{ padding: '0 20px 16px' }}>
-        <button onClick={() => navigate('/search')} style={{
+        <button className="rentify-search-bar" onClick={() => navigate('/search')} style={{
           width: '100%', display: 'flex', alignItems: 'center', gap: 12,
-          padding: '14px 16px', background: 'var(--surface-2)',
-          border: '1.5px solid var(--line-1)', borderRadius: 14,
+          padding: '14px 16px',
+          borderRadius: 14,
           textAlign: 'left', color: 'var(--ink-4)', fontSize: 15, fontWeight: 500,
           transition: 'all 0.15s', minHeight: 50,
         }}
-        onMouseEnter={e => { e.currentTarget.style.borderColor = 'var(--accent-line)'; e.currentTarget.style.background = 'var(--accent-softer)'; }}
-        onMouseLeave={e => { e.currentTarget.style.borderColor = ''; e.currentTarget.style.background = ''; }}
         >
           <Search size={18} color="var(--ink-4)" />
           <span style={{ flex: 1, minWidth: 0, lineHeight: 1.35 }}>Search cameras, tools, and more</span>

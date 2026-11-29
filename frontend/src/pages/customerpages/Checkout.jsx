@@ -173,7 +173,7 @@ export default function Checkout() {
 
       {/* Breakdown */}
       <div style={{
-        background: 'var(--surface)', border: '1px solid var(--line-1)', borderRadius: 14,
+        background: 'var(--surface)', border: '1px solid #2563EB', borderRadius: 14,
         padding: '16px', marginBottom: 18,
       }}>
         <h3 style={{ fontSize: 15, fontWeight: 700, color: 'var(--ink-1)', marginBottom: 12 }}>Price breakdown</h3>

@@ -57,7 +57,7 @@ export default function Profile() {
 
   const handleLogout = () => {
     logout();
-    navigate('/login');
+    navigate('/', { replace: true });
   };
 
   // Compute stats from rentals and favorites

@@ -110,6 +110,12 @@ export function AppProvider({ children }) {
     setIsLoggedIn(false);
     localStorage.removeItem('rentify_user');
     sessionStorage.removeItem('rentify_user');
+    localStorage.removeItem('rentify_token');
+    localStorage.removeItem('rentify_access_token');
+    localStorage.removeItem('rentify_refresh_token');
+    sessionStorage.removeItem('rentify_token');
+    sessionStorage.removeItem('rentify_access_token');
+    sessionStorage.removeItem('rentify_refresh_token');
   };
 
   const addNotification = (notification) => {

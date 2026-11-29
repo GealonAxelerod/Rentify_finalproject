@@ -372,6 +372,55 @@ h3 { font-size: 17px; font-weight: 600; }
 .badge-yellow { background: #FEF3C7; color: var(--warning); }
 .badge-red { background: #FEF2F2; color: var(--danger); }
 
+.rentify-search-bar {
+  border: 1px solid #2563EB;
+  background: var(--surface-2);
+  outline: none;
+  box-shadow: none;
+  transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
+}
+
+.rentify-search-bar:hover {
+  border-color: #2563EB;
+  background: var(--accent-softer);
+}
+
+.rentify-search-bar:focus,
+.rentify-search-bar:focus-visible,
+.rentify-search-bar:active {
+  border: 1px solid #2563EB;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+}
+
+.rentify-search-input {
+  border: 1px solid #2563EB;
+}
+
+.rentify-search-input:focus-within {
+  border: 1px solid #2563EB;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+}
+
+[data-theme="dark"] .rentify-search-bar {
+  border: 1px solid #2563EB;
+  background: #111827;
+  color: var(--ink-4);
+}
+
+[data-theme="dark"] .rentify-search-bar:hover {
+  border-color: #2563EB;
+  background: #111827;
+}
+
+[data-theme="dark"] .rentify-search-bar:focus,
+[data-theme="dark"] .rentify-search-bar:focus-visible,
+[data-theme="dark"] .rentify-search-bar:active {
+  border: 1px solid #2563EB;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.24);
+}
+
 /* ---- Dark theme ---- */
 [data-theme="dark"] {
   --primary: #5B9AE5;

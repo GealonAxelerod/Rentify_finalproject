@@ -168,7 +168,7 @@ export default function ItemDetails() {
             {features.map((f, i) => (
               <div key={i} style={{
                 padding: '12px 14px', borderRadius: 12,
-                background: 'var(--surface-2)', border: '1px solid var(--line-2)',
+                background: 'var(--surface-2)', border: '1px solid #2563EB',
                 fontSize: 13, color: 'var(--ink-2)', fontWeight: 500,
               }}>
                 ✓ {f}

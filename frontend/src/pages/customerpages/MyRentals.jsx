@@ -1,5 +1,5 @@
 ﻿import { useState } from 'react';
-import { Clock, CheckCircle, XCircle, CalendarDays, RefreshCw, FileText, X } from 'lucide-react';
+import { Clock, CheckCircle, XCircle, CalendarDays, RefreshCw, FileText, X, ChevronLeft } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../../contexts/AppContext';
 
@@ -52,7 +52,9 @@ export default function MyRentals() {
         position: 'sticky', top: 0, zIndex: 50,
       }}>
         <button onClick={() => navigate(-1)}
-          style={{ width: 36, height: 36, borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid var(--line-1)', background: 'var(--surface-2)', fontSize: 18, color: 'var(--ink-1)' }}>‹</button>
+          style={{ width: 36, height: 36, borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1.5px solid #BFDBFE', background: 'var(--surface-2)', color: '#2563EB', flexShrink: 0 }}>
+          <ChevronLeft size={20} />
+        </button>
         <span style={{ fontWeight: 800, fontSize: 17, color: 'var(--ink-1)' }}>My Rentals</span>
       </div>
 

@@ -392,7 +392,7 @@ export default function ExtendRental() {
           <div>
             <h3 style={{ fontSize: 16, fontWeight: 700, marginBottom: 16 }}>Review Extension</h3>
 
-            <div style={{ background: 'var(--surface)', border: '1px solid var(--line-1)', borderRadius: 'var(--radius-md)', padding: 16, marginBottom: 16 }}>
+            <div style={{ background: 'var(--surface)', border: '1px solid #2563EB', borderRadius: 'var(--radius-md)', padding: 16, marginBottom: 16 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 12 }}>
                 <span style={{ color: 'var(--ink-3)' }}>{totalDays} day{totalDays !== 1 ? 's' : ''} extension</span>
                 <span style={{ fontWeight: 600 }}>₱{totalPrice}</span>
@@ -501,7 +501,7 @@ export default function ExtendRental() {
               );
             })}
 
-            <div style={{ background: 'var(--surface)', border: '1px solid var(--line-1)', borderRadius: 12, padding: 16, marginBottom: 20 }}>
+            <div style={{ background: 'var(--surface)', border: '1px solid #2563EB', borderRadius: 12, padding: 16, marginBottom: 20 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8 }}>
                 <span style={{ color: 'var(--ink-3)' }}>Extension ({totalDays} days)</span>
                 <span style={{ fontWeight: 600 }}>₱{paymentDetails.subtotal}</span>

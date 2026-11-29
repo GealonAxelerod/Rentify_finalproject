@@ -1,6 +1,6 @@
 import { useState, useEffect, Suspense, lazy } from 'react'
 import { Routes, Route, Navigate, Link, NavLink, useNavigate, useLocation } from 'react-router-dom'
-import { Bell, User, ShoppingCart, X, Trash2, ArrowRight, Moon, Sun } from 'lucide-react'
+import { Bell, User, ShoppingCart, X, Trash2, ArrowRight, Moon, Sun, ChevronDown } from 'lucide-react'
 import { useApp } from './contexts/AppContext'
 import BottomNav from './components/BottomNav'
 import RentifyLogo from './components/RentifyLogo'
@@ -97,6 +97,7 @@ function GetLayout({ children }) {
                   <User size={18} />
                 )}
                 <span className="app-topbar-username">{user?.name}</span>
+                <ChevronDown size={13} style={{ color: '#2563EB', flexShrink: 0, marginLeft: 1 }} />
               </Link>
               <button className="app-topbar-icon app-topbar-cart" onClick={() => setCartOpen(true)} aria-label={`Cart, ${cartCount} item${cartCount === 1 ? '' : 's'}`}>
                 <ShoppingCart size={18} />
