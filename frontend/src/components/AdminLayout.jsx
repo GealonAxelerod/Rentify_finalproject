@@ -16,8 +16,12 @@ import {
   Menu,
   X,
   ChevronRight,
+<<<<<<< HEAD
   Moon,
   Sun,
+=======
+  Users,
+>>>>>>> origin
 } from 'lucide-react'
 import { useAdmin } from '../contexts/AdminContext'
 import { useApp } from '../contexts/AppContext'
@@ -36,12 +40,13 @@ const NAV_SECTIONS = [
     ],
   },
   {
-    label: 'Marketplace',
-    items: [
-      { to: '/admin/listings',   label: 'Listings',           Icon: Package },
-      { to: '/admin/categories', label: 'Categories & Search', Icon: Tag },
-    ],
-  },
+  label: 'Marketplace',
+  items: [
+    { to: '/admin/listings',   label: 'Listings',           Icon: Package },
+    { to: '/admin/categories', label: 'Categories & Search', Icon: Tag },
+    { to: '/admin/customers',  label: 'Customers',           Icon: Users },
+  ],
+},
   {
     label: 'Business',
     items: [

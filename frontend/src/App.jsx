@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 import { useState, useEffect, Suspense, lazy } from 'react'
+=======
+﻿import { useState } from 'react'
+>>>>>>> origin
 import { Routes, Route, Navigate, Link, NavLink, useNavigate, useLocation } from 'react-router-dom'
 import { Bell, User, ShoppingCart, X, Trash2, ArrowRight, Moon, Sun } from 'lucide-react'
 import { useApp } from './contexts/AppContext'
@@ -10,6 +14,7 @@ import RentalAssistant from './components/RentalAssistant'
 import AdminLogin from './pages/adminpages/AdminLogin'
 import AdminRegister from './pages/adminpages/AdminRegister'
 import AdminLayout from './components/AdminLayout'
+<<<<<<< HEAD
 import AdminOverview from './pages/adminpages/AdminOverview'
 import AdminRentalRequests from './pages/adminpages/AdminRentalRequests'
 import Rentals from './pages/customerpages/Rentals'
@@ -66,6 +71,19 @@ const ReportsLazy = lazy(() => import(/* webpackChunkName: "chunk.reports" */ '.
 const ComplaintsLazy = lazy(() => import(/* webpackChunkName: "chunk.complaints" */ './pages/customerpages/Complaints'))
 const AdminProfileLazy = lazy(() => import(/* webpackChunkName: "chunk.admin-profile" */ './pages/adminpages/AdminProfile'))
 const SettingsLazy = lazy(() => import(/* webpackChunkName: "chunk.settings" */ './pages/customerpages/Settings'))
+=======
+import AdminOverview from './pages/AdminOverview'
+import AdminRentalRequests from './pages/AdminRentalRequests'
+import Rentals from './pages/Rentals'
+import Bookings from './pages/Bookings'
+import Reports from './pages/Reports'
+import Complaints from './pages/Complaints'
+import Settings from './pages/Settings'
+import AdminStub from './pages/AdminStub'
+import Customers from './pages/Customers'
+import ActiveTracking from './pages/ActiveTracking'
+import CategoriesSearch from './pages/CategoriesSearch'
+>>>>>>> origin
 
 const PUBLIC_ROUTES = ['/login', '/register', '/landing']
 
@@ -252,11 +270,16 @@ export default function App() {
       <Route path="/admin" element={<AdminLayout />}>
         <Route index element={<AdminOverview />} />
         <Route path="rental-requests" element={<AdminRentalRequests />} />
+<<<<<<< HEAD
         <Route path="active-tracking" element={<AdminStub title="Active Tracking" />} />
+=======
+        <Route path="active-tracking" element={<ActiveTracking />} />
+        {/* Marketplace */}
+>>>>>>> origin
         <Route path="listings" element={<Rentals />} />
         <Route path="listings/new" element={<AdminStub title="Add New Item" />} />
-        <Route path="categories" element={<AdminStub title="Categories & Search" />} />
-        <Route path="customers" element={<AdminStub title="Customers" />} />
+        <Route path="categories" element={<CategoriesSearch />} />
+        <Route path="customers" element={<Customers />} />
         <Route path="owners" element={<AdminStub title="Owners" />} />
         <Route path="earnings" element={<AdminStub title="Earnings & Payments" />} />
         <Route path="analytics" element={<Reports />} />

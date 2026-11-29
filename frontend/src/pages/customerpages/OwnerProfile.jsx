@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+﻿import { useState, useMemo } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { MapPin, Star, MessageSquare, Share2, Camera, Heart, ShieldCheck, Users, ChevronLeft, Phone, Mail, Clock } from 'lucide-react';
 import { mockItems } from '../../data/mockData';

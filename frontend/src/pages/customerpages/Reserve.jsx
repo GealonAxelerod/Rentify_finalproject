@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { ChevronLeft, CalendarDays, Smartphone, Wallet, Truck } from 'lucide-react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { mockItems } from '../../data/mockData';
@@ -404,7 +404,7 @@ export default function Reserve() {
 
             <div style={{
               background: 'var(--surface-1)', borderRadius: 16, padding: '18px 16px',
-              border: '1px solid var(--line-1)', marginBottom: 20, maxHeight: 180, overflowY: 'auto',
+              border: '1px solid var(--line-1)', marginBottom: 20,
             }}>
               <h3 style={{ fontSize: 15, fontWeight: 700, marginBottom: 12, color: 'var(--ink-1)' }}>Rental Agreement</h3>
               <p style={{ fontSize: 13, color: 'var(--ink-3)', lineHeight: 1.8 }}>
@@ -523,7 +523,11 @@ export default function Reserve() {
 
             {bookingError && <p role="alert" style={{ marginBottom: 14, color: 'var(--danger)', fontSize: 13 }}>{bookingError}</p>}
             <button onClick={confirmRental} disabled={isSubmitting} className="btn-primary" style={{ opacity: isSubmitting ? 0.7 : 1 }}>
+<<<<<<< HEAD:frontend/src/pages/customerpages/Reserve.jsx
               {isSubmitting ? 'Saving reservation…' : `Confirm reservation · ₱${paymentDetails.total.toFixed(2)}`}
+=======
+              {isSubmitting ? 'Saving reservation…' : `Confirm reservation · $₱{paymentDetails.total.toFixed(2)}`}
+>>>>>>> origin:frontend/src/pages/Reserve.jsx
             </button>
           </>
         )}

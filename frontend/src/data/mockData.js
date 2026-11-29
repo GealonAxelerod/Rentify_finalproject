@@ -1,4 +1,4 @@
-export const categories = [
+﻿export const categories = [
   { id: 'all', label: 'All' },
   { id: 'electronics', label: 'Electronics' },
   { id: 'cameras', label: 'Cameras' },

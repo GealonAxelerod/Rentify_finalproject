@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { Search, TrendingUp } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import ItemCard from '../../components/ItemCard';
@@ -113,7 +113,7 @@ export default function Home() {
             <h2 style={{ fontSize: 17, fontWeight: 700, color: 'var(--ink-1)' }}>Featured Items</h2>
             <button onClick={() => navigate('/nearby')} style={{ fontSize: 13, color: 'var(--accent)', fontWeight: 600, padding: '4px 0' }}>Find nearby →</button>
           </div>
-          <div style={{ display: 'flex', gap: 12, overflowX: 'auto', scrollbarWidth: 'none', paddingBottom: 4 }}>
+          <div style={{ display: 'flex', gap: 12, overflowX: 'auto', scrollbarWidth: 'none', paddingBottom: 8, paddingTop: 6, paddingLeft: 2, paddingRight: 2 }}>
             {featured.map(item => (
               <div key={item.id} style={{ minWidth: 195, flexShrink: 0 }}>
                 <ItemCard item={item} />
@@ -169,7 +169,11 @@ export default function Home() {
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--ink-1)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{item.title}</div>
                 <div style={{ fontSize: 12, color: 'var(--ink-3)' }}>
+<<<<<<< HEAD:frontend/src/pages/customerpages/Home.jsx
                   {isFromHistory ? `${rentalCounts[item.title]} rental${rentalCounts[item.title] === 1 ? '' : 's'}` : `₱${item.price}/day`}
+=======
+                  {isFromHistory ? `${rentalCounts[item.title]} rental${rentalCounts[item.title] === 1 ? '' : 's'}` : `$₱{item.price}/day`}
+>>>>>>> origin:frontend/src/pages/Home.jsx
                 </div>
               </div>
               <span style={{ fontSize: 15, fontWeight: 800, color: 'var(--accent)' }}>₱{item.price}<span style={{ fontSize: 11, fontWeight: 500, color: 'var(--ink-4)' }}>/day</span></span>

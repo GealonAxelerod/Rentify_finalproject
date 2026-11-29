@@ -1,5 +1,10 @@
+<<<<<<< HEAD:frontend/src/pages/customerpages/Profile.jsx
 import { useRef, useState, useMemo } from 'react';
 import { Camera, User, Mail, MapPin, Calendar, Edit2, Shield, Bell, LogOut, Trash2, Check } from 'lucide-react';
+=======
+﻿import { useRef, useState } from 'react';
+import { Camera, User, Mail, MapPin, Calendar, Edit2, Shield, Bell, LogOut, Trash2, LayoutDashboard, Check } from 'lucide-react';
+>>>>>>> origin:frontend/src/pages/Profile.jsx
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../../contexts/AppContext';
 
@@ -148,8 +153,14 @@ export default function Profile() {
         borderRadius: 12, overflow: 'hidden', marginTop: 16,
       }}>
         {[
+<<<<<<< HEAD:frontend/src/pages/customerpages/Profile.jsx
           { label: 'Rentals', value: stats.rentalsCount.toString() },
           { label: 'Favorites', value: stats.favoritesCount.toString() },
+=======
+          { label: 'Rentals', value: '12' },
+          { label: 'Earned', value: '₱2,450' },
+          { label: 'Rating', value: '4.8 ★' },
+>>>>>>> origin:frontend/src/pages/Profile.jsx
         ].map(stat => (
           <div key={stat.label} style={{ background: 'var(--surface)', padding: '16px 8px', textAlign: 'center' }}>
             <p style={{ fontSize: 20, fontWeight: 700, color: 'var(--ink-1)' }}>{stat.value}</p>

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+﻿import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { Calendar, Clock, AlertCircle, CheckCircle, XCircle, Loader2, ChevronLeft, CreditCard, Smartphone, Wallet, Truck } from 'lucide-react';
 import { mockItems } from '../../data/mockData';
@@ -536,7 +536,11 @@ export default function ExtendRental() {
               {processing ? (
                 <> <Loader2 size={18} style={{ animation: 'spin 1s linear infinite' }} /> Processing...</>
               ) : (
+<<<<<<< HEAD:frontend/src/pages/customerpages/ExtendRental.jsx
                 `Confirm & Pay ₱${paymentDetails.total.toFixed(2)}`
+=======
+                `Confirm & Pay $₱{paymentDetails.total.toFixed(2)}`
+>>>>>>> origin:frontend/src/pages/ExtendRental.jsx
               )}
             </button>
 
