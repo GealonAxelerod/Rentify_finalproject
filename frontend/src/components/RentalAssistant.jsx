@@ -56,8 +56,10 @@ export default function RentalAssistant() {
     }
     if (drag.moved) {
       const size = frameRef.current.offsetWidth
-      const right = Math.max(8, Math.min(window.innerWidth - size, drag.right - dx))
-      const bottom = Math.max(8, Math.min(window.innerHeight - size, drag.bottom + dy))
+      // right/bottom are distances from viewport edges: moving cursor right/down shrinks them.
+      const DAMP = 0.8 // slight slowdown for smoother drag feel
+      const right = Math.max(8, Math.min(window.innerWidth - size, drag.right - dx * DAMP))
+      const bottom = Math.max(8, Math.min(window.innerHeight - size, drag.bottom - dy * DAMP))
       frameRef.current.style.right = `${right}px`
       frameRef.current.style.bottom = `${bottom}px`
     }
