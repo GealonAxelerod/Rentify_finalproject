@@ -51,7 +51,7 @@ export default function Search() {
         {/* Search Bar */}
         <div style={{ display: 'flex', gap: 8 }}>
           <div style={{
-            flex: 1, display: 'flex', alignItems: 'center', gap: 8,
+            flex: 1, height: 44, display: 'flex', alignItems: 'center', gap: 12,
             background: 'var(--surface-2)', borderRadius: 12, padding: '11px 14px',
             border: query ? '1.5px solid var(--accent)' : '1.5px solid var(--line-1)',
             transition: 'border-color 0.15s',

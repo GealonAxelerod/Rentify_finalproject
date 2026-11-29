@@ -108,7 +108,7 @@ export default function MyRentals() {
           </div>
         ) : (
           visibleRentals.map(rental => (
-            <div key={rental.id} className="card card-hoverable" style={{ marginBottom: 12 }}>
+            <div key={rental.id} className="card card-hoverable" style={{ marginBottom: 12, border: '2px solid #BFDBFE', borderRadius: 16 }}>
               <div style={{ display: 'flex', gap: 14, padding: '16px 18px' }}>
                 <img src={rental.image} alt={rental.item}
                   style={{ width: 76, height: 76, borderRadius: 12, objectFit: 'cover', flexShrink: 0 }} />
@@ -139,13 +139,13 @@ export default function MyRentals() {
                 {(rental.status === 'active' || rental.status === 'upcoming') && (
                   <button onClick={() => navigate(`/item/${getItemId(rental)}`)} style={{
                     flex: 1, padding: '9px', borderRadius: 10,
-                    border: '1.5px solid var(--line-1)', background: 'var(--surface)',
-                    color: 'var(--ink-1)', fontSize: 13, fontWeight: 600,
+                    border: '1.5px solid #BFDBFE', background: 'var(--surface)',
+                    color: 'var(--accent)', fontSize: 13, fontWeight: 600,
                     display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 4,
                     transition: 'all 0.15s',
                   }}
-                  onMouseEnter={e => { e.currentTarget.style.borderColor = 'var(--accent-line)'; e.currentTarget.style.background = 'var(--surface-2)'; }}
-                  onMouseLeave={e => { e.currentTarget.style.borderColor = ''; e.currentTarget.style.background = ''; }}
+                  onMouseEnter={e => { e.currentTarget.style.borderColor = '#2563EB'; e.currentTarget.style.background = '#EFF6FF'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(37,99,235,0.08)'; }}
+                  onMouseLeave={e => { e.currentTarget.style.borderColor = '#BFDBFE'; e.currentTarget.style.background = ''; e.currentTarget.style.boxShadow = ''; }}
                   >
                     <FileText size={14} /> Details
                   </button>
