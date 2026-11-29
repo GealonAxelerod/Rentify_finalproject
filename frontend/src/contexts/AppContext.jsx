@@ -116,6 +116,10 @@ export function AppProvider({ children }) {
     setNotifications(prev => [{ id: Date.now(), read: false, ...notification }, ...prev]);
   };
 
+  const deleteNotification = (id) => {
+    setNotifications(prev => prev.filter(n => n.id !== id));
+  };
+
   const markNotificationRead = (id) => {
     setNotifications(prev => prev.map(n => n.id === id ? { ...n, read: true } : n));
   };
@@ -193,7 +197,7 @@ export function AppProvider({ children }) {
     <AppContext.Provider value={{
       isLoggedIn, setIsLoggedIn, user, setUser, updateUser, login, register, logout, items,
       favorites, toggleFavorite, isFavorited,
-      rentals, addRental, updateRental, notifications, addNotification,
+      rentals, addRental, updateRental, notifications, addNotification, deleteNotification,
       markNotificationRead, markAllNotificationsRead, clearNotifications,
       cart, addToCart, removeFromCart, isInCart,
       theme, setTheme, toggleTheme,
