@@ -1,4 +1,4 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { Routes, Route, Navigate, Link, NavLink, useNavigate, useLocation } from 'react-router-dom'
 import { Bell, User, ShoppingCart, X, Trash2, ArrowRight, Moon, Sun } from 'lucide-react'
 import { useApp } from './contexts/AppContext'
@@ -143,7 +143,7 @@ function GetLayout({ children }) {
                     <img src={c.image} alt="" className="cart-drawer-item-img" />
                     <div className="cart-drawer-item-body">
                       <span className="cart-drawer-item-name">{c.title}</span>
-                      <span className="cart-drawer-item-price">${c.price}<span> /day</span></span>
+                      <span className="cart-drawer-item-price">₱{c.price}<span> /day</span></span>
                     </div>
                     <button className="cart-drawer-item-remove" onClick={() => removeFromCart(c.id)} aria-label={`Remove ${c.title} from cart`}>
                       <Trash2 size={15} />
@@ -154,7 +154,7 @@ function GetLayout({ children }) {
               <div className="cart-drawer-footer">
                 <div className="cart-drawer-subtotal">
                   <span>Subtotal</span>
-                  <strong>${cartSubtotal}<span> /day</span></strong>
+                  <strong>₱{cartSubtotal}<span> /day</span></strong>
                 </div>
                 <button className="cart-drawer-checkout" onClick={goCheckout}>
                   Reserve items <ArrowRight size={16} />

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { ChevronLeft, Link2, MessageCircle, MoreHorizontal, Check } from 'lucide-react';
 
 export default function ShareSheet({ item, onClose }) {
@@ -10,7 +10,7 @@ export default function ShareSheet({ item, onClose }) {
   }, []);
 
   const shareUrl = `${window.location.origin}/item/${item.id}`;
-  const shareText = `Check out "${item.title}" for rent — ₱${item.price}/day on Rentify!`;
+  const shareText = `Check out "${item.title}" for rent — ₱₱{item.price}/day on Rentify!`;
 
   const handleCopyLink = async () => {
     try {
