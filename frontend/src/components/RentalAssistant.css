@@ -1,7 +1,19 @@
-.rental-assistant { position: fixed; right: max(20px,calc((100vw - 1200px)/2)); bottom: 20px; z-index: 120; font-family: var(--font); }
-.assistant-toggle { min-height: 52px; padding: 0 17px; display: flex; align-items: center; justify-content: center; gap: 9px; border: 0; border-radius: 999px; color: var(--surface); background: var(--primary); box-shadow: 0 8px 26px #18395f38; font-size: 12px; font-weight: 650; }
+/* Fixed, viewport-relative container — the toggle floats at the bottom-right of
+   the visible screen. Drag writes right/bottom straight to this element. */
+.rental-assistant { position: fixed; right: max(20px,calc((100vw - 1200px)/2)); bottom: 20px; z-index: 140; }
+.app-frame .rental-assistant { bottom: max(90px,calc(68px + env(safe-area-inset-bottom))); }
+.assistant-toggle {
+  position: relative; z-index: 1;
+  width: 52px; height: 52px; min-width: 52px; min-height: 52px;
+  display: flex; align-items: center; justify-content: center;
+  border: 0; border-radius: 50%; color: var(--surface); background: var(--primary);
+  box-shadow: 0 8px 26px #18395f38;
+  touch-action: none; /* pointer drags never turn into page scrolls */
+  cursor: grab; user-select: none; -webkit-user-select: none;
+}
 .assistant-toggle:hover { background: #255ea7; }
-.assistant-panel { position: absolute; right: 0; bottom: 64px; width: min(370px,calc(100vw - 28px)); height: min(520px,calc(100vh - 110px)); display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); box-shadow: 0 18px 55px #18395f29; }
+.assistant-toggle.is-dragging { cursor: grabbing; }
+.assistant-panel { position: absolute; right: 0; bottom: 64px; width: min(370px,calc(100vw - 28px)); height: min(520px,calc(100vh - 110px)); z-index: 0; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); box-shadow: 0 18px 55px #18395f29; }
 .assistant-header { min-height: 62px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid #edf2f8; background: var(--surface-2); }
 .assistant-header > div { min-width: 0; display: grid; gap: 3px; }
 .assistant-header strong { color: var(--ink-1); font-size: 13px; }
@@ -29,8 +41,8 @@
 
 @media (max-width: 640px) {
   .rental-assistant { right: 13px; bottom: max(14px,env(safe-area-inset-bottom)); }
-  .app-frame .rental-assistant { bottom: max(82px,calc(68px + env(safe-area-inset-bottom))); }
-  .assistant-toggle { min-height: 47px; padding: 0 14px; font-size: 11px; }
+  .app-frame .rental-assistant { bottom: max(86px,calc(68px + env(safe-area-inset-bottom))); }
+  .assistant-toggle { width: 48px; height: 48px; min-width: 48px; min-height: 48px; }
   .assistant-panel { right: -3px; bottom: 59px; height: min(490px,calc(100dvh - 100px)); }
 }
 

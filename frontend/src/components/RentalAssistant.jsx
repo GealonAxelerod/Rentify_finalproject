@@ -13,53 +13,81 @@ export default function RentalAssistant() {
   ])
   const [position, setPosition] = useState(() => {
     try {
-      const stored = localStorage.getItem('rentify_assistant_position')
-      if (stored) return JSON.parse(stored)
+      const stored = JSON.parse(localStorage.getItem('rentify_assistant_position') || 'null')
+      if (stored && Number.isFinite(stored.right) && Number.isFinite(stored.bottom)) {
+        // Clamp any stale/corrupt saved position so the button is always visible.
+        return {
+          right: Math.max(8, Math.min(window.innerWidth - 60, stored.right)),
+          bottom: Math.max(8, Math.min(window.innerHeight - 60, stored.bottom)),
+        }
+      }
     } catch {}
     return null
   })
   const [dragging, setDragging] = useState(false)
-  const [dragStart, setDragStart] = useState(null)
+  const frameRef = useRef(null)
   const toggleRef = useRef(null)
+  const dragRef = useRef(null)
+  const suppressClick = useRef(false)
 
   useEffect(() => {
     if (position) localStorage.setItem('rentify_assistant_position', JSON.stringify(position))
   }, [position])
 
-  const handlePointerDown = (e) => {
-    if (e.button !== 0) return
+  // Drag handling: while moving we write styles straight to the fixed container
+  // (frameRef) so React never re-renders mid-drag → no dropped frames.
+  // Position is committed to state (and localStorage) once on pointer up.
+  const handlePointerDown = (event) => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return
     const rect = toggleRef.current?.getBoundingClientRect()
     if (!rect) return
-    setDragStart({ x: e.clientX, y: e.clientY, right: rect.right, bottom: rect.bottom })
-    setDragging(false)
-    window.addEventListener('pointermove', handlePointerMove)
-    window.addEventListener('pointerup', handlePointerUp)
+    dragRef.current = { x: event.clientX, y: event.clientY, right: rect.right, bottom: rect.bottom, moved: false }
+    event.currentTarget.setPointerCapture?.(event.pointerId)
   }
 
-  const handlePointerMove = (e) => {
-    if (!dragStart) return
-    const dx = e.clientX - dragStart.x
-    const dy = e.clientY - dragStart.y
-    if (!dragging && (Math.abs(dx) > 4 || Math.abs(dy) > 4)) {
+  const handlePointerMove = (event) => {
+    const drag = dragRef.current
+    if (!drag || !frameRef.current) return
+    const dx = event.clientX - drag.x
+    const dy = event.clientY - drag.y
+    if (!drag.moved && (Math.abs(dx) > 4 || Math.abs(dy) > 4)) {
+      drag.moved = true
       setDragging(true)
     }
-    if (dragging) {
-      const newRight = dragStart.right - dx
-      const newBottom = dragStart.bottom + dy
-      const maxRight = window.innerWidth - 52
-      const maxBottom = window.innerHeight - 52
-      setPosition({
-        right: Math.max(12, Math.min(maxRight, newRight)),
-        bottom: Math.max(12, Math.min(maxBottom, newBottom)),
-      })
+    if (drag.moved) {
+      const size = frameRef.current.offsetWidth
+      const right = Math.max(8, Math.min(window.innerWidth - size, drag.right - dx))
+      const bottom = Math.max(8, Math.min(window.innerHeight - size, drag.bottom + dy))
+      frameRef.current.style.right = `${right}px`
+      frameRef.current.style.bottom = `${bottom}px`
     }
   }
 
   const handlePointerUp = () => {
-    window.removeEventListener('pointermove', handlePointerMove)
-    window.removeEventListener('pointerup', handlePointerUp)
-    setDragStart(null)
+    const drag = dragRef.current
+    dragRef.current = null
+    if (!drag) return
+    if (drag.moved) {
+      suppressClick.current = true
+      setPosition({
+        right: parseFloat(frameRef.current?.style.right) || 20,
+        bottom: parseFloat(frameRef.current?.style.bottom) || 20,
+      })
+    }
     setDragging(false)
+  }
+
+  const handlePointerCancel = () => {
+    dragRef.current = null
+    setDragging(false)
+  }
+
+  const handleToggleClick = () => {
+    if (suppressClick.current) {
+      suppressClick.current = false
+      return
+    }
+    setIsOpen(open => !open)
   }
 
   const sendMessage = async (event) => {
@@ -94,10 +122,12 @@ export default function RentalAssistant() {
     }
   }
 
-  const style = position ? { right: 'auto', bottom: 'auto', left: `${window.innerWidth - position.right - 52}px`, top: `${window.innerHeight - position.bottom - 52}px` } : {}
-
   return (
-    <div className="rental-assistant" style={style}>
+    <div
+      className="rental-assistant"
+      ref={frameRef}
+      style={position ? { right: `${position.right}px`, bottom: `${position.bottom}px` } : undefined}
+    >
       {isOpen && (
         <section className="assistant-panel" aria-label="Rental recommendations">
           <header className="assistant-header">
@@ -135,18 +165,17 @@ export default function RentalAssistant() {
       )}
       <button
         ref={toggleRef}
-        className="assistant-toggle"
+        className={`assistant-toggle${dragging ? ' is-dragging' : ''}`}
         type="button"
         aria-label={isOpen ? 'Close rental helper' : 'Ask for rental recommendations'}
         aria-expanded={isOpen}
-        onClick={() => {
-          if (!dragging) setIsOpen(open => !open)
-        }}
+        onClick={handleToggleClick}
         onPointerDown={handlePointerDown}
-        style={{ cursor: dragging ? 'grabbing' : position ? 'grab' : undefined }}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerCancel}
       >
-        {isOpen ? <X size={22} /> : <MessageCircle size={22} />}
-        {!isOpen && <span>Need a rental?</span>}
+        {isOpen ? <X size={24} /> : <MessageCircle size={24} />}
       </button>
     </div>
   )

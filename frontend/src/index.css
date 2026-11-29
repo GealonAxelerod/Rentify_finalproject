@@ -495,6 +495,7 @@ h3 { font-size: 17px; font-weight: 600; }
   }
 }
 
-/* Ensure page content sits above the ambient layers */
-.app-frame > * { position: relative; z-index: 1; }
-.page { position: relative; z-index: 1; }
+/* Ensure main content surfaces sit above the ambient layers.
+   Targeted selectors only — do NOT blanket-lift .app-frame children,
+   that would break fixed/absolute overlays (cart drawer, bottom nav). */
+.page, .storefront, .auth-main { position: relative; z-index: 1; }
