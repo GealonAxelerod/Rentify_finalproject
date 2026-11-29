@@ -357,7 +357,7 @@ export default function Reserve() {
 
             <div style={{
               background: 'var(--surface-1)', borderRadius: 16, padding: '18px 16px',
-              border: '1px solid var(--line-1)', marginBottom: 20, maxHeight: 180, overflowY: 'auto',
+              border: '1px solid var(--line-1)', marginBottom: 20,
             }}>
               <h3 style={{ fontSize: 15, fontWeight: 700, marginBottom: 12, color: 'var(--ink-1)' }}>Rental Agreement</h3>
               <p style={{ fontSize: 13, color: 'var(--ink-3)', lineHeight: 1.8 }}>
