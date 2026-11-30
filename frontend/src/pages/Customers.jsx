@@ -9,10 +9,42 @@ import {
   Eye,
 } from 'lucide-react'
 
+const formatDate = (isoString) => {
+  if (!isoString) return '—';
+  try {
+    const date = new Date(isoString);
+    return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) +
+           ', ' + date.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
+  } catch {
+    return '—';
+  }
+};
+
 export default function Customers() {
   const [searchTerm, setSearchTerm] = useState('')
-const [selectedCustomer, setSelectedCustomer] = useState(null)
-const [statusFilter, setStatusFilter] = useState('All')
+  const [selectedCustomer, setSelectedCustomer] = useState(null)
+  const [statusFilter, setStatusFilter] = useState('All')
+  const [loginLog, setLoginLog] = useState(() => {
+    try {
+      const saved = localStorage.getItem('rentify_login_log');
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem('rentify_login_log');
+      setLoginLog(saved ? JSON.parse(saved) : []);
+    } catch {
+      setLoginLog([]);
+    }
+  }, []);
+
+  const getLoginEntry = (email) => {
+    return loginLog.find(entry => entry.email === email) || {};
+  };
 
 const toggleCustomerStatus = (customerId) => {
   setCustomers((prevCustomers) =>
@@ -189,6 +221,8 @@ useEffect(() => {
                 <th>Email Address</th>
                 <th>Phone Number</th>
                 <th>Date Joined</th>
+                <th>Last Login</th>
+                <th>Last Logout</th>
                 <th>Status</th>
                 <th>Action</th>
               </tr>
@@ -196,32 +230,37 @@ useEffect(() => {
 
             <tbody>
               {filteredCustomers.length > 0 ? (
-                filteredCustomers.map((customer) => (
-                  <tr key={customer.id}>
-                    <td>{customer.name}</td>
-                    <td>{customer.email}</td>
-                    <td>{customer.phone}</td>
-                    <td>{customer.joined}</td>
-                    <td>
-                      <span className={`cu-status ${customer.status.toLowerCase()}`}>
-                        {customer.status}
-                      </span>
-                    </td>
-                    <td>
-                      <button
-                        className="cu-view-btn"
-                        title="View customer"
-                        aria-label={`View ${customer.name}`}
-                        onClick={() => setSelectedCustomer(customer)}
-                      >
-                        <Eye size={16} />
-                      </button>
-                    </td>
-                  </tr>
-                ))
+                filteredCustomers.map((customer) => {
+                  const loginEntry = getLoginEntry(customer.email);
+                  return (
+                    <tr key={customer.id}>
+                      <td>{customer.name}</td>
+                      <td>{customer.email}</td>
+                      <td>{customer.phone}</td>
+                      <td>{customer.joined}</td>
+                      <td>{formatDate(loginEntry.lastLogin)}</td>
+                      <td>{formatDate(loginEntry.lastLogout)}</td>
+                      <td>
+                        <span className={`cu-status ${customer.status.toLowerCase()}`}>
+                          {customer.status}
+                        </span>
+                      </td>
+                      <td>
+                        <button
+                          className="cu-view-btn"
+                          title="View customer"
+                          aria-label={`View ${customer.name}`}
+                          onClick={() => setSelectedCustomer(customer)}
+                        >
+                          <Eye size={16} />
+                        </button>
+                      </td>
+                    </tr>
+                  );
+                })
               ) : (
                 <tr>
-                  <td colSpan="6" className="cu-empty">
+                  <td colSpan="8" className="cu-empty">
                     No customers found.
                   </td>
                 </tr>
@@ -248,6 +287,8 @@ useEffect(() => {
               <p><strong>Email:</strong> {selectedCustomer.email}</p>
               <p><strong>Phone:</strong> {selectedCustomer.phone}</p>
               <p><strong>Date Joined:</strong> {selectedCustomer.joined}</p>
+              <p><strong>Last Login:</strong> {formatDate(getLoginEntry(selectedCustomer.email).lastLogin)}</p>
+              <p><strong>Last Logout:</strong> {formatDate(getLoginEntry(selectedCustomer.email).lastLogout)}</p>
               <p>
                 <strong>Status:</strong>{' '}
                 <span className={`cu-status ${selectedCustomer.status.toLowerCase()}`}>

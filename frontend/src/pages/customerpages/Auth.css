@@ -203,6 +203,29 @@
 }
 
 .auth-form { display: grid; gap: 18px; }
+
+/* Sign-in / sign-up cross-dissolve. The active pane sits in normal flow and
+   sizes .auth-dissolve; the hidden pane is stacked absolutely on top of it via
+   its inline style, so the card's height tracks the active pane and never
+   jumps. The outgoing pane fades out while the incoming pane fades in from
+   below. Opacity/transform are transitioned here so the style-prop flip tweens
+   on commit (rather than snapping); JS in AuthPage eases the container's own
+   height in step during the swap. */
+.auth-dissolve {
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-pane {
+  will-change: opacity, transform;
+  transition:
+    opacity 250ms cubic-bezier(0.4, 0, 0.2, 1),
+    transform 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-pane { transition: none; }
+}
 .auth-field { min-width: 0; display: grid; gap: 7px; }
 .auth-field label { color: var(--ink-2); font-size: 12px; font-weight: 650; }
 .auth-input-wrap { position: relative; }
@@ -511,26 +534,22 @@
      so sign-in and sign-up stay the same size when switching on small screens */
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .auth-shell *, .auth-shell *::before, .auth-shell *::after { scroll-behavior: auto!important; transition-duration: .01ms!important; }
-}
-
 /* Dark theme overrides for Auth.css */
 [data-theme="dark"] .auth-shell { background: var(--bg); }
 [data-theme="dark"] .auth-main { background: var(--bg); }
 [data-theme="dark"] .auth-card {
-  background: var(--surface);
+  background: #1C2B47;
   border-color: var(--line-1);
   box-shadow: var(--shadow-md);
 }
 [data-theme="dark"] .auth-input {
-  background: var(--surface-2);
+  background: #131F35;
   color: var(--ink-1);
   border-color: var(--line-1);
 }
 [data-theme="dark"] .auth-input::placeholder { color: var(--ink-4); }
 [data-theme="dark"] .auth-input:focus {
-  background: var(--surface);
+  background: #17233C;
   border-color: var(--accent);
   box-shadow: 0 0 0 3px var(--accent-shadow);
 }

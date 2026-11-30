@@ -23,6 +23,7 @@ import {
   Camera,
   Wind,
   Navigation,
+  Download,
 } from 'lucide-react'
 import { useAdmin } from '../../contexts/AdminContext'
 import './AdminOverview.css'
@@ -206,6 +207,91 @@ function today() {
   })
 }
 
+/* ─── CSV Export Helpers ────────────────────────────────────── */
+function escapeCsvField(field) {
+  if (field === null || field === undefined) return ''
+  const str = String(field)
+  // Quote fields containing commas, double quotes, or newlines
+  if (str.includes(',') || str.includes('"') || str.includes('\n')) {
+    return '"' + str.replace(/"/g, '""') + '"'
+  }
+  return str
+}
+
+function buildCsv(headers, rows) {
+  const headerLine = headers.map(escapeCsvField).join(',')
+  const rowLines = rows.map((row) => row.map(escapeCsvField).join(','))
+  return [headerLine, ...rowLines].join('\n')
+}
+
+function downloadCsv(csvContent, filename) {
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' })
+  const url = URL.createObjectURL(blob)
+  const link = document.createElement('a')
+  link.href = url
+  link.download = filename
+  document.body.appendChild(link)
+  link.click()
+  document.body.removeChild(link)
+  URL.revokeObjectURL(url)
+}
+
+/* ─── Analytics Helpers ─────────────────────────────────────── */
+function parseDateRange(dateStr) {
+  // Parses strings like "Nov 29 – Dec 3, 2026" and returns { start, end } as Date objects
+  const parts = dateStr.split('–').map((s) => s.trim())
+  if (parts.length !== 2) return { start: null, end: null }
+  const start = new Date(parts[0])
+  const end = new Date(parts[1])
+  return { start: isNaN(start.getTime()) ? null : start, end: isNaN(end.getTime()) ? null : end }
+}
+
+function computeRequestsPerWeek(requests) {
+  if (!requests.length) return 0
+  // Use request date range to determine period; fall back to 4 weeks
+  let earliest = null
+  let latest = null
+  requests.forEach((r) => {
+    const { start, end } = parseDateRange(r.date)
+    if (start && (!earliest || start < earliest)) earliest = start
+    if (end && (!latest || end > latest)) latest = end
+  })
+  if (!earliest || !latest) return Math.round(requests.length / 4) // fallback
+  const diffWeeks = Math.max(1, (latest - earliest) / (7 * 24 * 60 * 60 * 1000))
+  return Math.round((requests.length / diffWeeks) * 10) / 10 // 1 decimal
+}
+
+function computeAvgProcessingTime(requests) {
+  // For pending requests: time since request (timeAgo)
+  // For accepted/declined: assume processing completed at status change.
+  // We approximate using timeAgo for pending; for accepted/declined use a fixed average.
+  // This is a reasonable demo approximation; real data would have timestamps.
+  const pending = requests.filter((r) => r.status === 'pending')
+  const processed = requests.filter((r) => r.status !== 'pending')
+  if (!processed.length && !pending.length) return '—'
+  // Parse timeAgo like "12m ago", "45m ago", "2h ago", "1d ago"
+  function parseTimeAgo(ta) {
+    const m = ta.match(/(\d+)\s*([mhd])/)
+    if (!m) return 60 // default 1h
+    const val = parseInt(m[1], 10)
+    const unit = m[2]
+    if (unit === 'm') return val
+    if (unit === 'h') return val * 60
+    if (unit === 'd') return val * 60 * 24
+    return 60
+  }
+  const pendingMins = pending.reduce((sum, r) => sum + parseTimeAgo(r.timeAgo), 0)
+  // Assume processed requests took ~2 hours on average (demo)
+  const processedMins = processed.length * 120
+  const totalMins = pendingMins + processedMins
+  const totalCount = pending.length + processed.length
+  const avgMins = Math.round(totalMins / totalCount)
+  if (avgMins < 60) return `${avgMins} min`
+  const hrs = Math.floor(avgMins / 60)
+  const mins = avgMins % 60
+  return mins ? `${hrs}h ${mins}m` : `${hrs}h`
+}
+
 function BarChart({ data }) {
   const max = Math.max(...data.map((d) => d.value))
   return (
@@ -264,6 +350,53 @@ export default function AdminOverview() {
   const [searchQuery, setSearchQuery] = useState('')
   const [listingSearch, setListingSearch] = useState('')
   const [notifOpen, setNotifOpen] = useState(false)
+  const [exportType, setExportType] = useState('requests')
+  const [exportDone, setExportDone] = useState(false)
+
+  /* Computed analytics */
+  const requestsPerWeek = useMemo(() => computeRequestsPerWeek(requests), [requests])
+  const avgProcessingTime = useMemo(() => computeAvgProcessingTime(requests), [requests])
+
+  const handleExport = () => {
+    let csv = ''
+    let filename = 'rentify-export.csv'
+    switch (exportType) {
+      case 'requests':
+        csv = buildCsv(
+          ['ID', 'Customer', 'Item', 'Category', 'Date', 'Duration', 'Message', 'Price (PHP)', 'Status', 'Submitted'],
+          requests.map((r) => [r.id, r.customer, r.item, r.category, r.date, r.duration, r.message, r.price, r.status, r.timeAgo])
+        )
+        filename = 'rentify-requests.csv'
+        break
+      case 'listings':
+        csv = buildCsv(
+          ['ID', 'Name', 'Category', 'Price per Day (PHP)', 'Status'],
+          LISTINGS.map((l) => [l.id, l.name, l.category, l.price, l.status])
+        )
+        filename = 'rentify-listings.csv'
+        break
+      case 'earnings':
+        csv = buildCsv(
+          ['Period', 'Interval', 'Earnings (PHP)'],
+          Object.entries(EARNINGS_DATA).flatMap(([period, rows]) => rows.map((d) => [period, d.label, d.value]))
+        )
+        filename = 'rentify-earnings.csv'
+        break
+      case 'analytics':
+        csv = buildCsv(
+          ['Metric', 'Value', 'Notes'],
+          [
+            ['Requests per week', requestsPerWeek, `${requests.length} requests across the active booking period`],
+            ['Average processing time', avgProcessingTime, 'Pending: time since request; resolved: assumed ~2h handling (demo data has no decision timestamps)'],
+          ]
+        )
+        filename = 'rentify-analytics.csv'
+        break
+    }
+    downloadCsv(csv, filename)
+    setExportDone(true)
+    setTimeout(() => setExportDone(false), 2200)
+  }
 
   const pendingRequests = requests.filter((r) => r.status === 'pending')
 const acceptedRequests = requests.filter((r) => r.status === 'accepted')
@@ -462,6 +595,53 @@ const filteredListings = useMemo(() => {
           </div>
         </div>
 
+        {/* Card 5 — Requests per Week */}
+        <div className="ov-stat-card ov-stat-blue" style={{ background: 'linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%)', borderColor: 'var(--accent-line)' }}>
+          <div className="ov-stat-body">
+            <div className="ov-stat-top">
+              <span className="ov-stat-label">Requests / Week</span>
+              <span className="ov-stat-icon" style={{ background: '#2563EB', color: '#fff', boxShadow: '0 4px 10px rgba(37, 99, 235, 0.25)' }}>
+                <TrendingUp size={18} />
+              </span>
+            </div>
+            <div className="ov-stat-value">{requestsPerWeek}</div>
+            <div className="ov-stat-change muted">Based on active booking window</div>
+          </div>
+        </div>
+
+        {/* Card 6 — Average Processing Time */}
+        <div className="ov-stat-card ov-stat-green" style={{ background: 'linear-gradient(135deg, rgba(16,185,129,0.14) 0%, rgba(16,185,129,0.22) 100%)', borderColor: 'rgba(16,185,129,0.35)' }}>
+          <div className="ov-stat-body">
+            <div className="ov-stat-top">
+              <span className="ov-stat-label">Avg Process Time</span>
+              <span className="ov-stat-icon" style={{ background: '#10B981', color: '#fff', boxShadow: '0 4px 10px rgba(16,185,129,0.35)' }}>
+                <Clock size={18} />
+              </span>
+            </div>
+            <div className="ov-stat-value">{avgProcessingTime}</div>
+            <div className="ov-stat-change muted">Pending: time since submission; completed: assumed ~2h</div>
+          </div>
+        </div>
+
+      </div>
+
+      {/* ── Export Control ── */}
+      <div className="ov-export-row">
+        <div className="ov-export-label">
+          <Download size={16} />
+          Export data
+        </div>
+        <div className="ov-export-controls">
+          <select className="ov-export-select" value={exportType} onChange={(e) => setExportType(e.target.value)}>
+            <option value="requests">Rental Requests</option>
+            <option value="listings">Listings</option>
+            <option value="earnings">Earnings</option>
+            <option value="analytics">Analytics</option>
+          </select>
+          <button className="ov-export-btn" onClick={handleExport} disabled={exportDone}>
+            {exportDone ? 'Downloaded ✓' : 'Download CSV'}
+          </button>
+        </div>
       </div>
 
       {/* ── Mid Row: Requests + Listings ── */}
