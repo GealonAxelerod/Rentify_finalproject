@@ -1,10 +1,22 @@
 import { useState } from 'react';
-import { SlidersHorizontal, Search as SearchIcon } from 'lucide-react';
+import { Camera, Gamepad2, House, LayoutGrid, Shirt, SlidersHorizontal, Smartphone, Trophy, Wrench } from 'lucide-react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import ItemCard from '../../components/ItemCard';
 import { categories } from '../../data/mockData';
 import { useApp } from '../../contexts/AppContext';
 import BackButton from '../../components/BackButton';
+import SearchBar from '../../components/SearchBar';
+
+const CATEGORY_ICONS = {
+  all: LayoutGrid,
+  electronics: Smartphone,
+  cameras: Camera,
+  gaming: Gamepad2,
+  tools: Wrench,
+  sports: Trophy,
+  fashion: Shirt,
+  home: House,
+};
 
 export default function Search() {
   const navigate = useNavigate();
@@ -33,67 +45,45 @@ export default function Search() {
   else if (sortBy === 'rating') results = [...results].sort((a, b) => b.rating - a.rating);
 
   return (
-    <div className="page">
+    <div className="page search-page">
       {/* Sticky Header */}
-      <div style={{
-        background: 'var(--surface)', padding: '12px 20px', position: 'sticky', top: 0, zIndex: 50,
-        borderBottom: '1px solid var(--line-2)',
-      }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12 }}>
+      <div className="search-sticky-header">
+        <div className="search-title-row">
           <BackButton label="Back to previous page" />
-          <h1 style={{ fontSize: 20, fontWeight: 700, color: 'var(--ink-1)' }}>Search</h1>
+          <h1>Browse rentals</h1>
         </div>
         {/* Search Bar */}
-        <div style={{ display: 'flex', gap: 8 }}>
-          <div className="rentify-search-input" style={{
-            flex: 1, height: 44, display: 'flex', alignItems: 'center', gap: 12,
-            background: 'var(--surface-2)', borderRadius: 12, padding: '11px 14px',
-            border: '1px solid #2563EB',
-            transition: 'border-color 0.15s, box-shadow 0.15s',
-          }}>
-            <SearchIcon size={16} color="var(--ink-4)" />
-            <input value={query} onChange={e => setQuery(e.target.value)}
-              placeholder="What do you need?" style={{
-                flex: 1, border: 'none', outline: 'none', background: 'transparent',
-                fontSize: 14, color: 'var(--ink-1)',
-              }} />
-          </div>
-          <button onClick={() => setFiltersOpen(open => !open)} aria-pressed={filtersOpen} style={{
-            width: 44, height: 44, borderRadius: 12,
-            background: filtersOpen ? 'var(--accent)' : 'var(--surface-2)',
-            border: filtersOpen ? 'none' : '1px solid var(--line-1)',
-            display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer',
-            transition: 'all 0.15s',
-          }}
-          onMouseEnter={e => { e.currentTarget.style.transform = 'scale(1.05)'; e.currentTarget.style.boxShadow = 'var(--accent-shadow)'; }}
-          onMouseLeave={e => { e.currentTarget.style.transform = ''; e.currentTarget.style.boxShadow = ''; }}>
+        <div className="search-page-tools">
+          <SearchBar value={query} onChange={setQuery} onSearch={setQuery} />
+          <button
+            className={`search-filter-toggle${filtersOpen ? ' active' : ''}`}
+            onClick={() => setFiltersOpen(open => !open)}
+            aria-pressed={filtersOpen}
+            aria-label="Toggle search filters"
+          >
             <SlidersHorizontal size={18} color={filtersOpen ? 'white' : 'var(--ink-3)'} />
           </button>
         </div>
         {filtersOpen && (
-          <div style={{
-            display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap',
-            marginTop: 12, padding: 12, background: 'var(--surface-2)',
-            borderRadius: 12, border: '1px solid var(--line-1)',
-          }}>
-            <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, fontWeight: 600, color: 'var(--ink-1)' }}>
+          <div className="search-filter-panel">
+            <label className="search-filter-group">
               Max $/day
               <input
                 type="number" min="0" value={maxPrice}
                 onChange={e => setMaxPrice(e.target.value)}
-                style={{ width: 70, padding: '8px 10px', fontSize: 13, borderRadius: 8, border: '1px solid var(--line-1)', background: 'var(--surface-1)', color: 'var(--ink-1)', outline: 'none' }}
+                className="search-filter-control"
               />
             </label>
-            <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, fontWeight: 600, color: 'var(--ink-1)' }}>
-              <input type="checkbox" checked={inStockOnly} onChange={e => setInStockOnly(e.target.checked)} />
+            <label className="search-filter-group search-filter-stock">
+              <input className="search-filter-checkbox" type="checkbox" checked={inStockOnly} onChange={e => setInStockOnly(e.target.checked)} />
               Available now
             </label>
-            <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, fontWeight: 600, color: 'var(--ink-1)' }}>
+            <label className="search-filter-group">
               Min rating
               <select
                 value={minRating}
                 onChange={e => setMinRating(e.target.value)}
-                style={{ width: 88, padding: '8px 8px', fontSize: 13, borderRadius: 8, border: '1px solid var(--line-1)', background: 'var(--surface-1)', color: 'var(--ink-1)', outline: 'none' }}
+                className="search-filter-control"
               >
                 <option value="">Any</option>
                 <option value="4.8">4.8+</option>
@@ -101,12 +91,12 @@ export default function Search() {
                 <option value="4.0">4.0+</option>
               </select>
             </label>
-            <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, fontWeight: 600, color: 'var(--ink-1)' }}>
+            <label className="search-filter-group">
               Max distance
               <select
                 value={maxDistance}
                 onChange={e => setMaxDistance(e.target.value)}
-                style={{ width: 96, padding: '8px 8px', fontSize: 13, borderRadius: 8, border: '1px solid var(--line-1)', background: 'var(--surface-1)', color: 'var(--ink-1)', outline: 'none' }}
+                className="search-filter-control"
               >
                 <option value="">Any</option>
                 <option value="2">2 mi</option>
@@ -115,35 +105,35 @@ export default function Search() {
               </select>
             </label>
             {(maxPrice || inStockOnly || minRating || maxDistance) && (
-              <button onClick={() => { setMaxPrice(''); setInStockOnly(false); setMinRating(''); setMaxDistance(''); }} style={{
-                fontSize: 12, fontWeight: 600, color: 'var(--accent)', background: 'none', border: 'none', cursor: 'pointer',
-                transition: 'opacity 0.15s',
-              }}
-              onMouseEnter={e => { e.currentTarget.style.opacity = 0.75; }}
-              onMouseLeave={e => { e.currentTarget.style.opacity = ''; }}>Clear filters</button>
+              <button
+                className="search-filter-clear"
+                onClick={() => { setMaxPrice(''); setInStockOnly(false); setMinRating(''); setMaxDistance(''); }}
+              >
+                Clear filters
+              </button>
             )}
           </div>
         )}
       </div>
 
       <div style={{ padding: '14px 20px 0' }}>
-        {/* Category Chips */}
-        <div style={{
-          display: 'flex', gap: 8, overflowX: 'auto', scrollbarWidth: 'none',
-          paddingBottom: 14, marginBottom: 14,
-        }}>
-          {categories.map(cat => (
-            <button key={cat.id} onClick={() => setCategory(cat.id)} style={{
-              padding: '7px 16px', borderRadius: 20, fontSize: 13, fontWeight: 600,
-              whiteSpace: 'nowrap', border: 'none', cursor: 'pointer',
-              background: category === cat.id ? 'var(--accent)' : 'var(--surface-1)',
-              color: category === cat.id ? 'white' : 'var(--ink-3)',
-              boxShadow: category === cat.id ? '0 2px 8px var(--accent-shadow)' : 'var(--shadow-sm)',
-              transition: 'all 0.15s',
-            }}
-            onMouseEnter={e => { if (category !== cat.id) { e.currentTarget.style.background = 'var(--surface-2)'; e.currentTarget.style.transform = 'translateY(-1px)'; }}}
-            onMouseLeave={e => { e.currentTarget.style.background = ''; e.currentTarget.style.transform = ''; }}>{cat.label}</button>
-          ))}
+        <div className="home-category-strip" role="group" aria-label="Rental categories">
+          {categories.map(cat => {
+            const Icon = CATEGORY_ICONS[cat.id];
+            const selected = category === cat.id;
+            return (
+              <button
+                className={`home-category-pill${selected ? ' active' : ''}`}
+                key={cat.id}
+                onClick={() => setCategory(cat.id)}
+                aria-pressed={selected}
+                type="button"
+              >
+                <Icon size={18} aria-hidden="true" />
+                <span>{cat.id === 'home' ? 'Household' : cat.label}</span>
+              </button>
+            );
+          })}
         </div>
 
         {/* Sort bar */}

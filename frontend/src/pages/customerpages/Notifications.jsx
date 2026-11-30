@@ -70,26 +70,26 @@ export default function Notifications() {
     <div className="page" onClick={closeContext}>
       {/* Header */}
       <div style={{
-        background: 'white',
+        background: 'var(--surface)',
         padding: '16px 20px',
         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-        borderBottom: '1px solid #E2E8F0',
+        borderBottom: '1px solid var(--border)',
         position: 'sticky', top: 0, zIndex: 50,
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
           <BackButton label="Back to previous page" />
-          <h1 style={{ fontSize: 20, fontWeight: 700, color: '#0F172A' }}>Notifications</h1>
+          <h1 style={{ fontSize: 20, fontWeight: 700, color: 'var(--ink-1)' }}>Notifications</h1>
         </div>
         {notifications.some(n => !n.read) && (
           <button
             onClick={markAllNotificationsRead}
             style={{
-              fontSize: 13, color: '#2563EB', fontWeight: 600,
+              fontSize: 13, color: 'var(--primary)', fontWeight: 600,
               background: 'none', border: 'none', cursor: 'pointer',
               padding: '6px 10px', borderRadius: 8,
               transition: 'background 0.15s',
             }}
-            onMouseEnter={e => e.currentTarget.style.background = '#EEF2FF'}
+            onMouseEnter={e => e.currentTarget.style.background = 'var(--accent-soft)'}
             onMouseLeave={e => e.currentTarget.style.background = 'none'}
           >
             Mark all read
@@ -106,12 +106,12 @@ export default function Notifications() {
               onClick={() => setShowClearConfirm(true)}
               style={{
                 display: 'flex', alignItems: 'center', gap: 5,
-                fontSize: 13, color: '#EF4444', fontWeight: 500,
+                fontSize: 13, color: 'var(--danger)', fontWeight: 500,
                 background: 'none', border: 'none', cursor: 'pointer',
                 padding: '6px 10px', borderRadius: 8,
                 transition: 'background 0.15s',
               }}
-              onMouseEnter={e => e.currentTarget.style.background = '#FEF2F2'}
+              onMouseEnter={e => e.currentTarget.style.background = 'var(--danger-soft)'}
               onMouseLeave={e => e.currentTarget.style.background = 'none'}
             >
               <Trash2 size={14} /> Clear all
@@ -122,13 +122,13 @@ export default function Notifications() {
         {/* Clear All confirmation */}
         {showClearConfirm && (
           <div style={{
-            padding: 16, background: '#FEF2F2', borderRadius: 12,
-            border: '1px solid #FECACA', marginBottom: 16,
+            padding: 16, background: 'var(--danger-soft)', borderRadius: 12,
+            border: '1px solid var(--danger-line)', marginBottom: 16,
             display: 'flex', flexDirection: 'column', gap: 12,
           }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <XCircle size={20} color="#EF4444" />
-              <span style={{ fontSize: 14, fontWeight: 600, color: '#0F172A' }}>
+              <XCircle size={20} color="var(--danger)" />
+              <span style={{ fontSize: 14, fontWeight: 600, color: 'var(--ink-1)' }}>
                 Clear all notifications?
               </span>
             </div>
@@ -137,23 +137,23 @@ export default function Notifications() {
                 onClick={() => setShowClearConfirm(false)}
                 style={{
                   flex: 1, padding: '10px', borderRadius: 8,
-                  border: '1.5px solid #E2E8F0', background: 'white',
-                  fontSize: 14, fontWeight: 500, color: '#64748B', cursor: 'pointer',
+                  border: '1px solid var(--border)', background: 'var(--surface)',
+                  fontSize: 14, fontWeight: 500, color: 'var(--secondary-text)', cursor: 'pointer',
                   transition: 'all 0.15s',
                 }}
-                onMouseEnter={e => { e.currentTarget.style.borderColor = '#94A3B8'; e.currentTarget.style.background = '#F8FAFC'; }}
-                onMouseLeave={e => { e.currentTarget.style.borderColor = '#E2E8F0'; e.currentTarget.style.background = 'white'; }}
+                onMouseEnter={e => { e.currentTarget.style.borderColor = 'var(--primary)'; e.currentTarget.style.background = 'var(--secondary-bg)'; }}
+                onMouseLeave={e => { e.currentTarget.style.borderColor = 'var(--border)'; e.currentTarget.style.background = 'var(--surface)'; }}
               >Cancel</button>
               <button
                 onClick={clearAll}
                 style={{
                   flex: 1, padding: '10px', borderRadius: 8,
-                  background: '#EF4444', color: 'white',
+                  background: 'var(--danger)', color: 'white',
                   fontSize: 14, fontWeight: 600, border: 'none', cursor: 'pointer',
                   transition: 'all 0.15s',
                 }}
                 onMouseEnter={e => { e.currentTarget.style.background = '#DC2626'; e.currentTarget.style.transform = 'translateY(-1px)'; }}
-                onMouseLeave={e => { e.currentTarget.style.background = '#EF4444'; e.currentTarget.style.transform = ''; }}
+                onMouseLeave={e => { e.currentTarget.style.background = 'var(--danger)'; e.currentTarget.style.transform = ''; }}
               >Clear All</button>
             </div>
           </div>
@@ -162,9 +162,9 @@ export default function Notifications() {
         {/* Empty state */}
         {notifications.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '60px 20px' }}>
-            <Bell size={48} color="#CBD5E1" style={{ margin: '0 auto 16px' }} />
-            <p style={{ color: '#64748B', fontWeight: 600 }}>No notifications</p>
-            <p style={{ color: '#94A3B8', fontSize: 13, marginTop: 4 }}>You're all caught up!</p>
+            <Bell size={48} color="var(--ink-4)" style={{ margin: '0 auto 16px' }} />
+            <p style={{ color: 'var(--secondary-text)', fontWeight: 600 }}>No notifications</p>
+            <p style={{ color: 'var(--ink-4)', fontSize: 13, marginTop: 4 }}>You're all caught up!</p>
           </div>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
@@ -178,18 +178,18 @@ export default function Notifications() {
                     display: 'flex', gap: 12,
                     padding: '13px 12px',
                     borderRadius: 12,
-                    background: notif.read ? 'transparent' : '#EEF2FF',
+                    background: notif.read ? 'transparent' : 'var(--accent-soft)',
                     cursor: 'pointer',
                     transition: 'background 0.15s, box-shadow 0.15s',
                     userSelect: 'none',
                     position: 'relative',
                   }}
                   onMouseEnter={e => {
-                    e.currentTarget.style.background = notif.read ? '#F1F5F9' : '#E0E7FF';
+                    e.currentTarget.style.background = notif.read ? 'var(--surface-2)' : 'var(--content-bg)';
                     e.currentTarget.style.boxShadow = '0 2px 8px rgba(0,0,0,0.06)';
                   }}
                   onMouseLeave={e => {
-                    e.currentTarget.style.background = notif.read ? 'transparent' : '#EEF2FF';
+                    e.currentTarget.style.background = notif.read ? 'transparent' : 'var(--accent-soft)';
                     e.currentTarget.style.boxShadow = '';
                   }}
                 >
@@ -198,13 +198,13 @@ export default function Notifications() {
                     <div style={{
                       position: 'absolute', left: 0, top: '50%', transform: 'translateY(-50%)',
                       width: 3, height: 32, borderRadius: 2,
-                      background: '#2563EB',
+                      background: 'var(--primary)',
                     }} />
                   )}
 
                   <div style={{
                     width: 44, height: 44, borderRadius: 12, flexShrink: 0,
-                    background: notif.read ? '#F1F5F9' : '#DBEAFE',
+                    background: notif.read ? 'var(--surface-2)' : 'var(--content-bg)',
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                     fontSize: 22,
                   }}>
@@ -215,11 +215,11 @@ export default function Notifications() {
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 }}>
                       <p style={{
                         fontWeight: notif.read ? 500 : 700,
-                        fontSize: 14, color: '#0F172A', margin: 0,
+                        fontSize: 14, color: 'var(--ink-1)', margin: 0,
                       }}>{notif.title}</p>
-                      <span style={{ fontSize: 11, color: '#94A3B8', flexShrink: 0 }}>{notif.time}</span>
+                      <span style={{ fontSize: 11, color: 'var(--ink-4)', flexShrink: 0 }}>{notif.time}</span>
                     </div>
-                    <p style={{ fontSize: 13, color: '#64748B', marginTop: 2, lineHeight: 1.4 }}>
+                    <p style={{ fontSize: 13, color: 'var(--secondary-text)', marginTop: 2, lineHeight: 1.4 }}>
                       {notif.message}
                     </p>
                   </div>
@@ -227,7 +227,7 @@ export default function Notifications() {
                   {!notif.read && (
                     <div style={{
                       width: 8, height: 8, borderRadius: '50%',
-                      background: '#2563EB', flexShrink: 0, marginTop: 6,
+                      background: 'var(--primary)', flexShrink: 0, marginTop: 6,
                     }} />
                   )}
                 </div>
@@ -237,8 +237,8 @@ export default function Notifications() {
                   <div style={{
                     margin: '2px 0 6px',
                     padding: '14px 16px',
-                    background: '#FEF2F2',
-                    border: '1.5px solid #FECACA',
+                    background: 'var(--danger-soft)',
+                    border: '1px solid var(--danger-line)',
                     borderRadius: 12,
                     display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12,
                     animation: 'fadeSlideIn 0.15s ease',
@@ -250,8 +250,8 @@ export default function Notifications() {
                       }
                     `}</style>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                      <AlertTriangle size={16} color="#EF4444" />
-                      <span style={{ fontSize: 13, fontWeight: 600, color: '#0F172A' }}>
+                      <AlertTriangle size={16} color="var(--danger)" />
+                      <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--ink-1)' }}>
                         Delete this notification?
                       </span>
                     </div>
@@ -260,24 +260,24 @@ export default function Notifications() {
                         onClick={(e) => { e.stopPropagation(); setDeleteConfirmId(null); }}
                         style={{
                           padding: '6px 14px', borderRadius: 8,
-                          border: '1.5px solid #E2E8F0', background: 'white',
-                          fontSize: 13, fontWeight: 500, color: '#64748B', cursor: 'pointer',
+                          border: '1px solid var(--border)', background: 'var(--surface)',
+                          fontSize: 13, fontWeight: 500, color: 'var(--secondary-text)', cursor: 'pointer',
                           transition: 'all 0.12s',
                         }}
-                        onMouseEnter={e => { e.currentTarget.style.borderColor = '#94A3B8'; e.currentTarget.style.background = '#F8FAFC'; }}
-                        onMouseLeave={e => { e.currentTarget.style.borderColor = '#E2E8F0'; e.currentTarget.style.background = 'white'; }}
+                        onMouseEnter={e => { e.currentTarget.style.borderColor = 'var(--primary)'; e.currentTarget.style.background = 'var(--secondary-bg)'; }}
+                        onMouseLeave={e => { e.currentTarget.style.borderColor = 'var(--border)'; e.currentTarget.style.background = 'var(--surface)'; }}
                       >Cancel</button>
                       <button
                         onClick={(e) => { e.stopPropagation(); confirmDelete(notif.id); }}
                         style={{
                           padding: '6px 14px', borderRadius: 8,
-                          background: '#EF4444', color: 'white',
+                          background: 'var(--danger)', color: 'white',
                           fontSize: 13, fontWeight: 600, border: 'none', cursor: 'pointer',
                           display: 'flex', alignItems: 'center', gap: 5,
                           transition: 'all 0.12s',
                         }}
                         onMouseEnter={e => { e.currentTarget.style.background = '#DC2626'; e.currentTarget.style.transform = 'translateY(-1px)'; }}
-                        onMouseLeave={e => { e.currentTarget.style.background = '#EF4444'; e.currentTarget.style.transform = ''; }}
+                        onMouseLeave={e => { e.currentTarget.style.background = 'var(--danger)'; e.currentTarget.style.transform = ''; }}
                       >
                         <Trash2 size={13} /> Delete
                       </button>
@@ -300,10 +300,10 @@ export default function Notifications() {
             top: contextMenu.y,
             left: contextMenu.x,
             zIndex: 200,
-            background: 'white',
+            background: 'var(--surface)',
             borderRadius: 12,
             boxShadow: '0 8px 30px rgba(0,0,0,0.15), 0 2px 8px rgba(0,0,0,0.08)',
-            border: '1px solid #E2E8F0',
+            border: '1px solid var(--border)',
             padding: '6px',
             minWidth: 160,
             animation: 'fadeSlideIn 0.12s ease',
@@ -315,14 +315,14 @@ export default function Notifications() {
               width: '100%', display: 'flex', alignItems: 'center', gap: 10,
               padding: '10px 12px', borderRadius: 8,
               background: 'none', border: 'none', cursor: 'pointer',
-              fontSize: 14, fontWeight: 500, color: '#EF4444',
+              fontSize: 14, fontWeight: 500, color: 'var(--danger)',
               transition: 'background 0.12s',
               textAlign: 'left',
             }}
-            onMouseEnter={e => e.currentTarget.style.background = '#FEF2F2'}
+            onMouseEnter={e => e.currentTarget.style.background = 'var(--danger-soft)'}
             onMouseLeave={e => e.currentTarget.style.background = 'none'}
           >
-            <Trash2 size={15} color="#EF4444" />
+            <Trash2 size={15} color="var(--danger)" />
             Delete notification
           </button>
         </div>

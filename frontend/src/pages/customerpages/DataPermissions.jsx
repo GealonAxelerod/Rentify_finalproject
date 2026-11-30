@@ -53,7 +53,7 @@ export default function DataPermissions() {
         {saved && (
           <div style={{
             position: 'fixed', top: 80, left: '50%', transform: 'translateX(-50%)', zIndex: 200,
-            background: '#087F73', color: 'white', padding: '12px 24px', borderRadius: 10,
+            background: 'var(--primary)', color: 'white', padding: '12px 24px', borderRadius: 10,
             display: 'flex', alignItems: 'center', gap: 8, fontWeight: 600, fontSize: 14,
             boxShadow: '0 4px 20px rgba(0,0,0,0.15)',
           }}>
@@ -121,7 +121,7 @@ export default function DataPermissions() {
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 2 }}>
                     <p style={{ fontSize: 14, fontWeight: 500, color: 'var(--ink-1)' }}>{item.label}</p>
                     {item.required && (
-                      <span style={{ fontSize: 10, fontWeight: 600, color: 'var(--warning)', background: '#FFFBEB', padding: '2px 6px', borderRadius: 4 }}>Required</span>
+                      <span style={{ fontSize: 10, fontWeight: 600, color: 'var(--primary)', background: 'var(--accent-soft)', padding: '2px 6px', borderRadius: 4 }}>Required</span>
                     )}
                   </div>
                   <p style={{ fontSize: 12, color: 'var(--ink-3)' }}>{item.desc}</p>

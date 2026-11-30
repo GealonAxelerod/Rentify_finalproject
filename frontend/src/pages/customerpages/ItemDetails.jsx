@@ -103,7 +103,7 @@ export default function ItemDetails() {
           <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: 8 }}>
             <h1 style={{ fontSize: 22, fontWeight: 800, color: 'var(--ink-1)', margin: 0, lineHeight: 1.2 }}>{item.title}</h1>
             <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-              <Star size={16} color="#F59E0B" fill="#F59E0B" />
+              <Star size={16} color="var(--rating-star)" fill="var(--rating-star)" />
               <span style={{ fontWeight: 700, fontSize: 15, color: 'var(--ink-1)' }}>{item.rating}</span>
               <span style={{ fontSize: 13, color: 'var(--ink-4)' }}>({reviewCount})</span>
             </div>
@@ -158,7 +158,7 @@ export default function ItemDetails() {
             {features.map((f, i) => (
               <div key={i} style={{
                 padding: '12px 14px', borderRadius: 12,
-                background: 'var(--surface-2)', border: '1px solid #2563EB',
+                background: 'var(--surface-2)', border: '1px solid var(--border)',
                 fontSize: 13, color: 'var(--ink-2)', fontWeight: 500,
               }}>
                 ✓ {f}
@@ -199,7 +199,7 @@ export default function ItemDetails() {
                   </div>
                   <div style={{ display: 'flex', gap: 2 }}>
                     {[...Array(5)].map((_, j) => (
-                      <Star key={j} size={12} color={j < review.rating ? '#F59E0B' : 'var(--line-1)'} fill={j < review.rating ? '#F59E0B' : 'none'} />
+                      <Star key={j} size={12} color={j < review.rating ? 'var(--rating-star)' : 'var(--line-1)'} fill={j < review.rating ? 'var(--rating-star)' : 'none'} />
                     ))}
                   </div>
                 </div>

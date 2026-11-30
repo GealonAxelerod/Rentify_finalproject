@@ -377,7 +377,7 @@ export default function Reserve() {
         {/* Step 2: Review & Agreement */}
         {step === 2 && (
           <>
-            <div style={{ background: 'var(--surface-1)', borderRadius: 16, padding: '18px 16px', border: '1px solid #2563EB', marginBottom: 20 }}>
+            <div style={{ background: 'var(--surface-1)', borderRadius: 16, padding: '18px 16px', border: '1px solid var(--border)', marginBottom: 20 }}>
               <h3 style={{ fontSize: 15, fontWeight: 700, marginBottom: 14, color: 'var(--ink-1)' }}>Price Breakdown</h3>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 10 }}>
                 <span style={{ fontSize: 14, color: 'var(--ink-3)' }}>₱{item.price} × {days} days</span>
@@ -450,7 +450,7 @@ export default function Reserve() {
         {/* Step 3: Payment */}
         {step === 3 && (
           <>
-            <div style={{ background: 'var(--surface-1)', borderRadius: 16, padding: '18px 16px', border: '1px solid #2563EB', marginBottom: 24 }}>
+            <div style={{ background: 'var(--surface-1)', borderRadius: 16, padding: '18px 16px', border: '1px solid var(--border)', marginBottom: 24 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 10 }}>
                 <span style={{ fontSize: 14, color: 'var(--ink-3)' }}>₱{item.price} × {days} days</span>
                 <span style={{ fontSize: 14, fontWeight: 600 }}>₱{paymentDetails.subtotal}</span>

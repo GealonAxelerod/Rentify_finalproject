@@ -33,7 +33,7 @@ const RENTAL_REQUESTS = [
     id: 1,
     customer: 'Mia Reyes',
     avatar: 'MR',
-    avatarColor: '#6366F1',
+    avatarColor: 'var(--primary)',
     item: 'Sony Alpha 7 III Camera',
     category: 'Cameras',
     date: 'Nov 29 – Dec 3, 2026',
@@ -47,7 +47,7 @@ const RENTAL_REQUESTS = [
     id: 2,
     customer: 'Paolo Cruz',
     avatar: 'PC',
-    avatarColor: '#0EA5E9',
+    avatarColor: 'var(--highlight)',
     item: 'DJI Mini 3 Pro Drone',
     category: 'Drones',
     date: 'Nov 30 – Dec 2, 2026',
@@ -61,7 +61,7 @@ const RENTAL_REQUESTS = [
     id: 3,
     customer: 'Ana Lim',
     avatar: 'AL',
-    avatarColor: '#10B981',
+    avatarColor: 'var(--primary)',
     item: 'Coleman Sundome Tent',
     category: 'Outdoor',
     date: 'Dec 5 – Dec 8, 2026',
@@ -81,7 +81,7 @@ const LISTINGS = [
     price: 445,
     status: 'active',
     image: null,
-    color: '#6366F1',
+    color: 'var(--primary)',
     icon: 'camera',
   },
   {
@@ -91,7 +91,7 @@ const LISTINGS = [
     price: 520,
     status: 'active',
     image: null,
-    color: '#0EA5E9',
+    color: 'var(--highlight)',
     icon: 'camera',
   },
   {
@@ -101,7 +101,7 @@ const LISTINGS = [
     price: 390,
     status: 'paused',
     image: null,
-    color: '#F59E0B',
+    color: 'var(--highlight)',
     icon: 'camera',
   },
   {
@@ -111,7 +111,7 @@ const LISTINGS = [
     price: 400,
     status: 'active',
     image: null,
-    color: '#10B981',
+    color: 'var(--primary)',
     icon: 'drone',
   },
   {
@@ -121,7 +121,7 @@ const LISTINGS = [
     price: 200,
     status: 'pending',
     image: null,
-    color: '#EC4899',
+    color: 'var(--navy)',
     icon: 'outdoor',
   },
 ]
@@ -154,8 +154,8 @@ const RECENT_ACTIVITY = [
     id: 1,
     type: 'booking',
     icon: CheckCircle2,
-    iconColor: '#10B981',
-    iconBg: '#D1FAE5',
+    iconColor: 'var(--primary)',
+    iconBg: 'var(--accent-soft)',
     title: 'Booking confirmed',
     desc: 'Sony Alpha 7 III – Mia Reyes',
     time: '12 min ago',
@@ -164,8 +164,8 @@ const RECENT_ACTIVITY = [
     id: 2,
     type: 'payment',
     icon: CreditCard,
-    iconColor: '#2563EB',
-    iconBg: '#DBEAFE',
+    iconColor: 'var(--primary)',
+    iconBg: 'var(--accent-soft)',
     title: 'Payment received',
     desc: '₱2,225 · DJI Mini 3 Pro',
     time: '1 hr ago',
@@ -174,8 +174,8 @@ const RECENT_ACTIVITY = [
     id: 3,
     type: 'return',
     icon: AlertCircle,
-    iconColor: '#F59E0B',
-    iconBg: '#FEF3C7',
+    iconColor: 'var(--highlight)',
+    iconBg: 'var(--accent-soft)',
     title: 'Return due tomorrow',
     desc: 'Canon EOS R5 · Paolo Cruz',
     time: '3 hr ago',
@@ -184,8 +184,8 @@ const RECENT_ACTIVITY = [
     id: 4,
     type: 'review',
     icon: Star,
-    iconColor: '#F59E0B',
-    iconBg: '#FEF9C3',
+    iconColor: 'var(--highlight)',
+    iconBg: 'var(--accent-soft)',
     title: 'New 5-star review',
     desc: '"Excellent condition, smooth transaction!"',
     time: 'Yesterday',
@@ -399,7 +399,7 @@ const filteredListings = useMemo(() => {
             </div>
           </div>
           <div className="ov-stat-chart-col">
-            <MiniBarChart color="#2563EB" heights={[40, 55, 35, 70, 60, 85, 75]} />
+            <MiniBarChart color="var(--primary)" heights={[40, 55, 35, 70, 60, 85, 75]} />
           </div>
         </div>
 
@@ -419,7 +419,7 @@ const filteredListings = useMemo(() => {
             </div>
           </div>
           <div className="ov-stat-chart-col">
-            <MiniBarChart color="#10B981" heights={[50, 40, 65, 45, 70, 55, 80]} />
+            <MiniBarChart color="var(--primary)" heights={[50, 40, 65, 45, 70, 55, 80]} />
           </div>
         </div>
 
@@ -438,7 +438,7 @@ const filteredListings = useMemo(() => {
             </div>
           </div>
           <div className="ov-stat-chart-col">
-            <MiniBarChart color="#7C3AED" heights={[60, 45, 75, 55, 65, 50, 70]} />
+            <MiniBarChart color="var(--highlight)" heights={[60, 45, 75, 55, 65, 50, 70]} />
           </div>
         </div>
 
@@ -458,7 +458,7 @@ const filteredListings = useMemo(() => {
             </div>
           </div>
           <div className="ov-stat-chart-col">
-            <MiniBarChart color="#F97316" heights={[35, 60, 45, 80, 55, 70, 65]} />
+            <MiniBarChart color="var(--highlight)" heights={[35, 60, 45, 80, 55, 70, 65]} />
           </div>
         </div>
 
@@ -564,7 +564,7 @@ const filteredListings = useMemo(() => {
               ))
             ) : (
               <div className="ov-empty-state">
-                <CheckCircle2 size={32} color="#D1D5DB" />
+                <CheckCircle2 size={32} color="var(--ink-4)" />
                 <p>No {requestTab} requests</p>
               </div>
             )}
@@ -617,7 +617,7 @@ const filteredListings = useMemo(() => {
           <div className="ov-listings-list">
             {filteredListings.length === 0 ? (
               <div className="ov-empty-state">
-                <Package size={32} color="#D1D5DB" />
+                <Package size={32} color="var(--ink-4)" />
                 <p>No listings found</p>
               </div>
             ) : (
@@ -701,9 +701,9 @@ const filteredListings = useMemo(() => {
             <p className="ov-category-heading">Revenue by category</p>
             <div className="ov-categories">
               {[
-                { label: 'Cameras', pct: 60, color: '#2563EB' },
-                { label: 'Outdoor', pct: 25, color: '#10B981' },
-                { label: 'Drones', pct: 15, color: '#F59E0B' },
+                { label: 'Cameras', pct: 60, color: 'var(--primary)' },
+                { label: 'Outdoor', pct: 25, color: 'var(--highlight)' },
+                { label: 'Drones', pct: 15, color: 'var(--navy)' },
               ].map((c) => (
                 <div key={c.label} className="ov-cat-item">
                   <div className="ov-cat-label-row">

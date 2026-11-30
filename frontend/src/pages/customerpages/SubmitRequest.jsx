@@ -60,8 +60,8 @@ export default function SubmitRequest() {
           <span style={{ fontWeight: 700, fontSize: 18 }}>Request Sent</span>
         </div>
         <div style={{ textAlign: 'center', padding: '70px 24px' }}>
-          <div style={{ width: 84, height: 84, borderRadius: '50%', background: '#ECFDF5', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px' }}>
-            <CheckCircle size={42} color="#16A34A" />
+          <div style={{ width: 84, height: 84, borderRadius: '50%', background: 'var(--accent-soft)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px' }}>
+            <CheckCircle size={42} color="var(--primary)" />
           </div>
           <h2 style={{ fontSize: 20, fontWeight: 800, color: 'var(--ink-1)', marginBottom: 8 }}>We're on it!</h2>
           <p style={{ color: 'var(--ink-3)', fontSize: 14, lineHeight: 1.6, maxWidth: 280, margin: '0 auto 28px' }}>
@@ -174,7 +174,7 @@ export default function SubmitRequest() {
 
         {error && (
           <div style={{ background: 'var(--danger-soft)', border: '1px solid var(--danger-line)', borderRadius: 'var(--radius-sm)', padding: '10px 14px', marginBottom: 16 }}>
-            <p style={{ fontSize: 13, color: '#DC2626', fontWeight: 500 }}>{error}</p>
+            <p style={{ fontSize: 13, color: 'var(--danger)', fontWeight: 500 }}>{error}</p>
           </div>
         )}
 

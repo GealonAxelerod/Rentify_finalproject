@@ -173,7 +173,7 @@ export default function Checkout() {
 
       {/* Breakdown */}
       <div style={{
-        background: 'var(--surface)', border: '1px solid #2563EB', borderRadius: 14,
+        background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 14,
         padding: '16px', marginBottom: 18,
       }}>
         <h3 style={{ fontSize: 15, fontWeight: 700, color: 'var(--ink-1)', marginBottom: 12 }}>Price breakdown</h3>
@@ -211,8 +211,8 @@ export default function Checkout() {
 
       {bookingError && (
         <div style={{
-          background: 'rgba(255,59,48,.06)', border: '1px solid rgba(255,59,48,.3)', borderRadius: 14,
-          padding: 16, marginBottom: 18, color: '#FF3B30', fontSize: 13,
+          background: 'var(--danger-soft)', border: '1px solid var(--danger-line)', borderRadius: 14,
+          padding: 16, marginBottom: 18, color: 'var(--danger)', fontSize: 13,
         }}>
           <strong>{bookingError}</strong>
         </div>

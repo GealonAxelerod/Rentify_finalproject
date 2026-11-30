@@ -90,6 +90,13 @@ function GetLayout({ children }) {
         <div className="app-topbar-user">
           {isLoggedIn ? (
             <>
+              <button className="app-topbar-icon app-topbar-cart" onClick={() => setCartOpen(true)} aria-label={`Cart, ${cartCount} item${cartCount === 1 ? '' : 's'}`}>
+                <ShoppingCart size={18} />
+                {cartCount > 0 && <span className="app-topbar-cart-badge">{cartCount}</span>}
+              </button>
+              <Link className="app-topbar-icon" to="/notifications" aria-label="Notifications">
+                <Bell size={18} />
+              </Link>
               <Link className="app-topbar-user-profile" to="/profile" aria-label="Profile">
                 {user?.profileImage ? (
                   <img className="app-topbar-avatar" src={user.profileImage} alt="" />
@@ -97,14 +104,7 @@ function GetLayout({ children }) {
                   <User size={18} />
                 )}
                 <span className="app-topbar-username">{user?.name}</span>
-                <ChevronDown size={13} style={{ color: '#2563EB', flexShrink: 0, marginLeft: 1 }} />
-              </Link>
-              <button className="app-topbar-icon app-topbar-cart" onClick={() => setCartOpen(true)} aria-label={`Cart, ${cartCount} item${cartCount === 1 ? '' : 's'}`}>
-                <ShoppingCart size={18} />
-                {cartCount > 0 && <span className="app-topbar-cart-badge">{cartCount}</span>}
-              </button>
-              <Link className="app-topbar-icon" to="/notifications" aria-label="Notifications">
-                <Bell size={18} />
+                <ChevronDown size={13} className="app-topbar-profile-chevron" />
               </Link>
               <button className="app-topbar-icon" onClick={toggleTheme} aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}>
                 {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
@@ -170,7 +170,7 @@ function GetLayout({ children }) {
       <Suspense fallback={<div className="page-loader" />}>
         {children}
       </Suspense>
-      {isLoggedIn && !PUBLIC_ROUTES.includes(pathname) && <BottomNav />}
+      {!PUBLIC_ROUTES.includes(pathname) && <BottomNav />}
       {!PUBLIC_ROUTES.includes(pathname) && <RentalAssistant />}
     </div>
   )

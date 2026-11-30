@@ -52,7 +52,7 @@ export default function BookingConfirmation() {
           <div>
             <h3 style={{ fontSize: 15, fontWeight: 700, color: 'var(--ink-1)', marginBottom: 4 }}>{item.title}</h3>
             <div style={{ display: 'flex', alignItems: 'center', gap: 4, marginBottom: 4 }}>
-              <Star size={14} fill="#F59E0B" stroke="#F59E0B" />
+              <Star size={14} fill="var(--rating-star)" stroke="var(--rating-star)" />
               <span style={{ fontSize: 13, color: 'var(--ink-3)' }}>{item.rating}</span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>

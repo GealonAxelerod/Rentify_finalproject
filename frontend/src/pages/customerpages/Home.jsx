@@ -1,9 +1,21 @@
 ﻿import { useState } from 'react';
-import { Search, TrendingUp } from 'lucide-react';
+import { Camera, Gamepad2, House, LayoutGrid, MapPin, Shirt, Smartphone, TrendingUp, Trophy, Wrench } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import ItemCard from '../../components/ItemCard';
+import MarketplaceHero from '../../components/MarketplaceHero';
 import { categories } from '../../data/mockData';
 import { useApp } from '../../contexts/AppContext';
+
+const CATEGORY_ICONS = {
+  all: LayoutGrid,
+  electronics: Smartphone,
+  cameras: Camera,
+  gaming: Gamepad2,
+  tools: Wrench,
+  sports: Trophy,
+  fashion: Shirt,
+  home: House,
+};
 
 export default function Home() {
   const navigate = useNavigate();
@@ -32,14 +44,14 @@ export default function Home() {
   const isFromHistory = mostRented.length > 0;
 
   return (
-    <div className="page">
-      {/* Location & Greeting */}
-      <div style={{ padding: '14px 20px 0' }}>
-        <p style={{ fontSize: 13, color: 'var(--ink-4)', marginBottom: 2, fontWeight: 500 }}>{greeting}{user?.name ? `, ${user.name.split(' ')[0]}` : ' 👋'}</p>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 14 }}>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+    <div className="page home-page">
+      <div className="home-location-bar">
+        <p className="home-greeting">{greeting}{user?.name ? `, ${user.name.split(' ')[0]}` : ' 👋'}</p>
+        <div className="home-location">
+          <MapPin size={15} aria-hidden="true" />
           {editingLocation ? (
             <input
+              className="home-location-input"
               value={locationDraft}
               onChange={e => setLocationDraft(e.target.value)}
               onKeyDown={e => {
@@ -50,133 +62,94 @@ export default function Home() {
                 if (e.key === 'Escape') setEditingLocation(false);
               }}
               autoFocus
-              style={{ fontSize: 15, fontWeight: 600, color: 'var(--ink-1)', border: 'none', outline: 'none', background: 'var(--surface-2)', borderRadius: 8, padding: '4px 8px', width: 180 }}
             />
           ) : (
-            <span style={{ fontSize: 15, fontWeight: 600, color: 'var(--ink-1)' }}>{location}</span>
+            <span>{location}</span>
           )}
           {editingLocation ? (
-            <button onClick={() => { if (locationDraft.trim()) setLocation(locationDraft.trim()); setEditingLocation(false); }} style={{ fontSize: 12, color: 'var(--accent)', fontWeight: 600, marginLeft: 2, background: 'none', border: 'none', cursor: 'pointer' }}>Save</button>
+            <button className="home-inline-action" onClick={() => { if (locationDraft.trim()) setLocation(locationDraft.trim()); setEditingLocation(false); }}>Save</button>
           ) : (
-            <button onClick={() => { setLocationDraft(location); setEditingLocation(true); }} style={{ fontSize: 12, color: 'var(--accent)', fontWeight: 600, marginLeft: 2, background: 'none', border: 'none', cursor: 'pointer' }}>Change</button>
+            <button className="home-inline-action" onClick={() => { setLocationDraft(location); setEditingLocation(true); }}>Change</button>
           )}
         </div>
       </div>
 
-      {/* Search Bar */}
-      <div style={{ padding: '0 20px 16px' }}>
-        <button className="rentify-search-bar" onClick={() => navigate('/search')} style={{
-          width: '100%', display: 'flex', alignItems: 'center', gap: 12,
-          padding: '14px 16px',
-          borderRadius: 14,
-          textAlign: 'left', color: 'var(--ink-4)', fontSize: 15, fontWeight: 500,
-          transition: 'all 0.15s', minHeight: 50,
-        }}
-        >
-          <Search size={18} color="var(--ink-4)" />
-          <span style={{ flex: 1, minWidth: 0, lineHeight: 1.35 }}>Search cameras, tools, and more</span>
-        </button>
-      </div>
+      <MarketplaceHero
+        items={items}
+        onSearch={query => navigate(query ? `/search?q=${encodeURIComponent(query)}` : '/search')}
+      />
 
-      {/* Category Chips */}
-      <div style={{
-        padding: '0 20px', display: 'flex', gap: 8,
-        overflowX: 'auto', scrollbarWidth: 'none',
-        marginBottom: 20,
-      }}>
-        <button onClick={() => setActiveCat('all')} style={{
-          padding: '8px 18px', borderRadius: 20, fontSize: 13, fontWeight: 600,
-          whiteSpace: 'nowrap', border: 'none', cursor: 'pointer',
-          background: activeCat === 'all' ? 'var(--accent)' : 'var(--surface-1)',
-          color: activeCat === 'all' ? 'white' : 'var(--ink-3)',
-          boxShadow: activeCat === 'all' ? '0 2px 8px var(--accent-shadow)' : 'var(--shadow-sm)',
-          transition: 'all 0.15s',
-        }}>{'All'}</button>
-        {categories.filter(cat => cat.id !== 'all').map(cat => (
-          <button key={cat.id} onClick={() => setActiveCat(cat.id)} style={{
-            padding: '8px 18px', borderRadius: 20, fontSize: 13, fontWeight: 600,
-            whiteSpace: 'nowrap', border: 'none', cursor: 'pointer',
-            background: activeCat === cat.id ? 'var(--accent)' : 'var(--surface-1)',
-            color: activeCat === cat.id ? 'white' : 'var(--ink-3)',
-            boxShadow: activeCat === cat.id ? '0 2px 8px var(--accent-shadow)' : 'var(--shadow-sm)',
-            transition: 'all 0.15s',
-          }}>{cat.label}</button>
-        ))}
+      <div className="home-category-strip" role="group" aria-label="Rental categories">
+        {categories.map(cat => {
+          const Icon = CATEGORY_ICONS[cat.id];
+          const selected = activeCat === cat.id;
+          return (
+            <button
+              className={`home-category-pill${selected ? ' active' : ''}`}
+              key={cat.id}
+              onClick={() => setActiveCat(cat.id)}
+              aria-pressed={selected}
+              type="button"
+            >
+              <Icon size={17} aria-hidden="true" />
+              <span>{cat.id === 'home' ? 'Household' : cat.label}</span>
+            </button>
+          );
+        })}
       </div>
 
       {/* Featured Section */}
       {activeCat === 'all' && (
-        <div style={{ padding: '0 20px 20px' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
-            <h2 style={{ fontSize: 17, fontWeight: 700, color: 'var(--ink-1)' }}>Featured Items</h2>
-            <button onClick={() => navigate('/nearby')} style={{ fontSize: 13, color: 'var(--accent)', fontWeight: 600, padding: '4px 0' }}>Find nearby →</button>
+        <section className="home-section">
+          <div className="home-section-heading">
+            <h2>Featured Items</h2>
+            <button onClick={() => navigate('/nearby')}>Find nearby <span aria-hidden="true">→</span></button>
           </div>
-          <div style={{ display: 'flex', gap: 12, overflowX: 'auto', scrollbarWidth: 'none', paddingBottom: 8, paddingTop: 6, paddingLeft: 2, paddingRight: 2 }}>
+          <div className="rental-grid home-featured-grid">
             {featured.map(item => (
-              <div key={item.id} style={{ minWidth: 195, flexShrink: 0 }}>
-                <ItemCard item={item} />
-              </div>
+              <ItemCard key={item.id} item={item} />
             ))}
           </div>
-        </div>
+        </section>
       )}
 
-      {/* Nearby Items */}
-      <div style={{ padding: '0 20px 20px' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
-          <h2 style={{ fontSize: 17, fontWeight: 700, color: 'var(--ink-1)' }}>Nearby listings</h2>
-          <button onClick={() => navigate('/search')} style={{ fontSize: 13, color: 'var(--accent)', fontWeight: 600, padding: '4px 0' }}>See All →</button>
+      <section className="home-section">
+        <div className="home-section-heading">
+          <h2>Nearby listings</h2>
+          <button onClick={() => navigate('/search')}>See all <span aria-hidden="true">→</span></button>
         </div>
         <div className="rental-grid">
           {nearbyItems.slice(0, 6).map(item => <ItemCard key={item.id} item={item} />)}
         </div>
-      </div>
+      </section>
 
-      {/* Most Rented */}
-      <div style={{ padding: '0 20px 24px' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <h2 style={{ fontSize: 17, fontWeight: 700, color: 'var(--ink-1)', margin: 0 }}>Most rented</h2>
+      <section className="home-section home-most-rented">
+        <div className="home-section-heading">
+          <div className="home-heading-with-icon">
+            <h2>Most rented</h2>
             {isFromHistory && <TrendingUp size={15} color="var(--accent)" />}
           </div>
-          <button onClick={() => navigate('/search')} style={{ fontSize: 13, color: 'var(--accent)', fontWeight: 600, padding: '4px 0', background: 'none', border: 'none', cursor: 'pointer' }}>See all →</button>
+          <button onClick={() => navigate('/search')}>See all <span aria-hidden="true">→</span></button>
         </div>
-        <p style={{ fontSize: 12, color: 'var(--ink-4)', margin: '0 0 14px' }}>
+        <p className="home-section-description">
           {isFromHistory ? 'Items customers rent the most' : 'Popular picks right now'}
         </p>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+        <div className="home-popular-list">
           {popularItems.map((item, idx) => (
-            <button key={item.id} onClick={() => navigate(`/item/${item.id}`)} style={{
-              display: 'flex', alignItems: 'center', gap: 12,
-              padding: 12, borderRadius: 14,
-              background: 'var(--surface-1)', border: '1.5px solid var(--line-2)',
-              cursor: 'pointer', textAlign: 'left',
-              transition: 'border-color 0.15s, box-shadow 0.15s',
-            }}
-            onMouseEnter={e => { e.currentTarget.style.borderColor = 'var(--accent-line)'; e.currentTarget.style.boxShadow = 'var(--shadow-md)'; }}
-            onMouseLeave={e => { e.currentTarget.style.borderColor = ''; e.currentTarget.style.boxShadow = ''; }}
-            >
-              <span style={{
-                width: 26, height: 26, borderRadius: 8, flexShrink: 0,
-                background: idx === 0 ? 'var(--accent-soft)' : 'var(--surface-2)',
-                color: idx === 0 ? 'var(--accent)' : 'var(--ink-4)',
-                display: 'grid', placeItems: 'center',
-                fontSize: 12, fontWeight: 800,
-              }}>{idx + 1}</span>
-              <img src={item.image} alt="" style={{ width: 48, height: 48, borderRadius: 10, objectFit: 'cover', flexShrink: 0 }} />
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--ink-1)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{item.title}</div>
-                <div style={{ fontSize: 12, color: 'var(--ink-3)' }}>
+            <button key={item.id} className="home-popular-item" onClick={() => navigate(`/item/${item.id}`)}>
+              <span className={`home-popular-rank${idx === 0 ? ' first' : ''}`}>{idx + 1}</span>
+              <img src={item.image} alt="" />
+              <div className="home-popular-copy">
+                <span>{item.title}</span>
+                <small>
                   {isFromHistory ? `${rentalCounts[item.title]} rental${rentalCounts[item.title] === 1 ? '' : 's'}` : `₱${item.price}/day`}
-                </div>
+                </small>
               </div>
-              <span style={{ fontSize: 15, fontWeight: 800, color: 'var(--accent)' }}>₱{item.price}<span style={{ fontSize: 11, fontWeight: 500, color: 'var(--ink-4)' }}>/day</span></span>
+              <span className="home-popular-price">₱{item.price}<small>/day</small></span>
             </button>
           ))}
         </div>
-      </div>
-
-      <div style={{ height: 20 }} />
+      </section>
     </div>
   );
 }

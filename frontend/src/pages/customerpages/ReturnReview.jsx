@@ -102,7 +102,7 @@ export default function ReturnReview() {
           </div>
           <span style={{
             padding: '4px 10px', borderRadius: 20, fontSize: 11, fontWeight: 700,
-            background: 'var(--danger-soft)', color: '#DC2626',
+            background: 'var(--danger-soft)', color: 'var(--danger)',
           }}>Completed</span>
         </div>
 
@@ -111,11 +111,11 @@ export default function ReturnReview() {
           <div style={{ textAlign: 'center', padding: '40px 20px' }}>
             <div style={{
               width: 80, height: 80, borderRadius: '50%',
-              background: '#E7F7F4',
+              background: 'var(--accent-soft)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               margin: '0 auto 24px',
             }}>
-              <CheckCircle size={40} color="#087F73" />
+              <CheckCircle size={40} color="var(--primary)" />
             </div>
 
             <h2 style={{ fontSize: 22, fontWeight: 700, marginBottom: 8 }}>Confirm Return</h2>
@@ -172,8 +172,8 @@ export default function ReturnReview() {
                   >
                     <Star
                       size={36}
-                      fill={star <= rating ? '#F59E0B' : 'none'}
-                      stroke={star <= rating ? '#F59E0B' : 'var(--line-1)'}
+                      fill={star <= rating ? 'var(--rating-star)' : 'none'}
+                      stroke={star <= rating ? 'var(--rating-star)' : 'var(--line-1)'}
                       strokeWidth={star <= rating ? 0 : 2}
                     />
                   </button>
@@ -200,8 +200,8 @@ export default function ReturnReview() {
                         >
                           <Star
                             size={20}
-                            fill={star <= detailedRatings[cat] ? '#F59E0B' : 'none'}
-                            stroke={star <= detailedRatings[cat] ? '#F59E0B' : 'var(--line-1)'}
+                            fill={star <= detailedRatings[cat] ? 'var(--rating-star)' : 'none'}
+                            stroke={star <= detailedRatings[cat] ? 'var(--rating-star)' : 'var(--line-1)'}
                             strokeWidth={star <= detailedRatings[cat] ? 0 : 1.5}
                           />
                         </button>
@@ -278,7 +278,7 @@ export default function ReturnReview() {
               {submitting ? 'Submitting...' : 'Submit Review'}
             </button>
 
-            <p style={{ textAlign: 'center', fontSize: 12, color: '#94A3B8', marginTop: 16 }}>
+            <p style={{ textAlign: 'center', fontSize: 12, color: 'var(--ink-4)', marginTop: 16 }}>
               Your review will be visible to other renters after submission.
             </p>
           </div>
