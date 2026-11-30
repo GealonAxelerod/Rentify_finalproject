@@ -7,8 +7,8 @@
 .my-rental-tabs { width: 100%; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .my-rental-tabs::-webkit-scrollbar { display: none; }
 .my-rental-tab-list { display: flex; width: max-content; min-width: 100%; align-items: center; justify-content: center; gap: 12px; padding: 20px 20px 8px; box-sizing: border-box; }
-.my-rental-tab { display: inline-flex; height: 40px; flex: 0 0 auto; align-items: center; justify-content: center; gap: 8px; padding: 0 10px; border: 1px solid var(--border); border-radius: 9px; color: var(--navy); background: var(--content-bg); font-size: 12px; font-weight: 650; white-space: nowrap; transition: background .15s, border-color .15s, color .15s; }
-.my-rental-tab > svg { width: 18px; height: 18px; flex: 0 0 auto; color: var(--primary); }
+.my-rental-tab { display: inline-flex; height: 48px; min-width: 138px; flex: 1 0 138px; align-items: center; justify-content: center; gap: 10px; padding: 0 12px; border: 1px solid var(--border); border-radius: 12px; color: var(--navy); background: var(--content-bg); font-size: 14px; font-weight: 700; white-space: nowrap; transition: background .15s, border-color .15s, color .15s; }
+.my-rental-tab > svg { width: 22px; height: 22px; flex: 0 0 auto; color: var(--primary); }
 .my-rental-tab:hover { background: var(--secondary-bg); }
 .my-rental-tab.is-active { border: 2px solid var(--primary); color: #FFFFFF; background: var(--primary); }
 .my-rental-tab.is-active > svg { color: #FFFFFF; }

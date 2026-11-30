@@ -162,7 +162,7 @@ export default function Landing() {
               <button className="text-link" onClick={() => browseCategory('all')}>See everything <ArrowRight size={16} /></button>
             </div>
             <div className="listing-grid">
-              {items.slice(0, 4).map((item, index) => (
+              {items.slice(0, 4).map(item => (
                 <article className="listing-card" key={item.id}>
                   <button className="listing-image-button" onClick={() => navigate(`/item/${item.id}`)} aria-label={`View ${item.title}`}>
                     <img className="listing-image" src={item.image} alt={item.title} loading="lazy" decoding="async" />
