@@ -217,12 +217,13 @@
 .an-tab-active .an-tab-count { background: var(--accent-soft); color: var(--accent); }
 
 /* ── Table ── */
-.an-table-wrap { overflow-x: auto; }
+.an-table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border-light); background: var(--surface); }
 
 .an-table {
   width: 100%;
   border-collapse: collapse;
   font-size: 13px;
+  border-radius: 12px;
 }
 
 .an-table thead th {
@@ -236,12 +237,17 @@
   border-bottom: 1px solid var(--border-light);
   white-space: nowrap;
 }
+.an-table thead th:first-child { border-top-left-radius: 12px; }
+.an-table thead th:last-child { border-top-right-radius: 12px; }
 
 .an-table tbody td {
   padding: 13px 24px;
   border-bottom: 1px solid var(--line-2);
   vertical-align: middle;
 }
+.an-table tbody tr:last-child td:first-child { border-bottom-left-radius: 12px; }
+.an-table tbody tr:last-child td:last-child { border-bottom-right-radius: 12px; }
+.an-table tbody tr:last-child td { border-bottom: none; }
 
 .an-col-action { text-align: right; }
 

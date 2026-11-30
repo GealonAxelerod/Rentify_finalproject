@@ -152,13 +152,21 @@
 .ann-tab-active .ann-tab-count { background: var(--accent-soft); color: var(--accent); }
 
 /* ── Table ── */
-.ann-table-wrap { overflow-x: auto; }
+.ann-table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border-light); background: var(--surface); }
 
 .ann-table {
   width: 100%;
   border-collapse: collapse;
   font-size: 13px;
+  border-radius: 12px;
 }
+
+.ann-table thead th:first-child { border-top-left-radius: 12px; }
+.ann-table thead th:last-child { border-top-right-radius: 12px; }
+
+.ann-table tbody tr:last-child td:first-child { border-bottom-left-radius: 12px; }
+.ann-table tbody tr:last-child td:last-child { border-bottom-right-radius: 12px; }
+.ann-table tbody tr:last-child td { border-bottom: none; }
 
 .ann-table thead th {
   padding: 12px 24px;

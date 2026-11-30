@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, ArrowUpRight, Bell, CalendarDays, Camera, ChevronDown, Clock3, Gamepad2, Grid2X2, House, MapPin, Menu, Monitor, Moon, Search, ShieldCheck, Shirt, ShoppingCart, Sparkles, Sun, Trees, Truck, User, Wrench, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Bell, Camera, ChevronDown, Clock3, Gamepad2, Grid2X2, House, MapPin, Menu, Monitor, Moon, Search, ShieldCheck, Shirt, ShoppingCart, Sparkles, Sun, Trees, Truck, User, Wrench, X } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../../contexts/AppContext';
 import RentalAssistant from '../../components/RentalAssistant';
@@ -45,10 +45,10 @@ export default function Landing() {
           <span>Rentify</span>
         </a>
         <nav className={`store-nav${menuOpen ? ' is-open' : ''}`} aria-label="Main navigation">
-          <a className="active" href="#discover" onClick={() => setMenuOpen(false)}><House size={17} /> Explore</a>
+          <a className="active" href="#discover" onClick={() => setMenuOpen(false)}>Explore</a>
           <button onClick={() => { setMenuOpen(false); navigate('/search'); }}>Browse rentals</button>
-          <button onClick={() => { setMenuOpen(false); navigate('/nearby'); }}><MapPin size={17} /> Nearby</button>
-          <button onClick={() => { setMenuOpen(false); navigate('/my-rentals'); }}><CalendarDays size={17} /> My rentals</button>
+          <button onClick={() => { setMenuOpen(false); navigate('/nearby'); }}>Nearby</button>
+          <button onClick={() => { setMenuOpen(false); navigate('/my-rentals'); }}>My rentals</button>
         </nav>
         <div className="store-account">
           <button
