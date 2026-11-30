@@ -615,7 +615,6 @@
 [data-theme="dark"] .store-nav {
   border-color: #24344F;
   background: #111A2E;
-  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.4);
 }
 
 [data-theme="dark"] .store-menu-button {
