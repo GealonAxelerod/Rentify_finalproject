@@ -1,21 +1,30 @@
-﻿import { useState } from 'react';
-import { Heart, Share2, MapPin, Star, ArrowRight, ShoppingCart, Check } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { BadgeCheck, Check, Heart, MapPin, Share2, ShoppingCart, Star, X } from 'lucide-react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { mockItems } from '../../data/mockData';
 import { useApp } from '../../contexts/AppContext';
 import ShareSheet from '../../components/ShareSheet';
 import BackButton from '../../components/BackButton';
+import './ItemDetails.css';
 
 export default function ItemDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
   const { toggleFavorite, isFavorited, isLoggedIn, addNotification, items, addToCart, isInCart } = useApp();
-  const isFavoritedItem = (itemId) => isFavorited(itemId);
-
   const item = items.find(i => i.id === parseInt(id)) || mockItems.find(i => i.id === parseInt(id));
   const [selectedImage, setSelectedImage] = useState(0);
   const [showAllReviews, setShowAllReviews] = useState(false);
   const [showShareSheet, setShowShareSheet] = useState(false);
+  const [showImagePreview, setShowImagePreview] = useState(false);
+
+  useEffect(() => {
+    if (!showImagePreview) return undefined;
+    const handleKeyDown = event => {
+      if (event.key === 'Escape') setShowImagePreview(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [showImagePreview]);
 
   if (!item) {
     return (
@@ -31,226 +40,225 @@ export default function ItemDetails() {
   const features = item.features || ['High quality', 'Good condition', 'Available now'];
   const reviewList = Array.isArray(item.reviews) ? item.reviews : (item.reviewList || []);
   const reviewCount = Array.isArray(item.reviews) ? item.reviews.length : (item.reviews || reviewList.length || 0);
+  const ownerName = typeof item.owner === 'object' ? item.owner.name : item.owner;
+  const ownerInitials = ownerName.split(' ').map(name => name[0]).join('').slice(0, 2);
+  const isAvailable = item.available !== false;
+  const isItemFavorited = isFavorited(item.id);
 
-  const handleShare = () => setShowShareSheet(true);
+  const addItemToCart = () => {
+    if (!isLoggedIn) {
+      navigate('/login');
+      return;
+    }
+    addToCart(item);
+    addNotification({ type: 'system', title: 'Added to cart', message: `${item.title} has been added to your cart` });
+  };
+
+  const reserveItem = () => {
+    if (!isLoggedIn) navigate('/login');
+    else navigate(`/reserve/${id}`);
+  };
 
   return (
-    <div className="page" style={{ paddingBottom: 80 }}>
-      {/* Image Header */}
-      <div style={{ position: 'relative' }}>
-        <img src={images[selectedImage]} alt={item.title} style={{ width: '100%', height: 280, objectFit: 'cover' }} />
-        <div style={{
-          position: 'absolute', top: 0, left: 0, right: 0, bottom: 0,
-          background: 'linear-gradient(to bottom, rgba(0,0,0,0.15) 0%, transparent 30%, transparent 70%, rgba(0,0,0,0.3) 100%)',
-        }} />
-
-        {/* Back + Actions */}
-        <div style={{
-          position: 'absolute', top: 16, left: 16, right: 16,
-          display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-        }}>
-          <BackButton label="Back to previous page" />
-          <div style={{ display: 'flex', gap: 8 }}>
-            <button onClick={() => toggleFavorite(item.id)} style={{
-              width: 40, height: 40, borderRadius: '50%',
-              background: 'color-mix(in srgb, var(--surface) 92%, transparent)', backdropFilter: 'blur(10px)',
-              border: 'none', cursor: 'pointer',
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-              boxShadow: '0 2px 12px rgba(0,0,0,0.1)',
-              transition: 'all 0.15s',
-            }}
-            onMouseEnter={e => { e.currentTarget.style.background = 'color-mix(in srgb, var(--surface) 100%, transparent)'; e.currentTarget.style.transform = 'scale(1.05)'; }}
-            onMouseLeave={e => { e.currentTarget.style.background = ''; e.currentTarget.style.transform = ''; }}>
-              <Heart size={18} color={isFavoritedItem(item.id) ? 'var(--danger)' : 'var(--ink-3)'} fill={isFavoritedItem(item.id) ? 'var(--danger)' : 'none'} />
-            </button>
-            <button onClick={handleShare} style={{
-              width: 40, height: 40, borderRadius: '50%',
-              background: 'color-mix(in srgb, var(--surface) 92%, transparent)', backdropFilter: 'blur(10px)',
-              border: 'none', cursor: 'pointer',
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-              boxShadow: '0 2px 12px rgba(0,0,0,0.1)',
-              transition: 'all 0.15s',
-            }}
-            onMouseEnter={e => { e.currentTarget.style.background = 'color-mix(in srgb, var(--surface) 100%, transparent)'; e.currentTarget.style.transform = 'scale(1.05)'; }}
-            onMouseLeave={e => { e.currentTarget.style.background = ''; e.currentTarget.style.transform = ''; }}>
-              <Share2 size={18} color="var(--ink-3)" />
-            </button>
-          </div>
-        </div>
-
-        {/* Image thumbnails */}
-        <div style={{
-          position: 'absolute', bottom: 16, left: 0, right: 0,
-          display: 'flex', gap: 8, justifyContent: 'center', padding: '0 20px',
-        }}>
-          {images.map((img, i) => (
-            <button key={i} onClick={() => setSelectedImage(i)} style={{
-              width: 56, height: 56, borderRadius: 12, overflow: 'hidden',
-              border: selectedImage === i ? '2px solid white' : '2px solid transparent',
-              opacity: selectedImage === i ? 1 : 0.6,
-              cursor: 'pointer', boxShadow: '0 2px 8px rgba(0,0,0,0.2)',
-            }}>
-              <img src={img} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Content */}
-      <div style={{ padding: '20px', background: 'var(--surface)' }}>
-        {/* Price & Title */}
-        <div style={{ marginBottom: 16 }}>
-          <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: 8 }}>
-            <h1 style={{ fontSize: 22, fontWeight: 800, color: 'var(--ink-1)', margin: 0, lineHeight: 1.2 }}>{item.title}</h1>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-              <Star size={16} color="var(--rating-star)" fill="var(--rating-star)" />
-              <span style={{ fontWeight: 700, fontSize: 15, color: 'var(--ink-1)' }}>{item.rating}</span>
-              <span style={{ fontSize: 13, color: 'var(--ink-4)' }}>({reviewCount})</span>
+    <div className="page item-details-page">
+      <div className="item-details-layout">
+        <section className="item-details-gallery" aria-label="Product images">
+          <div className="item-details-image-frame">
+            <BackButton label="Back to previous page" />
+            <div className="item-details-gallery-actions">
+              <button
+                type="button"
+                className={`item-details-icon-button${isItemFavorited ? ' is-favorite' : ''}`}
+                onClick={() => toggleFavorite(item.id)}
+                aria-label={isItemFavorited ? 'Remove from favorites' : 'Add to favorites'}
+                aria-pressed={isItemFavorited}
+              >
+                <Heart size={19} fill={isItemFavorited ? 'currentColor' : 'none'} />
+              </button>
+              <button
+                type="button"
+                className="item-details-icon-button"
+                onClick={() => setShowShareSheet(true)}
+                aria-label="Share item"
+              >
+                <Share2 size={18} />
+              </button>
             </div>
+            <button
+              type="button"
+              className="item-details-image-button"
+              onClick={() => setShowImagePreview(true)}
+              aria-label={`View larger image of ${item.title}`}
+            >
+              <img className="item-details-main-image" src={images[selectedImage]} alt={item.title} />
+            </button>
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 12 }}>
-            <MapPin size={14} color="var(--ink-3)" />
-            <span style={{ fontSize: 14, color: 'var(--ink-3)' }}>{item.location}</span>
-          </div>
-          <div style={{ display: 'flex', alignItems: 'baseline', gap: 6 }}>
-            <span style={{ fontSize: 28, fontWeight: 800, color: 'var(--accent)' }}>₱{item.price}</span>
-            <span style={{ fontSize: 15, color: 'var(--ink-3)' }}>/day</span>
-          </div>
-        </div>
-
-        {/* Owner Card */}
-        <div className="card card-hoverable" style={{ padding: 16, marginBottom: 20, borderRadius: 16 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <div style={{
-              width: 48, height: 48, borderRadius: '50%',
-              background: 'linear-gradient(135deg, #3978D5, #73A7E5)',
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-              color: 'white', fontWeight: 700, fontSize: 18, flexShrink: 0,
-            }}>
-              {(typeof item.owner === 'object' ? item.owner.name : item.owner).split(' ').map(n => n[0]).join('').slice(0, 2)}
+          {images.length > 1 && (
+            <div className="item-details-thumbnails" aria-label="Choose product image">
+              {images.map((image, index) => (
+                <button
+                  type="button"
+                  key={`${image}-${index}`}
+                  className={`item-details-thumbnail${selectedImage === index ? ' is-selected' : ''}`}
+                  onClick={() => setSelectedImage(index)}
+                  aria-label={`Show product image ${index + 1}`}
+                  aria-pressed={selectedImage === index}
+                >
+                  <img src={image} alt="" />
+                </button>
+              ))}
             </div>
-            <div style={{ flex: 1 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                <span style={{ fontWeight: 700, fontSize: 15, color: 'var(--ink-1)' }}>{typeof item.owner === 'object' ? item.owner.name : item.owner}</span>
+          )}
+        </section>
+
+        <section className="item-details-information" aria-label="Product information">
+          <header className="item-details-heading">
+            <h1 className="item-details-title">{item.title}</h1>
+            <div className="item-details-rating-location">
+              <div className="item-details-rating">
+                <Star size={16} color="var(--rating-star)" fill="var(--rating-star)" />
+                <span>{item.rating}</span>
+                <span className="item-details-rating-count">({reviewCount} reviews)</span>
+              </div>
+              <div className="item-details-location">
+                <MapPin size={15} />
+                <span>{item.location}</span>
+              </div>
+            </div>
+            <div className="item-details-price">
+              <strong>₱{item.price}</strong>
+              <span>per day</span>
+            </div>
+          </header>
+
+          <div className="item-details-owner">
+            <div className="item-details-owner-avatar" aria-hidden="true">{ownerInitials}</div>
+            <div className="item-details-owner-info">
+              <div className="item-details-owner-name">
+                <span>{ownerName}</span>
                 {(typeof item.owner !== 'object' || item.owner.verified) && (
-                  <span style={{ background: 'var(--accent-soft)', borderRadius: 6, padding: '2px 6px', fontSize: 11, fontWeight: 600, color: 'var(--accent)' }}>Verified</span>
+                  <span className="item-details-verified"><BadgeCheck size={13} /> Verified</span>
                 )}
               </div>
-              <p style={{ fontSize: 13, color: 'var(--ink-3)', margin: '2px 0 0' }}>
+              <p className="item-details-owner-meta">
                 Member since {typeof item.owner === 'object' ? item.owner.memberSince : '2023'} · {typeof item.owner === 'object' ? item.owner.responseRate : '98%'} response rate
               </p>
             </div>
-            <button onClick={() => navigate(`/owner-profile/${item.ownerId || item.id}`)} style={{
-              padding: '8px 14px', borderRadius: 10,
-              border: '1.5px solid var(--line-1)', background: 'var(--surface)',
-              fontSize: 13, fontWeight: 600, color: 'var(--ink-1)',
-              transition: 'all 0.15s',
-            }}
-            onMouseEnter={e => { e.currentTarget.style.borderColor = 'var(--accent-line)'; e.currentTarget.style.background = 'var(--surface-2)'; }}
-            onMouseLeave={e => { e.currentTarget.style.borderColor = ''; e.currentTarget.style.background = ''; }}>Profile</button>
+            <button
+              type="button"
+              className="item-details-profile-button"
+              onClick={() => navigate(`/owner-profile/${item.ownerId || item.id}`)}
+            >
+              Profile
+            </button>
           </div>
-        </div>
 
-        {/* Features */}
-        <div style={{ marginBottom: 20 }}>
-          <h3 style={{ fontSize: 16, fontWeight: 700, marginBottom: 12, color: 'var(--ink-1)' }}>Features</h3>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
-            {features.map((f, i) => (
-              <div key={i} style={{
-                padding: '12px 14px', borderRadius: 12,
-                background: 'var(--surface-2)', border: '1px solid var(--border)',
-                fontSize: 13, color: 'var(--ink-2)', fontWeight: 500,
-              }}>
-                ✓ {f}
-              </div>
-            ))}
-          </div>
-        </div>
+          <section className="item-details-section">
+            <h2>Description</h2>
+            <p className="item-details-description">{item.description || 'No description provided for this listing yet.'}</p>
+          </section>
 
-        {/* Reviews Preview */}
-        {(reviewList.length > 0 || reviewCount > 0) && (
-          <div style={{ marginBottom: 20 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-              <h3 style={{ fontSize: 16, fontWeight: 700, color: 'var(--ink-1)' }}>Reviews</h3>
-              {reviewList.length > 2 && (
-                <button onClick={() => setShowAllReviews(v => !v)} style={{ fontSize: 13, color: 'var(--accent)', fontWeight: 600, background: 'none', border: 'none', cursor: 'pointer' }}>
-                  {showAllReviews ? 'See less' : `See all (${reviewList.length})`}
-                </button>
-              )}
+          <section className="item-details-section">
+            <h2>Features &amp; specifications</h2>
+            <div className="item-details-features">
+              {features.map((feature, index) => (
+                <div className="item-details-feature" key={`${feature}-${index}`}>{feature}</div>
+              ))}
             </div>
-            {reviewList.length === 0 ? (
-              <p style={{ fontSize: 13, color: 'var(--ink-3)', margin: 0 }}>
-                {reviewCount > 0 ? `Rated ${item.rating} by ${reviewCount} renter${reviewCount === 1 ? '' : 's'}` : 'No reviews yet'} — details after your rental.
-              </p>
-            ) : (
-              reviewList.slice(0, showAllReviews ? undefined : 2).map((review, i) => (
-              <div key={i} style={{ padding: '12px 0', borderBottom: i < 1 ? '1px solid var(--line-2)' : 'none' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
-                  <div style={{
-                    width: 32, height: 32, borderRadius: '50%',
-                    background: 'var(--accent-soft)', display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    fontSize: 13, fontWeight: 700, color: 'var(--accent)',
-                  }}>
-                    {review.author[0]}
-                  </div>
-                  <div style={{ flex: 1 }}>
-                    <span style={{ fontWeight: 600, fontSize: 13, color: 'var(--ink-1)' }}>{review.author}</span>
-                    <span style={{ marginLeft: 8, fontSize: 12, color: 'var(--ink-4)' }}>{review.date}</span>
-                  </div>
-                  <div style={{ display: 'flex', gap: 2 }}>
-                    {[...Array(5)].map((_, j) => (
-                      <Star key={j} size={12} color={j < review.rating ? 'var(--rating-star)' : 'var(--line-1)'} fill={j < review.rating ? 'var(--rating-star)' : 'none'} />
-                    ))}
-                  </div>
-                </div>
-                <p style={{ fontSize: 13, color: 'var(--ink-3)', lineHeight: 1.5, margin: 0 }}>{review.text}</p>
-              </div>
-              ))
-            )}
+          </section>
+
+          <div className={`item-details-availability${isAvailable ? '' : ' is-unavailable'}`} role="status">
+            <span className="item-details-availability-dot" />
+            {isAvailable ? 'Available for rent' : 'Currently unavailable'}
           </div>
-        )}
+
+          <div className="item-details-actions">
+            <button
+              type="button"
+              onClick={addItemToCart}
+              className={`item-details-cart-button${isInCart(item.id) ? ' is-in-cart' : ''}`}
+            >
+              {isInCart(item.id) ? <Check size={18} /> : <ShoppingCart size={18} />}
+              {isInCart(item.id) ? 'In Cart' : 'Add to Cart'}
+            </button>
+            <button type="button" onClick={reserveItem} className="item-details-reserve-button">
+              Reserve Now
+            </button>
+          </div>
+
+          {(reviewList.length > 0 || reviewCount > 0) && (
+            <section className="item-details-reviews">
+              <div className="item-details-reviews-heading">
+                <h2>Reviews</h2>
+                {reviewList.length > 2 && (
+                  <button
+                    type="button"
+                    className="item-details-review-toggle"
+                    onClick={() => setShowAllReviews(value => !value)}
+                  >
+                    {showAllReviews ? 'See less' : `See all (${reviewList.length})`}
+                  </button>
+                )}
+              </div>
+              {reviewList.length === 0 ? (
+                <p className="item-details-description">
+                  {reviewCount > 0 ? `Rated ${item.rating} by ${reviewCount} renter${reviewCount === 1 ? '' : 's'}` : 'No reviews yet'} — details after your rental.
+                </p>
+              ) : (
+                reviewList.slice(0, showAllReviews ? undefined : 2).map((review, index) => (
+                  <article className="item-details-review" key={`${review.author}-${index}`}>
+                    <div className="item-details-review-top">
+                      <div className="item-details-review-avatar">{review.author[0]}</div>
+                      <div className="item-details-review-author">
+                        {review.author}
+                        <span className="item-details-review-date">{review.date}</span>
+                      </div>
+                      <div className="item-details-review-stars" aria-label={`${review.rating} out of 5 stars`}>
+                        {[...Array(5)].map((_, starIndex) => (
+                          <Star
+                            key={starIndex}
+                            size={12}
+                            color={starIndex < review.rating ? 'var(--rating-star)' : 'var(--line-1)'}
+                            fill={starIndex < review.rating ? 'var(--rating-star)' : 'none'}
+                          />
+                        ))}
+                      </div>
+                    </div>
+                    <p className="item-details-review-text">{review.text}</p>
+                  </article>
+                ))
+              )}
+            </section>
+          )}
+        </section>
       </div>
 
-      {/* Sticky Bottom Bar */}
-      <div style={{
-        position: 'fixed', bottom: 64, left: 0, right: 0, maxWidth: 480, margin: '0 auto',
-        background: 'color-mix(in srgb, var(--surface) 95%, transparent)', backdropFilter: 'blur(10px)',
-        borderTop: '1px solid var(--line-2)', padding: '12px 20px',
-        display: 'flex', alignItems: 'center', gap: 12, zIndex: 40,
-      }}>
-        <div style={{ flex: 1 }}>
-          <div style={{ fontSize: 12, color: 'var(--ink-3)' }}>Total price</div>
-          <div style={{ fontSize: 20, fontWeight: 800, color: 'var(--accent)' }}>₱{item.price}<span style={{ fontSize: 13, fontWeight: 500, color: 'var(--ink-3)' }}>/day</span></div>
+      {showImagePreview && (
+        <div
+          className="item-details-lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Image preview for ${item.title}`}
+          onClick={() => setShowImagePreview(false)}
+        >
+          <button
+            type="button"
+            className="item-details-lightbox-close"
+            onClick={() => setShowImagePreview(false)}
+            aria-label="Close image preview"
+          >
+            <X size={22} />
+          </button>
+          <img
+            className="item-details-lightbox-image"
+            src={images[selectedImage]}
+            alt={item.title}
+            onClick={event => event.stopPropagation()}
+          />
         </div>
-        <button onClick={() => {
-          if (!isLoggedIn) {
-            navigate('/login');
-          } else {
-            addToCart(item);
-            addNotification({ type: 'system', title: 'Added to cart', message: `${item.title} has been added to your cart` });
-          }
-        }} style={{
-          padding: '14px 20px', borderRadius: 14, fontSize: 15, fontWeight: 600,
-          border: '1.5px solid ' + (isInCart(item.id) ? 'var(--accent)' : 'var(--line-1)'),
-          background: isInCart(item.id) ? 'var(--accent-soft)' : 'var(--surface)',
-          color: isInCart(item.id) ? 'var(--accent)' : 'var(--ink-1)',
-          display: 'flex', alignItems: 'center', gap: 8, minWidth: 140, justifyContent: 'center',
-          transition: 'all 0.15s',
-        }}
-        onMouseEnter={e => { e.currentTarget.style.boxShadow = 'var(--accent-shadow)'; e.currentTarget.style.transform = 'translateY(-1px)'; }}
-        onMouseLeave={e => { e.currentTarget.style.boxShadow = ''; e.currentTarget.style.transform = ''; }}>
-          {isInCart(item.id) ? <Check size={18} /> : <ShoppingCart size={18} />}
-          {isInCart(item.id) ? 'In Cart' : 'Add to Cart'}
-        </button>
-        <button onClick={() => { if (!isLoggedIn) navigate('/login'); else navigate(`/reserve/${id}`); }} className="btn-primary" style={{ padding: '14px 28px', borderRadius: 14, fontSize: 15, fontWeight: 700 }}>
-          Reserve Now
-        </button>
-      </div>
-
-      {/* Share Sheet */}
-      {showShareSheet && (
-        <ShareSheet item={item} onClose={() => setShowShareSheet(false)} />
       )}
+
+      {showShareSheet && <ShareSheet item={item} onClose={() => setShowShareSheet(false)} />}
     </div>
   );
 }
