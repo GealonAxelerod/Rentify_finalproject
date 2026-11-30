@@ -7,14 +7,86 @@
 .my-rental-tabs { width: 100%; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .my-rental-tabs::-webkit-scrollbar { display: none; }
 .my-rental-tab-list { display: flex; width: max-content; min-width: 100%; align-items: center; justify-content: center; gap: 12px; padding: 20px 20px 8px; box-sizing: border-box; }
-.my-rental-tab { display: inline-flex; height: 48px; min-width: 138px; flex: 1 0 138px; align-items: center; justify-content: center; gap: 10px; padding: 0 12px; border: 1px solid var(--border); border-radius: 12px; color: var(--navy); background: var(--content-bg); font-size: 14px; font-weight: 700; white-space: nowrap; transition: background .15s, border-color .15s, color .15s; }
-.my-rental-tab > svg { width: 22px; height: 22px; flex: 0 0 auto; color: var(--primary); }
+.my-rental-tab { display: inline-flex; height: 48px; min-width: 138px; flex: 1 0 138px; align-items: center; justify-content: center; gap: 10px; padding: 0 12px; border: 1px solid var(--rental-tab-border); border-radius: 12px; color: var(--rental-tab-color); background: var(--rental-tab-background); font-size: 14px; font-weight: 700; white-space: nowrap; transition: background .15s, border-color .15s, color .15s; }
+.my-rental-tab > svg { width: 22px; height: 22px; flex: 0 0 auto; color: var(--rental-tab-color); }
 .my-rental-tab:hover { background: var(--secondary-bg); }
-.my-rental-tab.is-active { border: 2px solid var(--primary); color: #FFFFFF; background: var(--primary); }
-.my-rental-tab.is-active > svg { color: #FFFFFF; }
+.my-rental-tab.is-active { border: 2px solid var(--rental-tab-color); color: var(--rental-tab-color); background: var(--rental-tab-background); }
+.my-rental-tab.is-active:hover { background: var(--rental-tab-background); }
+.my-rental-tab.is-active > svg { color: var(--rental-tab-color); }
 .my-rental-tab:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
-.my-rental-tab-count { display: inline-flex; min-width: 24px; height: 24px; align-items: center; justify-content: center; padding: 0 7px; border-radius: 999px; color: var(--navy); background: var(--secondary-bg); font-size: 14px; font-weight: 750; line-height: 1; }
-.my-rental-tab-count.is-active { color: #12345A; background: #FFFFFF; }
+.my-rental-tab-count { display: inline-flex; min-width: 24px; height: 24px; align-items: center; justify-content: center; padding: 0 7px; border-radius: 999px; color: var(--ink-1); background: var(--surface); font-size: 14px; font-weight: 750; line-height: 1; }
+.my-rental-tab-count.is-active { color: var(--rental-tab-color); background: var(--surface); }
+
+.my-rental-tabs,
+.my-rentals-content {
+  --rental-submitted-color: #1D4ED8;
+  --rental-submitted-background: #EFF6FF;
+  --rental-submitted-border: #BFDBFE;
+  --rental-review-color: #C2410C;
+  --rental-review-background: var(--warning-soft);
+  --rental-review-border: var(--warning-line);
+  --rental-ready-color: #6D28D9;
+  --rental-ready-background: #F5F3FF;
+  --rental-ready-border: #DDD6FE;
+  --rental-active-color: #15803D;
+  --rental-active-background: #F0FDF4;
+  --rental-active-border: #BBF7D0;
+  --rental-completed-color: #475569;
+  --rental-completed-background: #F1F5F9;
+  --rental-completed-border: #CBD5E1;
+  --rental-cancelled-color: #B91C1C;
+}
+
+.my-rental-tab:nth-child(1) {
+  --rental-tab-color: var(--rental-submitted-color);
+  --rental-tab-background: var(--rental-submitted-background);
+  --rental-tab-border: var(--rental-submitted-border);
+}
+.my-rental-tab:nth-child(2) {
+  --rental-tab-color: var(--rental-review-color);
+  --rental-tab-background: var(--rental-review-background);
+  --rental-tab-border: var(--rental-review-border);
+}
+.my-rental-tab:nth-child(3) {
+  --rental-tab-color: var(--rental-ready-color);
+  --rental-tab-background: var(--rental-ready-background);
+  --rental-tab-border: var(--rental-ready-border);
+}
+.my-rental-tab:nth-child(4) {
+  --rental-tab-color: var(--rental-active-color);
+  --rental-tab-background: var(--rental-active-background);
+  --rental-tab-border: var(--rental-active-border);
+}
+.my-rental-tab:nth-child(5) {
+  --rental-tab-color: var(--rental-completed-color);
+  --rental-tab-background: var(--rental-completed-background);
+  --rental-tab-border: var(--rental-completed-border);
+}
+.my-rental-tab:nth-child(6) {
+  --rental-tab-color: var(--rental-cancelled-color);
+  --rental-tab-background: var(--danger-soft);
+  --rental-tab-border: var(--danger-line);
+}
+
+[data-theme="dark"] .my-rental-tabs,
+[data-theme="dark"] .my-rentals-content {
+  --rental-submitted-color: #93C5FD;
+  --rental-submitted-background: rgba(37, 99, 235, .16);
+  --rental-submitted-border: rgba(147, 197, 253, .38);
+  --rental-review-color: #FDBA74;
+  --rental-review-background: rgba(194, 65, 12, .16);
+  --rental-review-border: rgba(253, 186, 116, .38);
+  --rental-ready-color: #C4B5FD;
+  --rental-ready-background: rgba(109, 40, 217, .18);
+  --rental-ready-border: rgba(196, 181, 253, .38);
+  --rental-active-color: #86EFAC;
+  --rental-active-background: rgba(21, 128, 61, .16);
+  --rental-active-border: rgba(134, 239, 172, .38);
+  --rental-completed-color: #CBD5E1;
+  --rental-completed-background: rgba(100, 116, 139, .2);
+  --rental-completed-border: rgba(203, 213, 225, .35);
+  --rental-cancelled-color: #FCA5A5;
+}
 
 .my-rental-card {
   display: grid;
@@ -50,42 +122,76 @@
   background: var(--surface-2);
 }
 
-.my-rental-progress { min-width: 0; }
+.my-rental-progress {
+  min-width: 0;
+  --rental-progress-neutral: #64748B;
+  --rental-progress-neutral-dot: #94A3B8;
+  --rental-progress-neutral-line: #CBD5E1;
+}
+
 .my-rental-progress-track { display: flex; align-items: center; gap: 3px; }
 .my-rental-progress-dot {
-  width: 11px; height: 11px; flex: 0 0 11px; border-radius: 50%;
-  background: #8A9DB8;
+  width: 24px; height: 24px; flex: 0 0 24px; border-radius: 50%;
+  background: var(--rental-progress-neutral-dot);
   border: 2px solid transparent;
   transition: background 0.3s ease, box-shadow 0.3s ease;
 }
-.my-rental-progress-dot.is-done { background: var(--accent); border-color: transparent; }
+.my-rental-progress-dot.is-done { background: var(--rental-indicator-color); }
 .my-rental-progress-dot.is-current {
-  background: var(--accent);
-  border: 2px solid var(--accent);
-  box-shadow: 0 0 0 3px rgba(62,139,240,0.25), 0 0 8px rgba(62,139,240,0.4);
+  background: var(--rental-indicator-color);
+  border-color: var(--rental-indicator-color);
+  box-shadow: 0 0 0 3px var(--rental-indicator-background);
 }
-.my-rental-progress-connector { height: 2px; flex: 1; background: #8A9DB8; transition: background 0.3s ease; }
-.my-rental-progress-connector.is-done { background: var(--accent); }
+.my-rental-progress-connector { height: 2px; flex: 1; background: var(--rental-progress-neutral-line); transition: background 0.3s ease; }
 .my-rental-progress-labels { display: flex; gap: 3px; margin-top: 8px; }
-.my-rental-progress-label { min-width: 0; flex: 1; color: #8A9DB8; font-size: 12px; font-weight: 500; line-height: 1.25; text-align: center; transition: color 0.3s ease; }
-.my-rental-progress-label.is-done { color: var(--ink-2); }
-.my-rental-progress-label.is-current { color: var(--accent); font-weight: 700; }
-
-[data-theme="dark"] .my-rental-progress-dot { background: #253A52; border-color: #2E4A66; }
-[data-theme="dark"] .my-rental-progress-dot.is-done { background: var(--accent); border-color: transparent; }
-[data-theme="dark"] .my-rental-progress-dot.is-current {
-  background: var(--accent);
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(62,139,240,0.3), 0 0 10px rgba(62,139,240,0.5);
+.my-rental-progress-label { min-width: 0; flex: 1; color: var(--rental-progress-neutral); font-size: 12px; font-weight: 500; line-height: 1.25; text-align: center; transition: color 0.3s ease; }
+.my-rental-progress-label.is-done,
+.my-rental-progress-label.is-current {
+  color: var(--rental-indicator-color);
+  background: var(--rental-indicator-background);
 }
-[data-theme="dark"] .my-rental-progress-connector { background: #253A52; }
-[data-theme="dark"] .my-rental-progress-connector.is-done { background: var(--accent); }
-[data-theme="dark"] .my-rental-progress-label { color: #4A6480; }
-[data-theme="dark"] .my-rental-progress-label.is-done { color: #C7D5E8; }
-[data-theme="dark"] .my-rental-progress-label.is-current { color: var(--accent); font-weight: 700; }
+.my-rental-progress-label.is-current { font-weight: 700; }
 
-.my-rental-cancelled-status { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border: 1px solid var(--danger-line); border-radius: 10px; background: var(--danger-soft); }
-.my-rental-cancelled-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border: 1px solid var(--danger-line); border-radius: 999px; color: var(--danger); background: var(--surface); font-size: 12px; font-weight: 750; white-space: nowrap; }
+.my-rental-progress-label {
+  padding: 2px 3px;
+  border-radius: 5px;
+}
+
+.my-rental-progress-dot:nth-child(1),
+.my-rental-progress-label:nth-child(1) {
+  --rental-indicator-color: var(--rental-submitted-color);
+  --rental-indicator-background: var(--rental-submitted-background);
+}
+.my-rental-progress-dot:nth-child(3),
+.my-rental-progress-label:nth-child(2) {
+  --rental-indicator-color: var(--rental-review-color);
+  --rental-indicator-background: var(--rental-review-background);
+}
+.my-rental-progress-dot:nth-child(5),
+.my-rental-progress-label:nth-child(3) {
+  --rental-indicator-color: var(--rental-ready-color);
+  --rental-indicator-background: var(--rental-ready-background);
+}
+.my-rental-progress-dot:nth-child(7),
+.my-rental-progress-label:nth-child(4) {
+  --rental-indicator-color: var(--rental-active-color);
+  --rental-indicator-background: var(--rental-active-background);
+}
+.my-rental-progress-dot:nth-child(9),
+.my-rental-progress-label:nth-child(5) {
+  --rental-indicator-color: var(--rental-completed-color);
+  --rental-indicator-background: var(--rental-completed-background);
+}
+.my-rental-progress-connector.is-done { background: var(--rental-active-color); }
+
+[data-theme="dark"] .my-rental-progress {
+  --rental-progress-neutral: #8A9DB8;
+  --rental-progress-neutral-dot: #253A52;
+  --rental-progress-neutral-line: #334A64;
+}
+
+.my-rental-cancelled-status { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border: 1px solid var(--danger-line); border-radius: 10px; color: var(--rental-cancelled-color); background: var(--danger-soft); }
+.my-rental-cancelled-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border: 1px solid var(--danger-line); border-radius: 999px; color: var(--rental-cancelled-color); background: var(--surface); font-size: 12px; font-weight: 750; white-space: nowrap; }
 .my-rental-terminal-state { color: var(--ink-3); font-size: 11px; font-weight: 600; white-space: nowrap; }
 .my-rental-cancellation-details { padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; color: var(--ink-1); background: var(--surface); }
 .my-rental-cancellation-details h3 { margin-bottom: 10px; color: var(--ink-1); font-size: 13px; font-weight: 750; }
