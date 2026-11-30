@@ -24,12 +24,11 @@ export default function Search() {
   const { items } = useApp();
   const [query, setQuery] = useState(() => searchParams.get('q') || '');
   const [category, setCategory] = useState(() => searchParams.get('category') || 'all');
-  const [sortBy, setSortBy] = useState('nearest');
+  const [sortBy, setSortBy] = useState('price');
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [maxPrice, setMaxPrice] = useState('');
   const [inStockOnly, setInStockOnly] = useState(false);
   const [minRating, setMinRating] = useState('');
-  const [maxDistance, setMaxDistance] = useState('');
 
   let results = items.filter(item => {
     const matchQ = !query || item.title.toLowerCase().includes(query.toLowerCase()) || item.category.toLowerCase().includes(query.toLowerCase());
@@ -37,8 +36,7 @@ export default function Search() {
     const matchPrice = !maxPrice || item.price <= Number(maxPrice);
     const matchStock = !inStockOnly || item.available;
     const matchRating = !minRating || item.rating >= Number(minRating);
-    const matchDistance = !maxDistance || parseFloat(item.distance) <= Number(maxDistance);
-    return matchQ && matchCat && matchPrice && matchStock && matchRating && matchDistance;
+    return matchQ && matchCat && matchPrice && matchStock && matchRating;
   });
 
   if (sortBy === 'price') results = [...results].sort((a, b) => a.price - b.price);
@@ -91,23 +89,10 @@ export default function Search() {
                 <option value="4.0">4.0+</option>
               </select>
             </label>
-            <label className="search-filter-group">
-              Max distance
-              <select
-                value={maxDistance}
-                onChange={e => setMaxDistance(e.target.value)}
-                className="search-filter-control"
-              >
-                <option value="">Any</option>
-                <option value="2">2 mi</option>
-                <option value="3">3 mi</option>
-                <option value="5">5 mi</option>
-              </select>
-            </label>
-            {(maxPrice || inStockOnly || minRating || maxDistance) && (
+            {(maxPrice || inStockOnly || minRating) && (
               <button
                 className="search-filter-clear"
-                onClick={() => { setMaxPrice(''); setInStockOnly(false); setMinRating(''); setMaxDistance(''); }}
+                onClick={() => { setMaxPrice(''); setInStockOnly(false); setMinRating(''); }}
               >
                 Clear filters
               </button>
@@ -141,7 +126,6 @@ export default function Search() {
             <span className="search-results-count">{results.length} results</span>
             <label className="search-sort-control">
               <select aria-label="Sort results" value={sortBy} onChange={event => setSortBy(event.target.value)}>
-                <option value="nearest">Nearest</option>
                 <option value="price">Price: Low to High</option>
                 <option value="rating">Top rated</option>
               </select>

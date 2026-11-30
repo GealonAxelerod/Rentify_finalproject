@@ -117,7 +117,7 @@ export default function Landing() {
               <input aria-label="Search rentals" value={query} onChange={event => setQuery(event.target.value)} placeholder="What are you looking to rent?" />
               <button type="submit">Find a rental <ArrowRight size={16} /></button>
             </form>
-            <button className="hero-note" onClick={() => navigate('/nearby')}><MapPin size={15} /> Explore rentals near you <ArrowRight size={14} /></button>
+            <button className="hero-note" onClick={() => navigate('/search')}><MapPin size={15} /> Explore rentals near you <ArrowRight size={14} /></button>
           </div>
           <div className="hero-art">
             <img className="hero-image" src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1400&q=85" alt="Laptop and camera ready for a creative project" loading="lazy" decoding="async" />

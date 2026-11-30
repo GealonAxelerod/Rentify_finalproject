@@ -103,7 +103,7 @@ export default function Home() {
         <section className="home-section">
           <div className="home-section-heading">
             <h2>Featured Items</h2>
-            <button onClick={() => navigate('/nearby')}>Find nearby <span aria-hidden="true">→</span></button>
+            <button onClick={() => navigate('/search')}>Browse all <span aria-hidden="true">→</span></button>
           </div>
           <div className="rental-grid home-featured-grid">
             {featured.map(item => (

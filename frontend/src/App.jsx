@@ -26,7 +26,6 @@ const CategoriesSearch = lazy(() => import('./pages/CategoriesSearch'))
 
 const Home = lazy(() => import('./pages/customerpages/Home'))
 const Search = lazy(() => import('./pages/customerpages/Search'))
-const Nearby = lazy(() => import('./pages/customerpages/Nearby'))
 const ItemDetails = lazy(() => import('./pages/customerpages/ItemDetails'))
 const Reserve = lazy(() => import('./pages/customerpages/Reserve'))
 const Checkout = lazy(() => import('./pages/customerpages/Checkout'))
@@ -85,7 +84,6 @@ function GetLayout({ children }) {
         <nav className="app-topbar-links" aria-label="Main navigation">
           <NavLink to="/home" className={({ isActive }) => isActive ? 'active' : undefined}>Explore</NavLink>
           <NavLink to="/search" className={({ isActive }) => isActive ? 'active' : undefined}>Browse rentals</NavLink>
-          <NavLink to="/nearby" className={({ isActive }) => isActive ? 'active' : undefined}>Nearby</NavLink>
           {isLoggedIn && <NavLink to="/my-rentals" className={({ isActive }) => isActive ? 'active' : undefined}>My rentals</NavLink>}
         </nav>
         <div className="app-topbar-user">
@@ -201,7 +199,6 @@ export default function App() {
       <Route path="/home" element={isLoggedIn ? <GetLayout><Home /></GetLayout> : <Navigate to="/" replace />} />
       <Route path="/dashboard" element={isLoggedIn ? <Navigate to="/home" replace /> : <Navigate to="/" replace />} />
       <Route path="/search" element={<GetLayout><Search /></GetLayout>} />
-      <Route path="/nearby" element={<GetLayout><Nearby /></GetLayout>} />
       <Route path="/item/:id" element={<GetLayout><ItemDetails /></GetLayout>} />
       <Route path="/reserve/:id" element={isLoggedIn ? <GetLayout><Reserve /></GetLayout> : <Navigate to="/login" replace />} />
       <Route path="/checkout" element={isLoggedIn ? <GetLayout><Checkout /></GetLayout> : <Navigate to="/login" replace />} />
