@@ -114,14 +114,16 @@
   gap: 14px;
   padding: 18px 20px;
   border-radius: 16px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  box-shadow: var(--shadow-sm);
+  border: 1px solid transparent;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05), 0 4px 16px -4px rgba(0,0,0,0.07);
   transition: transform 0.15s;
 }
 .rr-summary-card:hover { transform: translateY(-2px); }
 
-.rr-sc-pending, .rr-sc-accepted, .rr-sc-declined, .rr-sc-total { background: var(--surface); }
+.rr-sc-pending  { background: linear-gradient(135deg,#FFF7ED,#FED7AA); border-color: #FDBA74; }
+.rr-sc-accepted { background: linear-gradient(135deg,#F0FDF4,#D1FAE5); border-color: #A7F3D0; }
+.rr-sc-declined { background: linear-gradient(135deg,#FFF1F2,#FFE4E6); border-color: #FECDD3; }
+.rr-sc-total    { background: linear-gradient(135deg,var(--accent-softer),var(--accent-soft)); border-color: var(--accent-line); }
 
 .rr-sc-icon {
   width: 42px;
@@ -132,7 +134,10 @@
   flex-shrink: 0;
   color: #fff;
 }
-.rr-sc-pending .rr-sc-icon, .rr-sc-accepted .rr-sc-icon, .rr-sc-declined .rr-sc-icon, .rr-sc-total .rr-sc-icon { background: var(--primary); }
+.rr-sc-pending  .rr-sc-icon { background: #F97316; box-shadow: 0 4px 10px rgba(249,115,22,0.3); }
+.rr-sc-accepted .rr-sc-icon { background: #10B981; box-shadow: 0 4px 10px rgba(16,185,129,0.3); }
+.rr-sc-declined .rr-sc-icon { background: var(--danger); box-shadow: 0 4px 10px rgba(239,68,68,0.3); }
+.rr-sc-total    .rr-sc-icon { background: var(--accent); box-shadow: 0 4px 10px var(--accent-shadow); }
 
 .rr-sc-label {
   font-size: 12px;
@@ -216,7 +221,8 @@
   display: grid;
   place-items: center;
 }
-.rr-tc-orange, .rr-tc-green { background: var(--accent-soft); color: var(--accent); }
+.rr-tc-orange { background: #FEF3C7; color: #B45309; }
+.rr-tc-green  { background: #D1FAE5; color: #065F46; }
 .rr-tc-red    { background: #FEE2E2; color: #DC2626; }
 
 /* ── Request list container ── */
@@ -243,7 +249,7 @@
   background: var(--surface-1);
   border-radius: 16px;
   padding: 20px 22px 18px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--accent-soft);
   box-shadow:
     0 1px 3px var(--accent-shadow),
     0 6px 20px -6px var(--accent-shadow);
@@ -251,6 +257,22 @@
   position: relative;
   overflow: hidden;
 }
+
+/* Thin left accent stripe — changes colour by status */
+.rr-request-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  border-radius: 16px 0 0 16px;
+  background: var(--accent);         /* default / pending */
+}
+
+/* When the card contains an accepted badge override the stripe */
+.rr-request-card:has(.rr-status-accepted)::before  { background: #10B981; }
+.rr-request-card:has(.rr-status-declined)::before  { background: var(--danger); }
 
 .rr-request-card:hover {
   box-shadow:
@@ -326,7 +348,8 @@
   font-size: 11.5px;
   font-weight: 700;
 }
-.rr-status-pending, .rr-status-accepted { background: var(--accent-soft); color: var(--accent); }
+.rr-status-pending  { background: #FEF3C7; color: #B45309; }
+.rr-status-accepted { background: #D1FAE5; color: #065F46; }
 .rr-status-declined { background: #FEE2E2; color: #DC2626; }
 
 /* Detail chips */
@@ -390,15 +413,15 @@
   gap: 6px;
   padding: 8px 16px;
   border-radius: 9px;
-  border: 1px solid var(--line-1);
+  border: 1.5px solid var(--line-1);
   background: var(--surface-1);
   font-size: 13px;
   font-weight: 600;
-  color: var(--secondary-text);
+  color: #64748B;
   cursor: pointer;
   transition: border-color 0.15s, color 0.15s, background 0.15s;
 }
-.rr-btn-decline:hover { border-color: var(--danger); color: var(--danger); background: var(--danger-soft); }
+.rr-btn-decline:hover { border-color: #EF4444; color: #EF4444; background: #FFF1F2; }
 
 .rr-btn-approve {
   display: inline-flex;
@@ -406,16 +429,16 @@
   gap: 6px;
   padding: 8px 18px;
   border-radius: 9px;
-  border: 1px solid var(--primary);
-  background: var(--primary);
+  border: none;
+  background: #2563EB;
   font-size: 13px;
   font-weight: 600;
   color: #fff;
   cursor: pointer;
-  box-shadow: var(--shadow-sm);
+  box-shadow: 0 4px 12px rgba(37,99,235,0.25);
   transition: background 0.15s, transform 0.1s;
 }
-.rr-btn-approve:hover { background: var(--highlight); transform: translateY(-1px); }
+.rr-btn-approve:hover { background: #1D4ED8; transform: translateY(-1px); }
 
 .rr-btn-view {
   display: inline-flex;
@@ -423,15 +446,15 @@
   gap: 5px;
   padding: 7px 14px;
   border-radius: 8px;
-  border: 1px solid var(--border);
-  background: var(--accent-soft);
+  border: 1.5px solid #BFDBFE;
+  background: #EFF6FF;
   font-size: 12.5px;
   font-weight: 600;
-  color: var(--accent);
+  color: #2563EB;
   cursor: pointer;
   transition: background 0.15s;
 }
-.rr-btn-view:hover { background: var(--content-bg); }
+.rr-btn-view:hover { background: #DBEAFE; }
 
 .rr-accepted-note,
 .rr-declined-note {
@@ -440,9 +463,9 @@
   gap: 6px;
   font-size: 12.5px;
   font-weight: 600;
-  color: var(--secondary-text);
+  color: #64748B;
 }
-.rr-accepted-note { color: var(--accent); }
+.rr-accepted-note { color: #059669; }
 .rr-declined-note { color: #DC2626; }
 
 /* ── Bottom grid: Bookings + Active Tracking ── */
@@ -477,7 +500,7 @@
   color: #fff;
 }
 .rr-info-blue   { background: var(--accent); box-shadow: 0 4px 10px var(--accent-shadow); }
-.rr-info-violet { background: var(--primary); }
+.rr-info-violet { background: #7C3AED; box-shadow: 0 4px 10px rgba(124,58,237,0.3); }
 
 .rr-info-title {
   font-size: 15px;
@@ -623,4 +646,57 @@
 
 @media (max-width: 400px) {
   .rr-summary-cards { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ============================================================
+   DARK MODE OVERRIDES for AdminRentalRequests
+   Matches the auto-theming approach of AdminOverview.css
+   ============================================================ */
+[data-theme="dark"] {
+  /* Summary card gradients & borders */
+  .rr-sc-pending  { background: linear-gradient(135deg,#3D2B00,#5C3A00); border-color: #8B5E00; }
+  .rr-sc-accepted { background: linear-gradient(135deg,#052E16,#0A4D2A); border-color: #147A45; }
+  .rr-sc-declined { background: linear-gradient(135deg,#3D0A0A,#5C1414); border-color: #8B2222; }
+  .rr-sc-total    { background: linear-gradient(135deg,var(--accent-softer),var(--accent-soft)); border-color: var(--accent-line); }
+
+  /* Summary card icons */
+  .rr-sc-pending  .rr-sc-icon { background: #F97316; box-shadow: 0 4px 10px rgba(249,115,22,0.4); }
+  .rr-sc-accepted .rr-sc-icon { background: #10B981; box-shadow: 0 4px 10px rgba(16,185,129,0.4); }
+  .rr-sc-declined .rr-sc-icon { background: var(--danger); box-shadow: 0 4px 10px rgba(239,68,68,0.4); }
+  .rr-sc-total    .rr-sc-icon { background: var(--accent); box-shadow: 0 4px 10px var(--accent-shadow); }
+
+  /* Tab counts */
+  .rr-tc-orange { background: #3D2B00; color: #FDE68A; }
+  .rr-tc-green  { background: #052E16; color: #A7F3D0; }
+  .rr-tc-red    { background: #3D0A0A; color: #FCA5A5; }
+
+  /* Request card border & stripe */
+  .rr-request-card { border-color: var(--accent-soft); }
+  .rr-request-card::before { background: var(--accent); }
+  .rr-request-card:has(.rr-status-accepted)::before  { background: #10B981; }
+  .rr-request-card:has(.rr-status-declined)::before  { background: var(--danger); }
+
+  /* Buttons */
+  .rr-btn-decline:hover { border-color: #EF4444; color: #FCA5A5; background: #3D0A0A; }
+  .rr-btn-approve { background: var(--accent); box-shadow: 0 4px 12px var(--accent-shadow); }
+  .rr-btn-approve:hover { background: var(--accent); filter: brightness(1.1); }
+  .rr-btn-view { border-color: var(--accent-line); background: var(--accent-softer); color: var(--accent); }
+  .rr-btn-view:hover { background: var(--accent-soft); }
+
+  /* Status notes */
+  .rr-accepted-note { color: #6EE7B7; }
+  .rr-declined-note { color: #FCA5A5; }
+
+  /* Info card backgrounds */
+  .rr-info-card { background: var(--surface-1); border-color: var(--border); box-shadow: 0 1px 4px rgba(0,0,0,0.2), 0 6px 20px -6px var(--accent-shadow); }
+  .rr-info-stats { background: var(--accent-softer); border-color: var(--accent-line); }
+  .rr-info-stat-div { background: var(--line-1); }
+
+  /* Tracking items */
+  .rr-tracking-item { border-color: var(--line-2); }
+  .rr-track-btn { background: var(--accent-softer); color: var(--accent); }
+  .rr-track-btn:hover { background: var(--accent-soft); }
+
+  /* Info link */
+  .rr-info-link { color: var(--accent); }
 }

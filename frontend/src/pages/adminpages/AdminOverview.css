@@ -80,7 +80,7 @@
 .ov-search {
   width: 100%;
   padding: 9px 14px 9px 36px;
-  border: 1px solid var(--accent-line);
+  border: 1.5px solid var(--accent-line);
   border-radius: 10px;
   background: var(--surface);
   font-size: 13px;
@@ -217,11 +217,11 @@
   cursor: pointer;
   transition: background 0.15s, transform 0.1s;
   white-space: nowrap;
-  box-shadow: var(--shadow-sm);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
 }
 
 .ov-add-btn:hover {
-  background: var(--highlight);
+  background: #1D4ED8;
   transform: translateY(-1px);
 }
 
@@ -242,15 +242,14 @@
   gap: 12px;
   position: relative;
   overflow: hidden;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  box-shadow: var(--shadow-sm);
+  border: 1px solid transparent;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05), 0 6px 20px -6px rgba(0,0,0,0.08);
   transition: transform 0.18s, box-shadow 0.18s;
 }
 
 .ov-stat-card:hover {
   transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
+  box-shadow: 0 6px 24px -4px rgba(0,0,0,0.12);
 }
 
 /* Body (label + value + change) fills available space */
@@ -264,7 +263,29 @@
 
 /* ── Color themes ── */
 
-.ov-stat-blue, .ov-stat-green, .ov-stat-violet, .ov-stat-orange { background: var(--surface); }
+/* Blue — Total Earnings */
+.ov-stat-blue {
+  background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
+  border-color: #BFDBFE;
+}
+
+/* Mint Green — Active Rentals */
+.ov-stat-green {
+  background: linear-gradient(135deg, #F0FDF4 0%, #D1FAE5 100%);
+  border-color: #A7F3D0;
+}
+
+/* Violet — Listed Items */
+.ov-stat-violet {
+  background: linear-gradient(135deg, #F5F3FF 0%, #EDE9FE 100%);
+  border-color: #DDD6FE;
+}
+
+/* Soft Orange — Pending Requests */
+.ov-stat-orange {
+  background: linear-gradient(135deg, #FFF7ED 0%, #FED7AA 100%);
+  border-color: #FDBA74;
+}
 
 /* ── Top row: label + icon ── */
 .ov-stat-top {
@@ -293,7 +314,10 @@
   flex-shrink: 0;
 }
 
-.ov-icon-blue, .ov-icon-green, .ov-icon-violet, .ov-icon-orange { background: var(--primary); color: #fff; }
+.ov-icon-blue   { background: var(--accent); color: #fff; box-shadow: 0 4px 10px var(--accent-shadow); }
+.ov-icon-green  { background: #10B981; color: #fff; box-shadow: 0 4px 10px rgba(16,185,129,0.35); }
+.ov-icon-violet { background: #7C3AED; color: #fff; box-shadow: 0 4px 10px rgba(124,58,237,0.35); }
+.ov-icon-orange { background: #F97316; color: #fff; box-shadow: 0 4px 10px rgba(249,115,22,0.35); }
 
 /* ── Value ── */
 .ov-stat-value {
@@ -315,7 +339,10 @@
   padding: 3px 0;
 }
 
-.ov-stat-change.positive, .ov-stat-change.green, .ov-stat-change.violet, .ov-stat-change.warning { color: var(--primary); }
+.ov-stat-change.positive { color: #059669; }
+.ov-stat-change.green    { color: #059669; }
+.ov-stat-change.violet   { color: #6D28D9; }
+.ov-stat-change.warning  { color: #EA580C; }
 .ov-stat-change.muted    { color: var(--ink-3); }
 
 /* ── Mini bar chart column ── */
@@ -539,7 +566,7 @@
   padding: 10px 12px;
   background: var(--surface-2);
   border-radius: 8px;
-  border-left: 2px solid var(--line-1);
+  border-left: 3px solid var(--line-1);
 }
 
 .ov-request-actions {
@@ -568,18 +595,18 @@
 .ov-btn-accept {
   padding: 8px 16px;
   border-radius: 8px;
-  border: 1px solid var(--border);
-  background: var(--accent-soft);
+  border: 1.5px solid #D1FAE5;
+  background: #ECFDF5;
   font-size: 12.5px;
   font-weight: 600;
-  color: var(--accent);
+  color: #059669;
   cursor: pointer;
   transition: background 0.15s, border-color 0.15s;
 }
 
 .ov-btn-accept:hover {
-  background: var(--content-bg);
-  border-color: var(--primary);
+  background: #D1FAE5;
+  border-color: #10B981;
 }
 
 
@@ -593,11 +620,11 @@
   color: #fff;
   cursor: pointer;
   transition: background 0.15s;
-  box-shadow: var(--shadow-sm);
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.2);
 }
 
 .ov-btn-review:hover {
-  background: var(--highlight);
+  background: #1D4ED8;
 }
 
 .ov-empty-state {
@@ -763,7 +790,20 @@
   font-weight: 600;
 }
 
-.ov-ls-active, .ov-ls-paused, .ov-ls-pending { background: var(--accent-soft); color: var(--accent); }
+.ov-ls-active {
+  background: #D1FAE5;
+  color: #065F46;
+}
+
+.ov-ls-paused {
+  background: #FEF3C7;
+  color: #92400E;
+}
+
+.ov-ls-pending {
+  background: #DBEAFE;
+  color: #1E40AF;
+}
 
 .ov-add-listing-btn {
   display: flex;
@@ -880,7 +920,7 @@
 .ov-bar-fill {
   width: 100%;
   min-height: 4px;
-  background: linear-gradient(to top, var(--accent), var(--highlight));
+  background: linear-gradient(to top, var(--accent), #60A5FA);
   border-radius: 6px 6px 0 0;
   transition: height 0.4s ease;
 }
@@ -1078,7 +1118,7 @@
 .ov-upcoming-return {
   margin: 4px 20px 0;
   padding: 14px;
-  background: var(--surface-2);
+  background: linear-gradient(135deg, var(--accent-softer) 0%, #F0FDF4 100%);
   border: 1px solid var(--accent-line);
   border-radius: 12px;
 }
@@ -1092,8 +1132,8 @@
   align-items: center;
   gap: 5px;
   padding: 3px 10px;
-  background: var(--accent-soft);
-  color: var(--accent);
+  background: #FEF3C7;
+  color: #B45309;
   border-radius: 20px;
   font-size: 11.5px;
   font-weight: 700;
@@ -1136,7 +1176,7 @@
 }
 
 .ov-track-btn:hover {
-  background: var(--highlight);
+  background: #1D4ED8;
 }
 
 /* ── Export Control ── */
@@ -1218,7 +1258,8 @@
 @media (max-width: 860px) {
   .ov-root {
     padding: 20px 16px 48px;
-    background: transparent;
+    /* Simplified background on smaller screens — saves paint */
+    background-image: linear-gradient(145deg, var(--accent-soft) 0%, #E8EFFE 50%, var(--accent-softer) 100%);
   }
   .ov-mid-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -1265,6 +1306,7 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
 /* ============================================================
    Dark theme overrides
    ============================================================ */

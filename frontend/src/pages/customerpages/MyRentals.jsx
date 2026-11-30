@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { useApp } from '../../contexts/AppContext';
 import BackButton from '../../components/BackButton';
 import { RENTAL_STATUS_STEPS } from '../../data/mockData';
+import './MyRentals.css';
 
 const tabs = [
   { id: 'submitted', label: 'Submitted', icon: AlertCircle },
@@ -19,6 +20,7 @@ export default function MyRentals() {
   const { rentals, items, updateRental } = useApp();
   const [activeTab, setActiveTab] = useState('active');
   const [confirmCancel, setConfirmCancel] = useState(null);
+  const [cancellationReason, setCancellationReason] = useState('');
   const [receiptRental, setReceiptRental] = useState(null);
   const [statusModalRental, setStatusModalRental] = useState(null);
   const visibleRentals = rentals.filter(rental => rental.status === activeTab);
@@ -43,8 +45,25 @@ export default function MyRentals() {
   };
 
   const cancelRental = (rental) => {
-    updateRental(rental.id, { status: 'cancelled' });
+    updateRental(rental.id, {
+      status: 'cancelled',
+      cancelledAt: new Date().toISOString(),
+      cancellationReason: cancellationReason.trim() || null,
+    });
     setConfirmCancel(null);
+    setCancellationReason('');
+  };
+
+  const formatCancellationDate = (value) => {
+    if (!value) return 'Not recorded';
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return 'Not recorded';
+    return date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+  };
+
+  const dismissCancelConfirmation = () => {
+    setConfirmCancel(null);
+    setCancellationReason('');
   };
 
   const daysBetween = (rental) => {
@@ -60,43 +79,31 @@ export default function MyRentals() {
   return (
     <div className="page">
       {/* Header */}
-      <div style={{
-        background: 'var(--surface)',
-        padding: '14px 20px',
-        display: 'flex',
-        alignItems: 'center',
-        gap: 12,
-        borderBottom: '1px solid var(--line-2)',
-        position: 'sticky', top: 0, zIndex: 50,
-      }}>
-        <BackButton label="Back to previous page" />
-        <h1 style={{ fontSize: 20, fontWeight: 700, color: 'var(--ink-1)' }}>My Rentals</h1>
+      <div className="my-rentals-header">
+        <div className="my-rentals-title-row">
+          <BackButton label="Back to previous page" />
+          <h1>My Rentals</h1>
+        </div>
       </div>
 
       {/* Tabs */}
-      <div style={{ background: 'var(--surface)', borderBottom: '1px solid var(--line-1)', overflowX: 'auto', scrollbarWidth: 'none' }}>
-        <div style={{ display: 'flex', paddingLeft: '20px' }}>
+      <div className="my-rental-tabs">
+        <div className="my-rental-tab-list" role="group" aria-label="Rental statuses">
           {tabs.map(tab => {
             const Icon = tab.icon;
             const count = rentals.filter(rental => rental.status === tab.id).length;
+            const isActive = activeTab === tab.id;
             return (
-              <button key={tab.id} onClick={() => setActiveTab(tab.id)} style={{
-                flex: 'none',
-                padding: '13px 16px',
-                display: 'flex', alignItems: 'center', gap: 6,
-                borderBottom: `2px solid ${activeTab === tab.id ? 'var(--accent)' : 'transparent'}`,
-                color: activeTab === tab.id ? 'var(--accent)' : 'var(--ink-4)',
-                fontSize: 13, fontWeight: activeTab === tab.id ? 600 : 500,
-                whiteSpace: 'nowrap', transition: 'all 0.15s', marginRight: 4,
-              }}>
-                <Icon size={14} />
+              <button
+                key={tab.id}
+                className={`my-rental-tab${isActive ? ' is-active' : ''}`}
+                onClick={() => setActiveTab(tab.id)}
+                aria-pressed={isActive}
+              >
+                <Icon aria-hidden="true" />
                 <span>{tab.label}</span>
                 {count > 0 && (
-                  <span style={{
-                    background: activeTab === tab.id ? 'var(--accent-soft)' : 'var(--line-2)',
-                    color: activeTab === tab.id ? 'var(--accent)' : 'var(--ink-4)',
-                    fontSize: 10, fontWeight: 700, padding: '1px 6px', borderRadius: 10,
-                  }}>{count}</span>
+                  <span className={`my-rental-tab-count${isActive ? ' is-active' : ''}`}>{count}</span>
                 )}
               </button>
             );
@@ -105,7 +112,7 @@ export default function MyRentals() {
       </div>
 
       {/* Content */}
-      <div style={{ padding: '20px' }}>
+      <div className="my-rentals-content">
         {visibleRentals.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '60px 20px' }}>
             <div style={{ fontSize: 56, marginBottom: 12 }}>
@@ -132,168 +139,139 @@ export default function MyRentals() {
             const isInReview = rental.status === 'submitted' || rental.status === 'under_review';
 
             return (
-              <div key={rental.id} className="card card-hoverable" style={{ marginBottom: 12, border: isCancelled ? '2px solid var(--danger-line)' : '1px solid var(--border)', borderRadius: 16 }}>
-                <div style={{ display: 'flex', gap: 14, padding: '16px 18px' }}>
+              <article key={rental.id} className={`my-rental-card${isCancelled ? ' is-cancelled' : ''}`}>
+                <div className="my-rental-product">
                   <img src={rental.image} alt={rental.item}
-                    style={{ width: 76, height: 76, borderRadius: 12, objectFit: 'cover', flexShrink: 0 }} />
-                  <div style={{ flex: 1 }}>
-                    <h4 style={{ fontSize: 14, fontWeight: 700, marginBottom: 4, color: 'var(--ink-1)' }}>{rental.item}</h4>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 5, marginBottom: 4 }}>
-                      <CalendarDays size={13} color="var(--ink-4)" />
-                      <span style={{ fontSize: 12, color: 'var(--ink-3)' }}>{rental.startDate} → {rental.endDate}</span>
+                    className="my-rental-image" />
+                  <div className="my-rental-product-info">
+                    <h2 className="my-rental-product-title">{rental.item}</h2>
+                    <div className="my-rental-dates">
+                      <CalendarDays size={15} aria-hidden="true" />
+                      <span>{rental.startDate} → {rental.endDate}</span>
                     </div>
-                    <p style={{ fontSize: 17, fontWeight: 800, color: 'var(--accent)' }}>₱{rental.total}</p>
+                    <p className="my-rental-total">₱{rental.total}</p>
                   </div>
                 </div>
 
-                {/* Status Stepper */}
-                <div style={{ padding: '10px 18px 6px', borderTop: '1px solid var(--line-2)' }}>
+                <div className="my-rental-process">
                   {isCancelled ? (
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--danger)' }}>
-                      <XCircle size={16} />
-                      <span style={{ fontSize: 12, fontWeight: 600 }}>Cancelled</span>
-                      <span style={{ fontSize: 11, color: 'var(--ink-4)', marginLeft: 'auto' }}>Terminal state</span>
-                    </div>
-                  ) : (
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-                      {RENTAL_STATUS_STEPS.map((step, idx) => {
-                        const isDone = idx < stepIndex;
-                        const isCurrent = idx === stepIndex;
-                        return (
-                          <Fragment key={idx}>
-                            <div style={{
-                              width: 8, height: 8, borderRadius: '50%',
-                              background: isDone ? 'var(--accent)' : isCurrent ? 'var(--accent)' : 'var(--line-2)',
-                              boxShadow: isCurrent ? '0 0 0 3px var(--accent-softer)' : 'none',
-                              transition: 'all 0.2s',
-                            }} />
-                            {idx < RENTAL_STATUS_STEPS.length - 1 && (
-                              <div style={{
-                                flex: 1, height: 2, margin: '0 2px',
-                                background: isDone ? 'var(--accent)' : 'var(--line-2)',
-                                transition: 'all 0.2s',
-                              }} />
-                            )}
-                          </Fragment>
-                        );
-                      })}
-                    </div>
-                  )}
-                  {!isCancelled && (
-                    <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 6, fontSize: 10, color: 'var(--ink-4)' }}>
-                      {RENTAL_STATUS_STEPS.map((step, idx) => (
-                        <span key={idx} style={{
-                          width: idx === RENTAL_STATUS_STEPS.length - 1 ? 'auto' : 'calc(100% / 5)',
-                          textAlign: 'center',
-                          fontWeight: idx === stepIndex ? 700 : 500,
-                          color: idx <= stepIndex ? 'var(--ink-2)' : 'var(--ink-4)',
-                          whiteSpace: 'nowrap',
-                          overflow: 'hidden',
-                          textOverflow: 'ellipsis',
-                        }}>
-                          {step}
+                    <>
+                      <div className="my-rental-cancelled-status" role="status">
+                        <span className="my-rental-cancelled-badge">
+                          <XCircle size={15} aria-hidden="true" />
+                          Cancelled
                         </span>
-                      ))}
+                        <span className="my-rental-terminal-state">Terminal State</span>
+                      </div>
+                      <section className="my-rental-cancellation-details" aria-label="Cancellation details">
+                        <h3>Rental Details</h3>
+                        <dl>
+                          <div>
+                            <dt>Cancellation date</dt>
+                            <dd>{formatCancellationDate(rental.cancelledAt)}</dd>
+                          </div>
+                          <div>
+                            <dt>Reason</dt>
+                            <dd>{rental.cancellationReason || 'Not provided'}</dd>
+                          </div>
+                          <div>
+                            <dt>Rental period</dt>
+                            <dd>{rental.startDate} → {rental.endDate}</dd>
+                          </div>
+                          <div>
+                            <dt>Total charged</dt>
+                            <dd>₱{rental.total}</dd>
+                          </div>
+                        </dl>
+                      </section>
+                    </>
+                  ) : (
+                    <div className="my-rental-progress" role="group" aria-label="Rental progress">
+                      <div className="my-rental-progress-track" aria-hidden="true">
+                        {RENTAL_STATUS_STEPS.map((step, idx) => {
+                          const isDone = idx < stepIndex;
+                          const isCurrent = idx === stepIndex;
+                          return (
+                            <Fragment key={step}>
+                              <span className={`my-rental-progress-dot${isDone ? ' is-done' : ''}${isCurrent ? ' is-current' : ''}`} />
+                              {idx < RENTAL_STATUS_STEPS.length - 1 && (
+                                <span className={`my-rental-progress-connector${isDone ? ' is-done' : ''}`} />
+                              )}
+                            </Fragment>
+                          );
+                        })}
+                      </div>
+                      <div className="my-rental-progress-labels" role="list">
+                        {RENTAL_STATUS_STEPS.map((step, idx) => (
+                          <span
+                            key={step}
+                            className={`my-rental-progress-label${idx < stepIndex ? ' is-done' : ''}${idx === stepIndex ? ' is-current' : ''}`}
+                            aria-current={idx === stepIndex ? 'step' : undefined}
+                            role="listitem"
+                          >
+                            {step}
+                          </span>
+                        ))}
+                      </div>
                     </div>
                   )}
-                </div>
 
-                <div style={{ padding: '10px 18px 14px', borderTop: '1px solid var(--line-2)', display: 'flex', gap: 8 }}>
-                {rental.status === 'active' && rental.canExtend && (
-                  <button onClick={() => navigate(`/extend-rental/${rental.id}`)} style={{
-                    flex: 1, padding: '9px', borderRadius: 10,
-                    border: '1.5px solid var(--accent)', background: 'transparent',
-                    color: 'var(--accent)', fontSize: 13, fontWeight: 600,
-                    display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 4,
-                    transition: 'all 0.15s',
-                  }}
-                  onMouseEnter={e => { e.currentTarget.style.background = 'var(--accent-softer)'; e.currentTarget.style.boxShadow = 'var(--accent-shadow)'; }}
-                  onMouseLeave={e => { e.currentTarget.style.background = ''; e.currentTarget.style.boxShadow = ''; }}
-                  >
-                    <RefreshCw size={14} /> Extend
-                  </button>
-                )}
-                {(rental.status === 'submitted' || rental.status === 'under_review' || rental.status === 'ready' || rental.status === 'active') && (
-                  <button onClick={() => navigate(`/item/${getItemId(rental)}`)} style={{
-                    flex: 1, padding: '9px', borderRadius: 10,
-                    border: '1px solid var(--border)', background: 'var(--surface)',
-                    color: 'var(--accent)', fontSize: 13, fontWeight: 600,
-                    display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 4,
-                    transition: 'all 0.15s',
-                  }}
-                  onMouseEnter={e => { e.currentTarget.style.borderColor = 'var(--primary)'; e.currentTarget.style.background = 'var(--content-bg)'; e.currentTarget.style.boxShadow = 'var(--shadow-sm)'; }}
-                  onMouseLeave={e => { e.currentTarget.style.borderColor = 'var(--border)'; e.currentTarget.style.background = ''; e.currentTarget.style.boxShadow = ''; }}
-                  >
-                    <FileText size={14} /> Details
-                  </button>
-                )}
-                {isInReview && (
-                  <button
-                    onClick={() => setStatusModalRental(rental)}
-                    style={{
-                      flex: 1, padding: '9px', borderRadius: 10,
-                      border: '1.5px solid var(--accent-line)', background: 'var(--accent-softer)',
-                      color: 'var(--accent)', fontSize: 13, fontWeight: 600, cursor: 'pointer',
-                      display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 4,
-                      transition: 'all 0.15s',
-                    }}
-                    onMouseEnter={e => { e.currentTarget.style.boxShadow = 'var(--accent-shadow)'; }}
-                    onMouseLeave={e => { e.currentTarget.style.boxShadow = ''; }}
-                  >
-                    <Eye size={14} /> View status
-                  </button>
-                )}
-                {rental.status === 'completed' && !rental.rated && (
-                  <button
-                    onClick={() => navigate(`/return-review/${rental.id}`)}
-                    style={{
-                      flex: 1, padding: '9px', borderRadius: 10,
-                      border: '1.5px solid var(--line-1)', background: 'var(--surface)',
-                      color: 'var(--ink-1)', fontSize: 13, fontWeight: 600, cursor: 'pointer',
-                      display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 4,
-                      transition: 'all 0.15s',
-                    }}
-                    onMouseEnter={e => { e.currentTarget.style.borderColor = 'var(--accent-line)'; e.currentTarget.style.background = 'var(--surface-2)'; }}
-                    onMouseLeave={e => { e.currentTarget.style.borderColor = ''; e.currentTarget.style.background = ''; }}
-                  >
-                    Leave Review
-                  </button>
-                )}
-                {rental.status === 'completed' && (
-                  <button
-                    onClick={() => setReceiptRental(rental)}
-                    style={{
-                      flex: 1, padding: '9px', borderRadius: 10,
-                      border: '1.5px solid var(--accent)', background: 'transparent',
-                      color: 'var(--accent)', fontSize: 13, fontWeight: 600,
-                      display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 4,
-                      transition: 'all 0.15s',
-                    }}
-                    onMouseEnter={e => { e.currentTarget.style.background = 'var(--accent-softer)'; e.currentTarget.style.boxShadow = 'var(--accent-shadow)'; }}
-                    onMouseLeave={e => { e.currentTarget.style.background = ''; e.currentTarget.style.boxShadow = ''; }}
-                  >
-                    <FileText size={14} /> Receipt
-                  </button>
-                )}
-                {(rental.status === 'submitted' || rental.status === 'under_review' || rental.status === 'ready' || rental.status === 'active') && (
-                  <button
-                    onClick={() => setConfirmCancel(rental)}
-                    style={{
-                      flex: 1, padding: '9px', borderRadius: 10,
-                      border: '1.5px solid var(--danger-line)', background: rental.status === 'active' ? 'var(--danger-softer)' : 'var(--surface)',
-                      color: 'var(--danger)', fontSize: 13, fontWeight: 600,
-                      display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 4,
-                      transition: 'all 0.15s',
-                    }}
-                    onMouseEnter={e => { e.currentTarget.style.background = 'var(--danger-soft)'; e.currentTarget.style.boxShadow = '0 0 0 3px var(--danger-soft)'; }}
-                    onMouseLeave={e => { e.currentTarget.style.background = ''; e.currentTarget.style.boxShadow = ''; }}
-                  >
-                    <XCircle size={14} /> Cancel
-                  </button>
-                )}
-              </div>
-            </div>
-          )
+                  <div className="my-rental-actions">
+                    {rental.status === 'active' && rental.canExtend && (
+                      <button
+                        onClick={() => navigate(`/extend-rental/${rental.id}`)}
+                        className="my-rental-action my-rental-action--accent"
+                      >
+                        <RefreshCw size={14} /> Extend
+                      </button>
+                    )}
+                    {(rental.status === 'submitted' || rental.status === 'under_review' || rental.status === 'ready' || rental.status === 'active') && (
+                      <button
+                        onClick={() => navigate(`/item/${getItemId(rental)}`)}
+                        className="my-rental-action"
+                      >
+                        <FileText size={14} /> Details
+                      </button>
+                    )}
+                    {isInReview && (
+                      <button
+                        onClick={() => setStatusModalRental(rental)}
+                        className="my-rental-action my-rental-action--status"
+                      >
+                        <Eye size={14} /> View status
+                      </button>
+                    )}
+                    {rental.status === 'completed' && !rental.rated && (
+                      <button
+                        onClick={() => navigate(`/return-review/${rental.id}`)}
+                        className="my-rental-action"
+                      >
+                        Leave Review
+                      </button>
+                    )}
+                    {rental.status === 'completed' && (
+                      <button
+                        onClick={() => setReceiptRental(rental)}
+                        className="my-rental-action my-rental-action--accent"
+                      >
+                        <FileText size={14} /> Receipt
+                      </button>
+                    )}
+                    {(rental.status === 'submitted' || rental.status === 'under_review' || rental.status === 'ready' || rental.status === 'active') && (
+                      <button
+                        onClick={() => {
+                          setCancellationReason('');
+                          setConfirmCancel(rental);
+                        }}
+                        className={`my-rental-action my-rental-action--danger${rental.status === 'active' ? ' is-active' : ''}`}
+                      >
+                        <XCircle size={14} /> Cancel
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </article>
+            );
           })
         )}
       </div>
@@ -304,7 +282,7 @@ export default function MyRentals() {
           position: 'fixed', inset: 0, zIndex: 100,
           background: 'rgba(15,23,42,0.55)',
           display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20,
-        }} onClick={() => setConfirmCancel(null)}>
+        }} onClick={dismissCancelConfirmation}>
           <div onClick={e => e.stopPropagation()} style={{
             background: 'var(--surface)', borderRadius: 18, maxWidth: 360, width: '100%', padding: 22,
             boxShadow: 'var(--shadow-lg)', border: '1px solid var(--line-1)',
@@ -317,8 +295,18 @@ export default function MyRentals() {
               "{confirmCancel.item}" ({confirmCancel.startDate} → {confirmCancel.endDate}) will be cancelled
               {confirmCancel.status === 'active' ? ' immediately and the item must be returned as scheduled.' : ' and your reservation will be released to other renters.'}
             </p>
+            <label className="my-rental-cancel-reason">
+              <span>Reason for cancellation <span>(optional)</span></span>
+              <textarea
+                value={cancellationReason}
+                onChange={event => setCancellationReason(event.target.value)}
+                maxLength={300}
+                placeholder="Share a reason, if you’d like."
+                rows={3}
+              />
+            </label>
             <div style={{ display: 'flex', gap: 8 }}>
-              <button onClick={() => setConfirmCancel(null)} style={{
+              <button onClick={dismissCancelConfirmation} style={{
                 flex: 1, padding: '10px', borderRadius: 10, fontSize: 13, fontWeight: 600,
                 border: '1.5px solid var(--line-1)', background: 'var(--surface)', color: 'var(--ink-1)',
                 transition: 'all 0.15s',

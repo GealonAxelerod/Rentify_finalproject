@@ -116,7 +116,7 @@ export default function Search() {
         )}
       </div>
 
-      <div style={{ padding: '14px 20px 0' }}>
+      <div className="search-page-content">
         <div className="home-category-strip" role="group" aria-label="Rental categories">
           {categories.map(cat => {
             const Icon = CATEGORY_ICONS[cat.id];
@@ -136,36 +136,30 @@ export default function Search() {
           })}
         </div>
 
-        {/* Sort bar */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-          <span style={{ fontSize: 14, color: 'var(--ink-3)', fontWeight: 500 }}>{results.length} results</span>
-          <label style={{
-            display: 'flex', alignItems: 'center', gap: 6,
-            padding: '0 10px', background: 'var(--surface-1)', border: '1.5px solid var(--line-1)',
-            borderRadius: 10, fontSize: 13, color: 'var(--ink-1)', fontWeight: 600,
-          }}>
-            <select aria-label="Sort results" value={sortBy} onChange={event => setSortBy(event.target.value)} style={{ border: 0, outline: 0, padding: '9px 0', background: 'transparent', font: 'inherit', color: 'inherit' }}>
-              <option value="nearest">Nearest</option>
-              <option value="price">Price: Low to High</option>
-              <option value="rating">Top rated</option>
-            </select>
-          </label>
-        </div>
-      </div>
+        <section className="home-section search-results-section" aria-label="Rental listings">
+          <div className="search-results-toolbar">
+            <span className="search-results-count">{results.length} results</span>
+            <label className="search-sort-control">
+              <select aria-label="Sort results" value={sortBy} onChange={event => setSortBy(event.target.value)}>
+                <option value="nearest">Nearest</option>
+                <option value="price">Price: Low to High</option>
+                <option value="rating">Top rated</option>
+              </select>
+            </label>
+          </div>
 
-      {/* Results Grid */}
-      <div style={{ padding: '0 20px 24px' }}>
-        {results.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '60px 20px' }}>
-            <div style={{ fontSize: 56, marginBottom: 12 }}>🔍</div>
-            <p style={{ fontWeight: 700, fontSize: 16, color: 'var(--ink-1)', marginBottom: 6 }}>No items found</p>
-            <p style={{ color: 'var(--ink-4)', fontSize: 13 }}>Try adjusting your search or filters</p>
-          </div>
-        ) : (
-          <div className="rental-grid">
-            {results.map(item => <ItemCard key={item.id} item={item} />)}
-          </div>
-        )}
+          {results.length === 0 ? (
+            <div className="search-results-empty">
+              <div className="search-results-empty-icon" aria-hidden="true">🔍</div>
+              <p className="search-results-empty-title">No items found</p>
+              <p className="search-results-empty-message">Try adjusting your search or filters</p>
+            </div>
+          ) : (
+            <div className="rental-grid home-featured-grid">
+              {results.map(item => <ItemCard key={item.id} item={item} />)}
+            </div>
+          )}
+        </section>
       </div>
     </div>
   );

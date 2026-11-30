@@ -1,54 +1,66 @@
 import { useState } from 'react';
-import { ArrowRight, ArrowUpRight, Bell, Camera, ChevronDown, Clock3, Gamepad2, Grid2X2, House, MapPin, Menu, Monitor, Moon, Search, ShieldCheck, Shirt, ShoppingCart, Sparkles, Sun, Trees, Truck, User, Wrench, X } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUpRight, BadgeCheck, Camera, ChevronRight, Clock3, Heart, MapPin, Menu, Moon, Search, ShieldCheck, Sparkles, Star, Sun, Truck, X } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../../contexts/AppContext';
 import RentalAssistant from '../../components/RentalAssistant';
-import ItemCard from '../../components/ItemCard';
-import MarketplaceHero from '../../components/MarketplaceHero';
 import RentifyLogo from '../../components/RentifyLogo';
-import { categories as rentalCategories } from '../../data/mockData';
 import './Landing.css';
 
-const categoryIcons = {
-  all: Grid2X2,
-  electronics: Monitor,
-  cameras: Camera,
-  gaming: Gamepad2,
-  tools: Wrench,
-  sports: Trees,
-  fashion: Shirt,
-  home: House,
-};
+const categories = [
+  { label: 'Camera & tech', value: 'cameras', icon: Camera },
+  { label: 'Tools & DIY', value: 'tools', icon: Sparkles },
+  { label: 'Gaming', value: 'gaming', icon: ArrowUpRight },
+  { label: 'Outdoor & sport', value: 'sports', icon: MapPin },
+  { label: 'Electronics', value: 'electronics', icon: ShieldCheck },
+  { label: 'Everything else', value: 'all', icon: ArrowRight },
+];
+
+const formatPrice = value => new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: 'PHP',
+  maximumFractionDigits: 0,
+}).format(value);
 
 export default function Landing() {
   const navigate = useNavigate();
-  const { items, theme, toggleTheme } = useApp();
+  const { items, toggleFavorite, isFavorited, theme, toggleTheme } = useApp();
+  const [query, setQuery] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
-  const [accountMenuOpen, setAccountMenuOpen] = useState(false);
+  const [loginMenuOpen, setLoginMenuOpen] = useState(false);
+  const [signupMenuOpen, setSignupMenuOpen] = useState(false);
 
-  const search = () => navigate('/login');
+  const search = (event) => {
+    event.preventDefault();
+    // Visitors must log in before accessing rental search
+    navigate('/login');
+  };
 
   const browseCategory = (category) => navigate(`/search?category=${category}`);
 
   const goRole = (path) => {
-    setAccountMenuOpen(false);
+    setLoginMenuOpen(false);
+    setSignupMenuOpen(false);
     navigate(path);
   };
 
-  const featuredItems = items.filter(item => item.featured).slice(0, 4);
-
   return (
     <div className="storefront">
+      <div className="store-announcement">
+        <span>Good things are closer than you think</span>
+        <span className="announcement-divider">·</span>
+        <span>Rent from people in your neighborhood</span>
+        <ArrowRight size={14} aria-hidden="true" />
+      </div>
+
       <header className="store-header">
         <a className="store-brand" href="/" aria-label="Rentify home">
           <span className="brand-mark"><RentifyLogo size={35} /></span>
           <span>Rentify</span>
         </a>
         <nav className={`store-nav${menuOpen ? ' is-open' : ''}`} aria-label="Main navigation">
-          <a className="active" href="#discover" onClick={() => setMenuOpen(false)}>Explore</a>
-          <button onClick={() => { setMenuOpen(false); navigate('/search'); }}>Browse rentals</button>
-          <button onClick={() => { setMenuOpen(false); navigate('/nearby'); }}>Nearby</button>
-          <button onClick={() => { setMenuOpen(false); navigate('/my-rentals'); }}>My rentals</button>
+          <a href="#discover" onClick={() => setMenuOpen(false)}>Discover</a>
+          <a href="#categories" onClick={() => setMenuOpen(false)}>Categories</a>
+          <a href="#how-it-works" onClick={() => setMenuOpen(false)}>How it works</a>
         </nav>
         <div className="store-account">
           <button
@@ -58,26 +70,32 @@ export default function Landing() {
           >
             {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
           </button>
-          <button className="store-action" onClick={() => navigate('/login')} aria-label="Shopping cart">
-            <ShoppingCart size={19} />
-          </button>
-          <button className="store-action" onClick={() => navigate('/login')} aria-label="Notifications">
-            <Bell size={19} />
-          </button>
           <div className="store-dropdown-wrap">
             <button
-              className="store-profile-button"
-              onClick={() => setAccountMenuOpen(open => !open)}
-              aria-expanded={accountMenuOpen}
-              aria-label="Account options"
+              className="store-signin"
+              onClick={() => { setLoginMenuOpen(open => !open); setSignupMenuOpen(false); }}
+              aria-expanded={loginMenuOpen}
             >
-              <User size={19} />
-              <ChevronDown size={14} />
+              Log in ▾
             </button>
-            {accountMenuOpen && (
-              <div className="store-dropdown-menu" role="menu">
+            {loginMenuOpen && (
+              <div className="store-dropdown-menu">
                 <button onClick={() => goRole('/login')}>Customer Sign In</button>
                 <button onClick={() => goRole('/admin/login')}>Admin Sign In</button>
+              </div>
+            )}
+          </div>
+
+          <div className="store-dropdown-wrap">
+            <button
+              className="store-join"
+              onClick={() => { setSignupMenuOpen(open => !open); setLoginMenuOpen(false); }}
+              aria-expanded={signupMenuOpen}
+            >
+              Sign up <ArrowRight size={15} />
+            </button>
+            {signupMenuOpen && (
+              <div className="store-dropdown-menu store-dropdown-menu-right">
                 <button onClick={() => goRole('/register')}>Customer Sign Up</button>
               </div>
             )}
@@ -89,37 +107,28 @@ export default function Landing() {
       </header>
 
       <main>
-        <MarketplaceHero items={items} onSearch={search} />
-
-        <section className="store-section category-section" id="categories">
-          <div className="section-heading">
-            <div><span className="section-kicker">BROWSE THE MARKETPLACE</span><h2>Categories</h2></div>
-            <button className="text-link" onClick={() => browseCategory('all')}>View all <ArrowRight size={16} /></button>
+        <section className="store-hero">
+          <div className="hero-copy">
+            <div className="eyebrow"><span className="eyebrow-dot" /> THE NEIGHBORHOOD RENTAL MARKETPLACE</div>
+            <h1>Big plans.<br />No big <span>purchases.</span></h1>
+            <p className="hero-description">From weekend projects to once-in-a-lifetime moments, find the things you need — right around the corner.</p>
+            <form className="hero-search" onSubmit={search}>
+              <Search size={20} aria-hidden="true" />
+              <input aria-label="Search rentals" value={query} onChange={event => setQuery(event.target.value)} placeholder="What are you looking to rent?" />
+              <button type="submit">Find a rental <ArrowRight size={16} /></button>
+            </form>
+            <button className="hero-note" onClick={() => navigate('/nearby')}><MapPin size={15} /> Explore rentals near you <ArrowRight size={14} /></button>
           </div>
-          <div className="category-grid">
-            {rentalCategories.map(({ id, label }, index) => {
-              const Icon = categoryIcons[id] || Sparkles;
-              return (
-              <button className={`category-tile${index === 0 ? ' active' : ''}`} key={id} onClick={() => browseCategory(id)}>
-                <Icon size={21} strokeWidth={2} aria-hidden="true" />
-                <span>{label}</span>
-              </button>
-            )})}
-          </div>
-        </section>
-
-        <section className="discover-section" id="discover">
-          <div className="store-section">
-            <div className="section-heading">
-              <div><span className="section-kicker">READY TO RENT</span><h2>Featured Items</h2></div>
-              <button className="text-link" onClick={() => browseCategory('all')}>View all <ArrowRight size={16} /></button>
+          <div className="hero-art">
+            <img className="hero-image" src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1400&q=85" alt="Laptop and camera ready for a creative project" loading="lazy" decoding="async" />
+            <div className="hero-image-shade" />
+            <div className="hero-photo-caption"><span className="caption-pip" /> YOUR NEXT GREAT IDEA STARTS HERE</div>
+            <div className="hero-float-card">
+              <div className="float-icon"><ShieldCheck size={19} /></div>
+              <div><strong>Good gear. Good people.</strong><span>Verified local community</span></div>
+              <BadgeCheck size={18} className="float-check" />
             </div>
-            <div className="listing-grid">
-              {(featuredItems.length ? featuredItems : items.slice(0, 4)).map(item => (
-                <ItemCard item={item} key={item.id} />
-              ))}
-            </div>
-            <button className="browse-all-button" onClick={() => navigate('/register')}>Browse all rentals <ArrowRight size={16} /></button>
+            <div className="hero-sticker"><span>USE MORE</span><ArrowDown size={18} /><span>OWN LESS</span></div>
           </div>
         </section>
 
@@ -129,6 +138,51 @@ export default function Landing() {
           <div><Clock3 /><span><strong>Only as long as you need</strong><small>Flexible rentals, easy returns</small></span></div>
           <div><Truck /><span><strong>Keep things in use</strong><small>A smarter way to get what you need</small></span></div>
         </div>
+
+        <section className="store-section category-section" id="categories">
+          <div className="section-heading">
+            <div><span className="section-kicker">A LITTLE BIT OF EVERYTHING</span><h2>What do you need today?</h2></div>
+            <button className="text-link" onClick={() => browseCategory('all')}>Explore all categories <ArrowRight size={16} /></button>
+          </div>
+          <div className="category-grid">
+            {categories.map(({ label, value, icon: Icon }, index) => (
+              <button className={`category-tile category-tone-${index + 1}`} key={value} onClick={() => browseCategory(value)}>
+                <span className="category-icon"><Icon size={21} strokeWidth={1.8} /></span>
+                <span>{label}</span>
+                <ArrowUpRight className="category-arrow" size={17} />
+              </button>
+            ))}
+          </div>
+        </section>
+
+        <section className="discover-section" id="discover">
+          <div className="store-section">
+            <div className="section-heading">
+              <div><span className="section-kicker">GOOD FINDS, READY WHEN YOU ARE</span><h2>Popular around Rentify</h2></div>
+              <button className="text-link" onClick={() => browseCategory('all')}>See everything <ArrowRight size={16} /></button>
+            </div>
+            <div className="listing-grid">
+              {items.slice(0, 4).map((item, index) => (
+                <article className="listing-card" key={item.id}>
+                  <button className="listing-image-button" onClick={() => navigate(`/item/${item.id}`)} aria-label={`View ${item.title}`}>
+                    <img className="listing-image" src={item.image} alt={item.title} loading="lazy" decoding="async" />
+                    {item.featured && <span className="listing-badge"><Sparkles size={12} /> COMMUNITY PICK</span>}
+                  </button>
+                  <button className={`listing-favorite${isFavorited(item.id) ? ' is-favorite' : ''}`} onClick={() => toggleFavorite(item.id)} aria-label={isFavorited(item.id) ? `Remove ${item.title} from favorites` : `Add ${item.title} to favorites`}>
+                    <Heart size={17} fill={isFavorited(item.id) ? 'currentColor' : 'none'} />
+                  </button>
+                  <button className="listing-info" onClick={() => navigate(`/item/${item.id}`)}>
+                    <span className="listing-category">{item.category}</span>
+                    <span className="listing-title">{item.title}</span>
+                    <span className="listing-meta"><span><Star size={13} fill="currentColor" /> {item.rating}</span><span><MapPin size={12} /> {item.distance}</span></span>
+                    <span className="listing-price">{formatPrice(item.price)} <small>/ {item.pricePeriod || 'day'}</small><ChevronRight size={16} /></span>
+                  </button>
+                </article>
+              ))}
+            </div>
+            <button className="browse-all-button" onClick={() => navigate('/register')}>Browse all rentals <ArrowRight size={16} /></button>
+          </div>
+        </section>
 
         <section className="how-section" id="how-it-works">
           <div className="store-section how-layout">

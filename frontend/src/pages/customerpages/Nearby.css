@@ -1,5 +1,5 @@
 .nearby-page { padding-top: 24px; }
-.nearby-intro { width: 100%; margin: 0; padding: 26px; border: 1px solid var(--border); border-radius: 12px; background: var(--content-bg); }
+.nearby-intro { width: 65%; max-width: 100%; margin: 0 auto; padding: 26px; border: 1px solid var(--border); border-radius: 12px; background: var(--content-bg); }
 .nearby-kicker { color: var(--primary); font-size: 12px; font-weight: 750; letter-spacing: .08em; }
 .nearby-intro h1 { margin-top: 8px; color: var(--navy); font-size: clamp(28px, 3vw, 38px); letter-spacing: -.04em; }
 .nearby-intro > p:not(.nearby-note) { max-width: 700px; margin-top: 8px; color: var(--secondary-text); font-size: 15px; line-height: 1.6; }
@@ -25,7 +25,7 @@
 .nearby-empty { padding: 40px 16px; border: 1px solid var(--border); border-radius: 12px; color: var(--secondary-text); background: var(--surface); text-align: center; font-size: 14px; }
 
 @media (max-width: 640px) {
-  .nearby-intro { padding: 20px 16px; }
+  .nearby-intro { width: 100%; padding: 20px 16px; }
   .nearby-intro h1 { font-size: 28px; }
   .nearby-controls { align-items: stretch; flex-direction: column; gap: 9px; }
   .nearby-location-button { width: 100%; }
