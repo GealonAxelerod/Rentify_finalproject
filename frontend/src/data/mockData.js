@@ -1331,19 +1331,32 @@ export const mockUsers = [
   { id: 4, name: 'Emma Davis', avatar: 'ED', online: false },
 ];
 
+export const RENTAL_STATUS_STEPS = ['Submitted', 'Under Review', 'Ready', 'In Use', 'Completed'];
+
 export const mockRentals = {
+  submitted: [
+    { id: 106, item: 'GoPro Hero 12 Black', image: 'https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=200&h=150&fit=crop', startDate: 'Dec 8', endDate: 'Dec 15', total: 180, status: 'submitted' },
+    { id: 107, item: 'iPad Pro 12.9" M2', image: 'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=200&h=150&fit=crop', startDate: 'Dec 10', endDate: 'Dec 18', total: 210, status: 'submitted' },
+  ],
+  under_review: [
+    { id: 108, item: 'Sony A7 IV Mirrorless', image: 'https://images.unsplash.com/photo-1616830686055-0b8a1e74b5d2?w=200&h=150&fit=crop', startDate: 'Dec 3', endDate: 'Dec 8', total: 195, status: 'under_review' },
+    { id: 109, item: 'Nintendo Switch OLED', image: 'https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?w=200&h=150&fit=crop', startDate: 'Dec 6', endDate: 'Dec 12', total: 120, status: 'under_review' },
+  ],
+  ready: [
+    { id: 110, item: 'DJI Osmo Pocket 3', image: 'https://images.unsplash.com/photo-1618465162475-4b5b5f5f5f5f?w=200&h=150&fit=crop', startDate: 'Nov 30', endDate: 'Dec 5', total: 140, status: 'ready' },
+    { id: 111, item: 'MacBook Air M2', image: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=200&h=150&fit=crop', startDate: 'Dec 1', endDate: 'Dec 7', total: 230, status: 'ready' },
+  ],
   active: [
     { id: 101, item: 'Canon EOS R5 Camera', image: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=200&h=150&fit=crop', startDate: 'Nov 28', endDate: 'Dec 2', total: 225, status: 'active', canExtend: true },
     { id: 102, item: 'PlayStation 5 Console', image: 'https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=200&h=150&fit=crop', startDate: 'Nov 25', endDate: 'Dec 1', total: 150, status: 'active', canExtend: true },
-  ],
-  upcoming: [
-    { id: 103, item: 'DJI Mini 3 Pro Drone', image: 'https://images.unsplash.com/photo-1579829366248-204fe8413f31?w=200&h=150&fit=crop', startDate: 'Dec 5', endDate: 'Dec 10', total: 175, status: 'upcoming' },
   ],
   completed: [
     { id: 104, item: 'MacBook Pro M3', image: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=200&h=150&fit=crop', startDate: 'Nov 15', endDate: 'Nov 20', total: 275, status: 'completed', rated: true },
     { id: 105, item: 'Yoga Mat Premium', image: 'https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?w=200&h=150&fit=crop', startDate: 'Nov 10', endDate: 'Nov 12', total: 24, status: 'completed', rated: false },
   ],
-  cancelled: [],
+  cancelled: [
+    { id: 112, item: 'DJI Mini 3 Pro Drone', image: 'https://images.unsplash.com/photo-1579829366248-204fe8413f31?w=200&h=150&fit=crop', startDate: 'Dec 5', endDate: 'Dec 10', total: 175, status: 'cancelled' },
+  ],
 };
 
 export const mockProfile = {

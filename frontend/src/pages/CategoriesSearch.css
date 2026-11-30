@@ -7,6 +7,8 @@
   width: 100%;
   font-family: 'Inter', system-ui, sans-serif;
   color: #0F172A;
+  padding: 0 28px;
+  box-sizing: border-box;
 }
 
 /* HEADER */
@@ -253,6 +255,10 @@
 }
 
 @media (max-width: 600px) {
+  .cs-page {
+    padding: 0 18px;
+  }
+
   .cs-header {
     align-items: flex-start;
     flex-direction: column;
@@ -415,3 +421,46 @@
   font-size: 12px;
 }
 
+
+/* ============================================================
+   DARK THEME OVERRIDES — Categories & Search
+   ============================================================ */
+[data-theme="dark"] .cs-page { color: var(--ink-1); }
+[data-theme="dark"] .cs-header h1,
+[data-theme="dark"] .cs-content-header h2,
+[data-theme="dark"] .cs-summary-card h2,
+[data-theme="dark"] .cs-category-card h3 { color: var(--ink-1); }
+[data-theme="dark"] .cs-header p,
+[data-theme="dark"] .cs-content-header p,
+[data-theme="dark"] .cs-summary-card p,
+[data-theme="dark"] .cs-category-card > p,
+[data-theme="dark"] .cs-category-footer { color: var(--ink-3); }
+[data-theme="dark"] .cs-summary-card { background: var(--surface-1); border-color: var(--border); }
+[data-theme="dark"] .cs-summary-icon { background: var(--accent-soft); color: var(--accent); }
+[data-theme="dark"] .cs-content { background: var(--surface-1); border-color: var(--border); }
+[data-theme="dark"] .cs-content-header { border-bottom-color: var(--border-light); }
+[data-theme="dark"] .cs-search { border-color: var(--border); color: var(--ink-3); background: var(--surface-2); }
+[data-theme="dark"] .cs-search:focus-within { border-color: var(--accent); }
+[data-theme="dark"] .cs-search input { color: var(--ink-1); }
+[data-theme="dark"] .cs-add-btn { background: var(--accent); }
+[data-theme="dark"] .cs-add-btn:hover { background: var(--accent-line); }
+[data-theme="dark"] .cs-category-card { background: var(--surface-1); border-color: var(--border); }
+[data-theme="dark"] .cs-category-card:hover { border-color: var(--accent-line); box-shadow: 0 4px 14px rgba(0,0,0,0.25); }
+[data-theme="dark"] .cs-category-icon { background: var(--accent-soft); color: var(--accent); }
+[data-theme="dark"] .cs-category-card > p { color: var(--ink-3); }
+[data-theme="dark"] .cs-category-footer { color: var(--ink-3); border-top-color: var(--border-light); }
+[data-theme="dark"] .cs-actions button { color: var(--ink-3); background: var(--surface-2); border-color: var(--border); }
+[data-theme="dark"] .cs-actions button:first-child:hover { color: var(--accent); background: var(--accent-soft); }
+[data-theme="dark"] .cs-actions button:last-child:hover { color: #F87171; background: var(--danger-soft); }
+[data-theme="dark"] .cs-empty { color: var(--ink-3); }
+/* Modal */
+[data-theme="dark"] .cs-modal { background: var(--surface-1); box-shadow: 0 15px 45px rgba(0,0,0,0.5); }
+[data-theme="dark"] .cs-modal h2 { color: var(--ink-1); }
+[data-theme="dark"] .cs-modal > p { color: var(--ink-3); }
+[data-theme="dark"] .cs-modal label { color: var(--ink-2); }
+[data-theme="dark"] .cs-modal input,
+[data-theme="dark"] .cs-modal textarea { border-color: var(--border); background: var(--surface-2); color: var(--ink-1); }
+[data-theme="dark"] .cs-modal input:focus,
+[data-theme="dark"] .cs-modal textarea:focus { border-color: var(--accent); }
+[data-theme="dark"] .cs-cancel-btn { border-color: var(--border); background: var(--surface-2); color: var(--ink-2); }
+[data-theme="dark"] .cs-cancel-btn:hover { background: var(--surface-1); }

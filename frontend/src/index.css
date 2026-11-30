@@ -497,7 +497,7 @@ h3 { font-size: 17px; font-weight: 600; }
   --danger-soft: #3B2430;
   --danger-softer: #3B2430;
   --danger-line: #B85A6B;
-  --danger-shadow: rgba(40, 120, 240, 0.24);
+  --danger-shadow: rgba(239, 68, 68, 0.35);
 }
 [data-theme="dark"] .app-topbar { background: var(--surface); border-bottom-color: var(--border); }
 [data-theme="dark"] .app-topbar-brand { color: var(--ink-1); }

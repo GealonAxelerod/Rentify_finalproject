@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-11-30T06:59:01.614Z",
+        "reason": "Project-wide font: declared in global src/index.css and reused across admin, customer and landing CSS (9+ files); predates this session — pre-existing design-system choice, not AI-generated drift"
+      }
+    ]
+  }
+}

@@ -5,6 +5,35 @@ import { apiFetch, isDemoMode } from '../lib/api';
 const AppContext = createContext();
 
 const getStoredUser = () => localStorage.getItem('rentify_user') || sessionStorage.getItem('rentify_user');
+
+const readLoginLog = () => {
+  try {
+    const saved = localStorage.getItem('rentify_login_log');
+    return saved ? JSON.parse(saved) : [];
+  } catch {
+    return [];
+  }
+};
+
+const writeLoginLog = (log) => {
+  try {
+    localStorage.setItem('rentify_login_log', JSON.stringify(log));
+  } catch {
+    // ignore write errors
+  }
+};
+
+const upsertLoginLog = (email, field, value) => {
+  const log = readLoginLog();
+  const idx = log.findIndex(e => e.email === email);
+  if (idx >= 0) {
+    log[idx][field] = value;
+  } else {
+    log.push({ email, [field]: value });
+  }
+  writeLoginLog(log);
+};
+
 const readStoredFavorites = () => {
   if (!isDemoMode) return new Set();
   try {
@@ -80,6 +109,8 @@ export function AppProvider({ children }) {
     localStorage.removeItem('rentify_user');
     sessionStorage.removeItem('rentify_user');
     (remember ? localStorage : sessionStorage).setItem('rentify_user', JSON.stringify(data.user));
+    // Record last login time
+    upsertLoginLog(data.user.email, 'lastLogin', new Date().toISOString());
   };
 
   const updateUser = (updates) => {
@@ -106,6 +137,10 @@ export function AppProvider({ children }) {
   };
 
   const logout = () => {
+    // Record last logout time before clearing user
+    if (user?.email) {
+      upsertLoginLog(user.email, 'lastLogout', new Date().toISOString());
+    }
     setUser(null);
     setIsLoggedIn(false);
     localStorage.removeItem('rentify_user');
