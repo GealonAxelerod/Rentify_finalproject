@@ -350,67 +350,11 @@
 
 .auth-shell-register .auth-main {
   padding: clamp(32px, 4vw, 60px);
-  background: #fff;
 }
 
-.auth-shell-register .auth-content {
-  width: min(100%, 520px);
-}
-
-.auth-shell-register .auth-heading {
-  margin-bottom: 30px;
-}
-
-.auth-shell-register .auth-heading h2 {
-  font-size: clamp(34px, 3.2vw, 40px);
-}
-
-.auth-shell-register .auth-heading p {
-  color: #5D6F86;
-  font-size: 16px;
-}
-
-.auth-shell-register .auth-card {
-  padding: clamp(28px, 3vw, 38px);
-}
-
-.auth-shell-register .auth-form {
-  gap: 22px;
-}
-
-.auth-shell-register .auth-field {
-  gap: 9px;
-}
-
-.auth-shell-register .auth-field label {
-  color: #263B55;
-  font-size: 14px;
-}
-
-.auth-shell-register .auth-input-wrap > svg {
-  width: 19px;
-  height: 19px;
-}
-
-.auth-shell-register .auth-input {
-  min-height: 56px;
-  padding: 14px 48px;
-  font-size: 16px;
-}
-
-.auth-shell-register .auth-checkbox {
-  font-size: 14px;
-}
-
-.auth-shell-register .auth-submit {
-  min-height: 56px;
-  font-size: 16px;
-}
-
-.auth-shell-register .auth-footer {
-  margin-top: 24px;
-  font-size: 15px;
-}
+/* Sign-up form sizing inherits the base .auth-* values on purpose, so
+   switching between sign-in and sign-up shows no size/width jump:
+   same 440px content width, 50px inputs/button, 440px card, same type scale. */
 
 @media (max-width: 840px) {
   .auth-shell { display: block; }
@@ -428,10 +372,6 @@
 
   .auth-shell-register .auth-pitch h1 {
     font-size: clamp(48px, 5vw, 58px);
-  }
-
-  .auth-shell-register .auth-card {
-    padding: 28px;
   }
 }
 
@@ -473,17 +413,7 @@
     display: none;
   }
 
-  .auth-shell-register .auth-content {
-    width: 100%;
-  }
-
-  .auth-shell-register .auth-heading h2 {
-    font-size: 32px;
-  }
-
-  .auth-shell-register .auth-card {
-    padding: 22px;
-  }
+  /* form sizing left to the base .auth-* rules for sign-in / sign-up consistency */
 }
 
 @media (max-width: 720px) {
@@ -520,7 +450,7 @@
 
   .auth-shell-register .auth-main {
     min-height: 0;
-    padding: 32px 24px 40px;
+    padding: 32px 20px 40px;
   }
 
   .auth-shell-register .auth-mobile-brand {
@@ -528,7 +458,7 @@
   }
 
   .auth-shell-register .auth-content {
-    width: min(100%, 560px);
+    width: min(100%, 440px);
     margin: 0 auto;
   }
 }
@@ -574,28 +504,11 @@
   }
 
   .auth-shell-register .auth-main {
-    padding: 26px 18px 36px;
+    padding: 26px 16px 36px;
   }
 
-  .auth-shell-register .auth-heading {
-    margin-bottom: 22px;
-  }
-
-  .auth-shell-register .auth-heading h2 {
-    font-size: 32px;
-  }
-
-  .auth-shell-register .auth-heading p {
-    font-size: 15px;
-  }
-
-  .auth-shell-register .auth-card {
-    padding: 24px 20px;
-  }
-
-  .auth-shell-register .auth-form {
-    gap: 18px;
-  }
+  /* heading / card / form sizing falls back to the base .auth-* rules here too,
+     so sign-in and sign-up stay the same size when switching on small screens */
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -627,7 +540,8 @@
 [data-theme="dark"] .auth-pitch h1 em { color: var(--ink-3); }
 [data-theme="dark"] .auth-pitch p { color: var(--ink-3); }
 [data-theme="dark"] .auth-heading p { color: var(--ink-3); }
-[data-theme="dark"] .auth-eyebrow { color: #334155; }
+[data-theme="dark"] .auth-eyebrow { color: #8FA6C4; }
+[data-theme="dark"] .auth-aside .auth-eyebrow { color: #334155; }
 [data-theme="dark"] .auth-art-check { color: var(--ink-3); }
 [data-theme="dark"] .auth-assurance { color: var(--ink-3); }
 [data-theme="dark"] .auth-options { color: var(--ink-3); }

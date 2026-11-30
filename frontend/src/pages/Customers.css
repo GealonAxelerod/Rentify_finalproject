@@ -319,3 +319,43 @@
 .cu-toggle-btn.activate:hover {
   background: #DCFCE7;
 }
+/* ============================================================
+   DARK THEME OVERRIDES — Customers
+   ============================================================ */
+[data-theme="dark"] .cu-page { color: var(--ink-1); }
+[data-theme="dark"] .cu-header h1 { color: var(--ink-1); }
+[data-theme="dark"] .cu-header p,
+[data-theme="dark"] .cu-content-header p,
+[data-theme="dark"] .cu-summary-card p { color: var(--ink-3); }
+[data-theme="dark"] .cu-summary-card { background: var(--surface-1); border-color: var(--border); }
+[data-theme="dark"] .cu-summary-card h2 { color: var(--ink-1); }
+[data-theme="dark"] .cu-summary-icon.total { background: var(--accent-soft); color: var(--accent); }
+[data-theme="dark"] .cu-summary-icon.active { background: rgba(16,185,129,0.15); color: #34D399; }
+[data-theme="dark"] .cu-summary-icon.inactive { background: var(--danger-soft); color: #F87171; }
+[data-theme="dark"] .cu-content { background: var(--surface-1); border-color: var(--border); }
+[data-theme="dark"] .cu-content-header { border-bottom-color: var(--border-light); }
+[data-theme="dark"] .cu-content-header h2 { color: var(--ink-1); }
+[data-theme="dark"] .cu-search { border-color: var(--border); color: var(--ink-3); background: var(--surface-2); }
+[data-theme="dark"] .cu-search:focus-within { border-color: var(--accent); }
+[data-theme="dark"] .cu-search input { color: var(--ink-1); }
+[data-theme="dark"] .cu-search input::placeholder { color: var(--ink-4); }
+[data-theme="dark"] .cu-table th { background: var(--surface-2); color: var(--ink-3); }
+[data-theme="dark"] .cu-table td { border-top-color: var(--border-light); color: var(--ink-2); }
+[data-theme="dark"] .cu-status.active { background: rgba(16,185,129,0.15); color: #34D399; }
+[data-theme="dark"] .cu-status.inactive { background: var(--danger-soft); color: #F87171; }
+[data-theme="dark"] .cu-view-btn { border-color: var(--border); background: var(--surface-2); color: var(--accent); }
+[data-theme="dark"] .cu-view-btn:hover { background: var(--accent-soft); border-color: var(--accent); }
+[data-theme="dark"] .cu-empty { color: var(--ink-3) !important; }
+/* Modal */
+[data-theme="dark"] .cu-modal { background: var(--surface-1); box-shadow: 0 20px 50px rgba(0,0,0,0.45); }
+[data-theme="dark"] .cu-modal-header { border-bottom-color: var(--border-light); }
+[data-theme="dark"] .cu-modal-header h2 { color: var(--ink-1); }
+[data-theme="dark"] .cu-modal-close { color: var(--ink-3); }
+[data-theme="dark"] .cu-modal-body p { color: var(--ink-2); }
+/* Filter + toggle buttons */
+[data-theme="dark"] .cu-filter select { border-color: var(--border); background: var(--surface-2); color: var(--ink-1); }
+[data-theme="dark"] .cu-filter select:focus { border-color: var(--accent); }
+[data-theme="dark"] .cu-toggle-btn.deactivate { background: var(--danger-soft); color: #F87171; }
+[data-theme="dark"] .cu-toggle-btn.deactivate:hover { background: rgba(220,38,38,0.3); }
+[data-theme="dark"] .cu-toggle-btn.activate { background: var(--success-soft); color: #34D399; }
+[data-theme="dark"] .cu-toggle-btn.activate:hover { background: var(--success-line); }

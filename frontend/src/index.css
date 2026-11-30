@@ -459,8 +459,8 @@ h3 { font-size: 17px; font-weight: 600; }
   --bg: #0B1220;
   --surface: #111A2E;
   --text-dark: #E2E8F0;
-  --text-muted: #94A3B8;
-  --text-light: #64748B;
+  --text-muted: #A9B7CE;
+  --text-light: #8494AB;
   --border: #24344F;
   --border-light: #1A2740;
   --success: #57A0DC;
@@ -477,8 +477,8 @@ h3 { font-size: 17px; font-weight: 600; }
   /* Semantic token overrides (dark) */
   --ink-1: #E2E8F0;
   --ink-2: #CBD5E1;
-  --ink-3: #94A3B8;
-  --ink-4: #64748B;
+  --ink-3: #A9B7CE;
+  --ink-4: #8494AB;
   --surface-1: #16233B;
   --surface-2: #101B30;
   --line-1: #24344F;

@@ -7,6 +7,8 @@
   width: 100%;
   font-family: 'Inter', system-ui, sans-serif;
   color: #0F172A;
+  padding: 0 28px;
+  box-sizing: border-box;
 }
 
 .at-header {
@@ -220,6 +222,10 @@
 /* RESPONSIVE DESIGN */
 
 @media (max-width: 768px) {
+  .at-page {
+    padding: 0 18px;
+  }
+
   .at-summary {
     grid-template-columns: 1fr;
     gap: 12px;

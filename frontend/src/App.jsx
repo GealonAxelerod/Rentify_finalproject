@@ -8,7 +8,6 @@ import LoadingScreen from './components/LoadingScreen'
 import Landing from './pages/customerpages/Landing'
 import RentalAssistant from './components/RentalAssistant'
 import AdminLogin from './pages/adminpages/AdminLogin'
-import AdminRegister from './pages/adminpages/AdminRegister'
 import AdminLayout from './components/AdminLayout'
 import AdminOverview from './pages/adminpages/AdminOverview'
 import AdminRentalRequests from './pages/adminpages/AdminRentalRequests'
@@ -235,7 +234,6 @@ export default function App() {
       <Route path="/cookie-policy" element={isLoggedIn ? <GetLayout><LegalPage type="cookie-policy" /></GetLayout> : <Navigate to="/login" replace />} />
       <Route path="/dpa" element={isLoggedIn ? <GetLayout><LegalPage type="dpa" /></GetLayout> : <Navigate to="/login" replace />} />
       <Route path="/admin/login" element={<AdminLogin />} />
-      <Route path="/admin/register" element={<AdminRegister />} />
       <Route path="/admin" element={<AdminLayout />}>
         <Route index element={<AdminOverview />} />
         <Route path="rental-requests" element={<AdminRentalRequests />} />

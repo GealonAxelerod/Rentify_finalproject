@@ -104,10 +104,7 @@ export default function AdminLogin() {
         </div>
 
         <div className="auth-footer">
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-            <Link to="/admin/register">No admin account yet? Create one</Link>
-            <Link to="/">← Back to Rentify</Link>
-          </div>
+          <Link to="/">← Back to Rentify</Link>
         </div>
       </div>
     </div>
