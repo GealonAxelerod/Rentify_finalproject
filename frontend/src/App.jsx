@@ -60,10 +60,10 @@ const ForgotPassword = lazy(() => import('./pages/customerpages/ForgotPassword')
 const ResetPassword = lazy(() => import('./pages/customerpages/ResetPassword'))
 const AdminProfileLazy = lazy(() => import('./pages/adminpages/AdminProfile'))
 
-const PUBLIC_ROUTES = ['/login', '/register', '/landing']
+const PUBLIC_ROUTES = ['/', '/login', '/register', '/forgot-password', '/reset-password', '/landing']
 
 function GetLayout({ children }) {
-  const { isLoggedIn, user, logout, cart, removeFromCart, theme, toggleTheme } = useApp()
+  const { isLoggedIn, user, cart, removeFromCart, theme, toggleTheme } = useApp()
   const navigate = useNavigate()
   const { pathname } = useLocation()
   const [cartOpen, setCartOpen] = useState(false)
@@ -82,7 +82,7 @@ function GetLayout({ children }) {
           <span>Rentify</span>
         </Link>
         <nav className="app-topbar-links" aria-label="Main navigation">
-          <NavLink to="/" className={({ isActive }) => isActive ? 'active' : undefined}>Explore</NavLink>
+          <NavLink to="/home" className={({ isActive }) => isActive ? 'active' : undefined}>Explore</NavLink>
           <NavLink to="/search" className={({ isActive }) => isActive ? 'active' : undefined}>Browse rentals</NavLink>
           <NavLink to="/nearby" className={({ isActive }) => isActive ? 'active' : undefined}>Nearby</NavLink>
           {isLoggedIn && <NavLink to="/my-rentals" className={({ isActive }) => isActive ? 'active' : undefined}>My rentals</NavLink>}
@@ -191,21 +191,14 @@ export default function App() {
 
   return (
     <Routes>
-      <Route path="/login" element={<Login />} />
-      <Route path="/register" element={<Register />} />
+      <Route path="/login" element={isLoggedIn ? <Navigate to="/home" replace /> : <Login />} />
+      <Route path="/register" element={isLoggedIn ? <Navigate to="/home" replace /> : <Register />} />
       <Route path="/forgot-password" element={<ForgotPassword />} />
       <Route path="/reset-password" element={<ResetPassword />} />
-      <Route path="/landing" element={<Landing />} />
-      <Route
-        path="/"
-        element={
-          isLoggedIn ? (
-            <GetLayout><Home /></GetLayout>
-          ) : (
-            <Landing />
-          )
-        }
-      />
+      <Route path="/landing" element={isLoggedIn ? <Navigate to="/home" replace /> : <Landing />} />
+      <Route path="/" element={isLoggedIn ? <Navigate to="/home" replace /> : <Landing />} />
+      <Route path="/home" element={isLoggedIn ? <GetLayout><Home /></GetLayout> : <Navigate to="/" replace />} />
+      <Route path="/dashboard" element={isLoggedIn ? <Navigate to="/home" replace /> : <Navigate to="/" replace />} />
       <Route path="/search" element={<GetLayout><Search /></GetLayout>} />
       <Route path="/nearby" element={<GetLayout><Nearby /></GetLayout>} />
       <Route path="/item/:id" element={<GetLayout><ItemDetails /></GetLayout>} />

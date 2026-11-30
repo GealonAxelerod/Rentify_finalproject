@@ -1,9 +1,10 @@
 ﻿import { useState } from 'react';
-import { ChevronLeft, Heart, Share2, MapPin, Star, ArrowRight, ShoppingCart, Check } from 'lucide-react';
+import { Heart, Share2, MapPin, Star, ArrowRight, ShoppingCart, Check } from 'lucide-react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { mockItems } from '../../data/mockData';
 import { useApp } from '../../contexts/AppContext';
 import ShareSheet from '../../components/ShareSheet';
+import BackButton from '../../components/BackButton';
 
 export default function ItemDetails() {
   const { id } = useParams();
@@ -48,18 +49,7 @@ export default function ItemDetails() {
           position: 'absolute', top: 16, left: 16, right: 16,
           display: 'flex', justifyContent: 'space-between', alignItems: 'center',
         }}>
-          <button onClick={() => navigate(-1)} style={{
-            width: 40, height: 40, borderRadius: '50%',
-            background: 'color-mix(in srgb, var(--surface) 92%, transparent)', backdropFilter: 'blur(10px)',
-            border: 'none', cursor: 'pointer',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-            boxShadow: '0 2px 12px rgba(0,0,0,0.1)',
-            transition: 'all 0.15s',
-          }}
-          onMouseEnter={e => { e.currentTarget.style.background = 'color-mix(in srgb, var(--surface) 100%, transparent)'; e.currentTarget.style.transform = 'scale(1.05)'; }}
-          onMouseLeave={e => { e.currentTarget.style.background = ''; e.currentTarget.style.transform = ''; }}>
-            <ChevronLeft size={20} color="var(--ink-1)" />
-          </button>
+          <BackButton label="Back to previous page" />
           <div style={{ display: 'flex', gap: 8 }}>
             <button onClick={() => toggleFavorite(item.id)} style={{
               width: 40, height: 40, borderRadius: '50%',

@@ -6,7 +6,7 @@
   background: #ffffff;
   padding: 24px;
   margin-bottom: 20px;
-  border: 1px solid #e2e8f0;
+  border: 2px solid #3B82F6;
   border-radius: 12px;
   max-width: 520px;
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
@@ -47,7 +47,7 @@
 
 .rentals-form-panel input:focus,
 .rentals-form-panel select:focus {
-  border-color: #2863eb;
+  border-color: 2px solid #3B82F6;
   box-shadow: 0 0 0 3px rgba(40, 99, 235, 0.12);
 }
 

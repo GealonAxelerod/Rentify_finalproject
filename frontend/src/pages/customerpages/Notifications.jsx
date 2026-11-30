@@ -1,10 +1,9 @@
 import { Bell, Trash2, XCircle, AlertTriangle } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { useApp } from '../../contexts/AppContext';
+import BackButton from '../../components/BackButton';
 
 export default function Notifications() {
-  const navigate = useNavigate();
   const {
     notifications,
     markNotificationRead,
@@ -78,17 +77,7 @@ export default function Notifications() {
         position: 'sticky', top: 0, zIndex: 50,
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <button
-            onClick={() => navigate(-1)}
-            style={{
-              width: 32, height: 32, borderRadius: '50%',
-              background: '#F1F5F9', border: 'none', cursor: 'pointer',
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-              fontSize: 16, color: '#0F172A', transition: 'background 0.15s',
-            }}
-            onMouseEnter={e => e.currentTarget.style.background = '#E2E8F0'}
-            onMouseLeave={e => e.currentTarget.style.background = '#F1F5F9'}
-          >←</button>
+          <BackButton label="Back to previous page" />
           <h1 style={{ fontSize: 20, fontWeight: 700, color: '#0F172A' }}>Notifications</h1>
         </div>
         {notifications.some(n => !n.read) && (

@@ -2,6 +2,7 @@ import { Heart } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import ItemCard from '../../components/ItemCard';
 import { useApp } from '../../contexts/AppContext';
+import BackButton from '../../components/BackButton';
 
 export default function Favorites() {
   const navigate = useNavigate();
@@ -21,13 +22,7 @@ export default function Favorites() {
         borderBottom: '1px solid var(--line-1)',
         position: 'sticky', top: 0, zIndex: 50,
       }}>
-        <button onClick={() => navigate(-1)} style={{
-          padding: 4,
-          color: 'var(--ink-1)',
-          transition: 'opacity 0.15s',
-        }}
-        onMouseEnter={e => { e.currentTarget.style.opacity = 0.75; }}
-        onMouseLeave={e => { e.currentTarget.style.opacity = ''; }}>←</button>
+        <BackButton label="Back to previous page" />
         <span style={{ fontWeight: 700, fontSize: 18, color: 'var(--ink-1)' }}>Favorites</span>
       </div>
 

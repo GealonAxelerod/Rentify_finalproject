@@ -1,6 +1,7 @@
 import { MessageCircle, Paperclip } from 'lucide-react';
 import { mockMessages, mockUsers } from '../../data/mockData';
 import { useState, useRef } from 'react';
+import BackButton from '../../components/BackButton';
 
 const ChatView = ({ conversation, onBack, onClearUnread }) => {
   const [messageText, setMessageText] = useState('');
@@ -55,14 +56,7 @@ const ChatView = ({ conversation, onBack, onClearUnread }) => {
         display: 'flex', alignItems: 'center', gap: 12,
         borderBottom: '1px solid var(--line-2)', position: 'sticky', top: 0, zIndex: 50,
       }}>
-        <button onClick={onBack} style={{
-          width: 36, height: 36, borderRadius: 10,
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          border: '1px solid var(--line-1)', background: 'var(--surface-2)', fontSize: 18, color: 'var(--ink-1)',
-          transition: 'all 0.15s',
-        }}
-        onMouseEnter={e => { e.currentTarget.style.borderColor = 'var(--accent-line)'; e.currentTarget.style.background = 'var(--accent-softer)'; }}
-        onMouseLeave={e => { e.currentTarget.style.borderColor = ''; e.currentTarget.style.background = ''; }}>‹</button>
+        <BackButton onClick={onBack} label="Back to conversations" />
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, flex: 1 }}>
           <div style={{ position: 'relative' }}>
             <div style={{

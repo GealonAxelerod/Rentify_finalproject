@@ -3,7 +3,7 @@ import { NavLink } from 'react-router-dom';
 
 export default function BottomNav() {
   const navItems = [
-    { path: '/', icon: Home, label: 'Home' },
+    { path: '/home', icon: Home, label: 'Home' },
     { path: '/search', icon: Search, label: 'Search' },
     { path: '/my-rentals', icon: Calendar, label: 'My Rentals' },
     { path: '/messages', icon: MessageCircle, label: 'Messages' },
@@ -26,7 +26,7 @@ export default function BottomNav() {
         <NavLink
           key={path}
           to={path}
-          end={path === '/'}
+          end={path === '/home'}
           className="bottom-nav-item"
         >
           {({ isActive }) => (

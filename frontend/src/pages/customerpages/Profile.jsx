@@ -2,6 +2,7 @@ import { useRef, useState, useMemo } from 'react';
 import { Camera, User, Mail, MapPin, Calendar, Edit2, Shield, Bell, LogOut, Trash2, Check } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../../contexts/AppContext';
+import BackButton from '../../components/BackButton';
 
 export default function Profile() {
   const navigate = useNavigate();
@@ -80,7 +81,10 @@ export default function Profile() {
         borderBottom: '1px solid var(--line-1)',
         position: 'sticky', top: 0, zIndex: 50,
       }}>
-        <h1 style={{ fontSize: 20, fontWeight: 700, color: 'var(--ink-1)' }}>Profile</h1>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <BackButton label="Back to previous page" />
+          <h1 style={{ fontSize: 20, fontWeight: 700, color: 'var(--ink-1)' }}>Profile</h1>
+        </div>
         <button onClick={toggleEdit} style={{
           display: 'flex', alignItems: 'center', gap: 4,
           fontSize: 14, color: 'var(--accent)', fontWeight: 600,

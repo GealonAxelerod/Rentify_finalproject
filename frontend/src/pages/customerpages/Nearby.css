@@ -55,7 +55,7 @@
 }
 [data-theme="dark"] .nearby-search:focus-within {
   border-color: #3B82F6;
-  box-shadow: 0 0 0 4px rgba(59,130,246,0.2);
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
 }
 [data-theme="dark"] .nearby-search input { color: #1E293B; background: transparent; }
 [data-theme="dark"] .nearby-search input::placeholder { color: #94A3B8; }

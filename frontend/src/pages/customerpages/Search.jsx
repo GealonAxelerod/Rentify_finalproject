@@ -4,6 +4,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import ItemCard from '../../components/ItemCard';
 import { categories } from '../../data/mockData';
 import { useApp } from '../../contexts/AppContext';
+import BackButton from '../../components/BackButton';
 
 export default function Search() {
   const navigate = useNavigate();
@@ -39,14 +40,8 @@ export default function Search() {
         borderBottom: '1px solid var(--line-2)',
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12 }}>
-          <button onClick={() => navigate(-1)} style={{
-            width: 36, height: 36, borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center',
-            border: '1px solid var(--line-1)', background: 'var(--surface-2)', fontSize: 17, color: 'var(--ink-1)',
-            cursor: 'pointer', transition: 'all 0.15s',
-          }}
-          onMouseEnter={e => { e.currentTarget.style.borderColor = 'var(--accent-line)'; e.currentTarget.style.background = 'var(--accent-softer)'; }}
-          onMouseLeave={e => { e.currentTarget.style.borderColor = ''; e.currentTarget.style.background = ''; }}>‹</button>
-          <span style={{ fontWeight: 800, fontSize: 17, color: 'var(--ink-1)' }}>Search</span>
+          <BackButton label="Back to previous page" />
+          <h1 style={{ fontSize: 20, fontWeight: 700, color: 'var(--ink-1)' }}>Search</h1>
         </div>
         {/* Search Bar */}
         <div style={{ display: 'flex', gap: 8 }}>

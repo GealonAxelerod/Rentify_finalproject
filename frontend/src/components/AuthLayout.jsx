@@ -1,6 +1,7 @@
 import { ArrowUpRight, Camera, CircleCheck, ShieldCheck } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import RentifyLogo from './RentifyLogo'
+import BackButton from './BackButton'
 
 export default function AuthLayout({ title, description, children, footer, variant }) {
   return (
@@ -32,6 +33,7 @@ export default function AuthLayout({ title, description, children, footer, varia
       </aside>
 
       <main className="auth-main">
+        <div className="auth-back-button"><BackButton to="/" label="Back to landing page" /></div>
         <Link className="auth-mobile-brand" to="/">
           <span className="auth-brand-mark"><RentifyLogo size={36} /></span>
           <span>Rentify</span>

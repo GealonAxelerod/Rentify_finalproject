@@ -21,7 +21,7 @@ export default function Login() {
     setIsSubmitting(true)
     try {
       await login({ email: email.trim(), password, remember })
-      navigate('/')
+      navigate('/home', { replace: true })
     } catch (submitError) {
       setError(submitError.message || 'Unable to sign in. Please try again.')
     } finally {
