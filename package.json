@@ -15,5 +15,9 @@
   },
   "devDependencies": {
     "vite-plugin-pwa": "^2.0.0"
+  },
+  "dependencies": {
+    "mssql": "^12.8.3",
+    "node-odbc": "^0.2.10"
   }
 }
