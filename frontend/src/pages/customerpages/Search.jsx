@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Camera, Gamepad2, House, LayoutGrid, Shirt, SlidersHorizontal, Smartphone, Trophy, Wrench } from 'lucide-react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import ItemCard from '../../components/ItemCard';
 import { categories } from '../../data/mockData';
 import { useApp } from '../../contexts/AppContext';
@@ -19,7 +19,6 @@ const CATEGORY_ICONS = {
 };
 
 export default function Search() {
-  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const { items } = useApp();
   const [query, setQuery] = useState(() => searchParams.get('q') || '');

@@ -9,7 +9,6 @@ import {
   Clock,
   Wallet,
   ChevronRight,
-  Eye,
   Filter,
   BarChart2,
   Star,
@@ -25,7 +24,6 @@ import {
   Navigation,
   Download,
 } from 'lucide-react'
-import { useAdmin } from '../../contexts/AdminContext'
 import './AdminOverview.css'
 
 // ─── Mock Data ──────────────────────────────────────────────
@@ -341,7 +339,6 @@ function MiniBarChart({ color, heights }) {
 // ─── Main Component ─────────────────────────────────────────
 export default function AdminOverview() {
   const navigate = useNavigate()
-  const { admin } = useAdmin()
 
   const [requestTab, setRequestTab] = useState('pending')
   const [requests, setRequests] = useState(RENTAL_REQUESTS)
