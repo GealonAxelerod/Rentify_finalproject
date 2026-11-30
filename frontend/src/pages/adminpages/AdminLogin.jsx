@@ -39,7 +39,6 @@ export default function AdminLogin() {
 
       <div className="auth-content">
         <header className="auth-heading">
-          <span className="auth-eyebrow">ADMIN AREA</span>
           <h2>Admin sign in</h2>
           <p>Sign in to manage users, listings, and bookings.</p>
         </header>
