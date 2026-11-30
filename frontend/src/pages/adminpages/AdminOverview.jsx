@@ -596,11 +596,11 @@ const filteredListings = useMemo(() => {
         </div>
 
         {/* Card 5 — Requests per Week */}
-        <div className="ov-stat-card ov-stat-blue" style={{ background: 'linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%)', borderColor: 'var(--accent-line)' }}>
+        <div className="ov-stat-card ov-stat-blue">
           <div className="ov-stat-body">
             <div className="ov-stat-top">
               <span className="ov-stat-label">Requests / Week</span>
-              <span className="ov-stat-icon" style={{ background: '#2563EB', color: '#fff', boxShadow: '0 4px 10px rgba(37, 99, 235, 0.25)' }}>
+              <span className="ov-stat-icon ov-icon-blue">
                 <TrendingUp size={18} />
               </span>
             </div>
@@ -610,11 +610,11 @@ const filteredListings = useMemo(() => {
         </div>
 
         {/* Card 6 — Average Processing Time */}
-        <div className="ov-stat-card ov-stat-green" style={{ background: 'linear-gradient(135deg, rgba(16,185,129,0.14) 0%, rgba(16,185,129,0.22) 100%)', borderColor: 'rgba(16,185,129,0.35)' }}>
+        <div className="ov-stat-card ov-stat-green">
           <div className="ov-stat-body">
             <div className="ov-stat-top">
               <span className="ov-stat-label">Avg Process Time</span>
-              <span className="ov-stat-icon" style={{ background: '#10B981', color: '#fff', boxShadow: '0 4px 10px rgba(16,185,129,0.35)' }}>
+              <span className="ov-stat-icon ov-icon-green">
                 <Clock size={18} />
               </span>
             </div>

@@ -1340,10 +1340,8 @@
   border-color: var(--accent);
 }
 
-/* Dark theme for the new stat cards (Requests/Week and Avg Process Time) */
-[data-theme="dark"] .ov-stat-card:not(.ov-stat-blue):not(.ov-stat-green):not(.ov-stat-violet):not(.ov-stat-orange):not(.ov-stat-red):not(.ov-stat-yellow) {
-  /* The inline styles in JSX handle these, but ensure text colors work */
-}
+/* Stat cards keep their theme-aware colors via the .ov-stat-* / .ov-icon-*
+   rules above — no per-card inline backgrounds in JSX. */
 [data-theme="dark"] .ov-stat-card .ov-stat-value {
   color: var(--ink-1);
 }

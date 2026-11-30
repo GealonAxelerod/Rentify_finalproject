@@ -11,6 +11,9 @@ import AdminLogin from './pages/adminpages/AdminLogin'
 import AdminLayout from './components/AdminLayout'
 import AdminOverview from './pages/adminpages/AdminOverview'
 import AdminRentalRequests from './pages/adminpages/AdminRentalRequests'
+import AdminEarnings from './pages/adminpages/AdminEarnings'
+import AdminReviews from './pages/adminpages/AdminReviews'
+import AdminNotifications from './pages/adminpages/AdminNotifications'
 import Rentals from './pages/customerpages/Rentals'
 import Bookings from './pages/customerpages/Bookings'
 import Reports from './pages/customerpages/Reports'
@@ -242,10 +245,10 @@ export default function App() {
         <Route path="categories" element={<CategoriesSearch />} />
         <Route path="customers" element={<Customers />} />
         <Route path="owners" element={<AdminStub title="Owners" />} />
-        <Route path="earnings" element={<AdminStub title="Earnings & Payments" />} />
+        <Route path="earnings" element={<AdminEarnings />} />
         <Route path="analytics" element={<Reports />} />
-        <Route path="reviews" element={<AdminStub title="Reviews" />} />
-        <Route path="notifications" element={<AdminStub title="Notifications" />} />
+        <Route path="reviews" element={<AdminReviews />} />
+        <Route path="notifications" element={<AdminNotifications />} />
         <Route path="bookings" element={<Bookings />} />
         <Route path="reports" element={<Reports />} />
         <Route path="complaints" element={<Complaints />} />
