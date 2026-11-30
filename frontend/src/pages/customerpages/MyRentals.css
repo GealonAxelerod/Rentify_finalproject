@@ -52,16 +52,37 @@
 
 .my-rental-progress { min-width: 0; }
 .my-rental-progress-track { display: flex; align-items: center; gap: 3px; }
-.my-rental-progress-dot { width: 9px; height: 9px; flex: 0 0 9px; border-radius: 50%; background: var(--line-2); }
-.my-rental-progress-dot.is-done,
-.my-rental-progress-dot.is-current { background: var(--accent); }
-.my-rental-progress-dot.is-current { box-shadow: 0 0 0 3px var(--accent-softer); }
-.my-rental-progress-connector { height: 2px; flex: 1; background: var(--line-2); }
+.my-rental-progress-dot {
+  width: 11px; height: 11px; flex: 0 0 11px; border-radius: 50%;
+  background: #8A9DB8;
+  border: 2px solid transparent;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+.my-rental-progress-dot.is-done { background: var(--accent); border-color: transparent; }
+.my-rental-progress-dot.is-current {
+  background: var(--accent);
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 0 3px rgba(62,139,240,0.25), 0 0 8px rgba(62,139,240,0.4);
+}
+.my-rental-progress-connector { height: 2px; flex: 1; background: #8A9DB8; transition: background 0.3s ease; }
 .my-rental-progress-connector.is-done { background: var(--accent); }
 .my-rental-progress-labels { display: flex; gap: 3px; margin-top: 8px; }
-.my-rental-progress-label { min-width: 0; flex: 1; color: var(--ink-4); font-size: 12px; font-weight: 500; line-height: 1.25; text-align: center; }
+.my-rental-progress-label { min-width: 0; flex: 1; color: #8A9DB8; font-size: 12px; font-weight: 500; line-height: 1.25; text-align: center; transition: color 0.3s ease; }
 .my-rental-progress-label.is-done { color: var(--ink-2); }
-.my-rental-progress-label.is-current { color: var(--accent); font-weight: 600; }
+.my-rental-progress-label.is-current { color: var(--accent); font-weight: 700; }
+
+[data-theme="dark"] .my-rental-progress-dot { background: #253A52; border-color: #2E4A66; }
+[data-theme="dark"] .my-rental-progress-dot.is-done { background: var(--accent); border-color: transparent; }
+[data-theme="dark"] .my-rental-progress-dot.is-current {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(62,139,240,0.3), 0 0 10px rgba(62,139,240,0.5);
+}
+[data-theme="dark"] .my-rental-progress-connector { background: #253A52; }
+[data-theme="dark"] .my-rental-progress-connector.is-done { background: var(--accent); }
+[data-theme="dark"] .my-rental-progress-label { color: #4A6480; }
+[data-theme="dark"] .my-rental-progress-label.is-done { color: #C7D5E8; }
+[data-theme="dark"] .my-rental-progress-label.is-current { color: var(--accent); font-weight: 700; }
 
 .my-rental-cancelled-status { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border: 1px solid var(--danger-line); border-radius: 10px; background: var(--danger-soft); }
 .my-rental-cancelled-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border: 1px solid var(--danger-line); border-radius: 999px; color: var(--danger); background: var(--surface); font-size: 12px; font-weight: 750; white-space: nowrap; }
