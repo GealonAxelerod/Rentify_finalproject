@@ -9,8 +9,8 @@
 .personal-info-header {
   display: flex;
   align-items: center;
-  background: var(--surface);
-  border-color: rgba(var(--primary-rgb), .22);
+  background: var(--content-bg);
+  border-color: var(--line-1);
   box-shadow: var(--shadow-sm);
 }
 
@@ -24,9 +24,9 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 2px;
   padding: 6px;
-  border: 1px solid rgba(var(--primary-rgb), .18);
+  border: 1px solid var(--line-1);
   border-radius: 14px;
-  background: var(--surface);
+  background: var(--content-bg);
   box-shadow: var(--shadow-sm);
 }
 
@@ -57,7 +57,7 @@
 
 .personal-info-card {
   min-width: 0;
-  border: 1px solid rgba(var(--primary-rgb), .18);
+  border: 1px solid var(--line-1);
   border-radius: 14px;
   background: var(--surface);
   box-shadow: var(--shadow-sm);
@@ -68,7 +68,7 @@
   flex-direction: column;
   align-items: center;
   padding: 24px 20px 20px;
-  border-bottom: 1px solid rgba(var(--primary-rgb), .12);
+  border-bottom: 1px solid var(--line-1);
   text-align: center;
 }
 
@@ -82,7 +82,7 @@
   border-radius: 50%;
   color: #FFFFFF;
   background: linear-gradient(135deg, var(--primary), var(--highlight));
-  box-shadow: 0 0 0 1px rgba(var(--primary-rgb), .2), var(--shadow-sm);
+  box-shadow: 0 0 0 1px var(--line-1), var(--shadow-sm);
   font-size: 34px;
   font-weight: 750;
 }
@@ -166,14 +166,14 @@
   min-height: 46px;
   align-items: center;
   overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: 10px;
+  border: 1.5px solid var(--line-1);
+  border-radius: 12px;
   background: var(--surface);
   transition: border-color .15s ease, box-shadow .15s ease;
 }
 
 .personal-info-control:focus-within {
-  border: 2px solid var(--primary);
+  border: 1.5px solid var(--primary);
   box-shadow: 0 0 0 3px var(--accent-shadow);
 }
 
@@ -182,8 +182,8 @@
   min-width: 0;
   min-height: 46px;
   padding: 10px 12px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
+  border: 1.5px solid var(--line-1);
+  border-radius: 12px;
   outline: none;
   color: var(--ink-1);
   background: var(--surface);
@@ -194,7 +194,7 @@
 
 .personal-info-input::placeholder { color: var(--ink-4); }
 .personal-info-input:focus {
-  border: 2px solid var(--primary);
+  border: 1.5px solid var(--primary);
   box-shadow: 0 0 0 3px var(--accent-shadow);
 }
 
@@ -213,7 +213,7 @@
   flex: 0 0 auto;
   place-items: center;
   padding: 0 12px;
-  border-right: 1px solid rgba(var(--primary-rgb), .16);
+  border-right: 1px solid var(--line-1);
   color: var(--ink-3);
   font-size: 15px;
 }
@@ -282,7 +282,7 @@
   display: grid;
   gap: 10px;
   padding: 14px 16px;
-  border: 1px solid rgba(var(--primary-rgb), .16);
+  border: 1px solid var(--line-1);
   border-radius: 12px;
   background: var(--content-bg);
 }
@@ -319,7 +319,7 @@
   gap: 8px;
   padding: 12px 20px;
   transform: translateX(-50%);
-  border: 1px solid rgba(var(--primary-rgb), .2);
+  border: 1px solid var(--line-1);
   border-radius: 10px;
   color: var(--surface);
   background: var(--primary);
