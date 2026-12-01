@@ -1,8 +1,9 @@
 import { useRef, useState, useMemo } from 'react';
-import { Camera, User, Mail, MapPin, Calendar, Edit2, Shield, Bell, LogOut, Trash2, Check } from 'lucide-react';
+import { Camera, User, Mail, MapPin, Calendar, CalendarDays, Edit2, Shield, Bell, LogOut, Trash2, Check, Heart, ChevronRight, Settings, IdCard } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../../contexts/AppContext';
 import BackButton from '../../components/BackButton';
+import './Profile.css';
 
 export default function Profile() {
   const navigate = useNavigate();
@@ -70,214 +71,134 @@ export default function Profile() {
   }, [rentals, user?.id, favorites]);
 
   return (
-    <div className="page">
-      {/* Header */}
-      <div style={{
-        background: 'var(--surface)',
-        padding: '16px 20px',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        borderBottom: '1px solid var(--line-1)',
-        position: 'sticky', top: 0, zIndex: 50,
-      }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+    <div className="page profile-page">
+      <header className="home-section profile-header">
+        <div className="search-title-row profile-title-row">
           <BackButton label="Back to previous page" />
-          <h1 style={{ fontSize: 20, fontWeight: 700, color: 'var(--ink-1)' }}>Profile</h1>
+          <h1>Profile</h1>
         </div>
-        <button onClick={toggleEdit} style={{
-          display: 'flex', alignItems: 'center', gap: 4,
-          fontSize: 14, color: 'var(--accent)', fontWeight: 600,
-          transition: 'opacity 0.15s',
-        }}
-        onMouseEnter={e => { e.currentTarget.style.opacity = 0.75; }}
-        onMouseLeave={e => { e.currentTarget.style.opacity = ''; }}>
-          {editMode ? (
-            <>
-              <Check size={16} /> Done
-            </>
-          ) : (
-            <>
-              <Edit2 size={16} /> Edit
-            </>
-          )}
-        </button>
-      </div>
+      </header>
 
       {/* Avatar Section */}
-      <div style={{
-        padding: '32px 20px',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        background: 'var(--surface)',
-        borderBottom: '1px solid var(--line-1)',
-      }}>
-        <div style={{
-          width: 88, height: 88, borderRadius: '50%',
-          position: 'relative',
-        }}>
+      <section className="profile-banner" aria-label="Profile summary">
+        <div className="profile-avatar">
           {profileImage ? (
-            <img src={profileImage} alt={profile.name} style={{ width: '100%', height: '100%', borderRadius: '50%', objectFit: 'cover' }} />
+            <img src={profileImage} alt={profile.name} />
           ) : (
-            <div style={{
-              width: 88, height: 88, borderRadius: '50%',
-              background: 'linear-gradient(135deg, var(--primary), var(--highlight))',
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-              color: 'white', fontWeight: 700, fontSize: 32,
-            }}>{initials}</div>
+            <div className="profile-avatar-initials">{initials}</div>
           )}
-          <button type="button" onClick={() => fileInputRef.current?.click()} aria-label="Change profile photo" style={{
-            position: 'absolute', bottom: 0, right: 0,
-            width: 28, height: 28, borderRadius: '50%',
-            background: 'var(--accent)',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-            border: '2px solid var(--surface)', cursor: 'pointer',
-            transition: 'transform 0.15s',
-          }}
-          onMouseEnter={e => { e.currentTarget.style.transform = 'scale(1.1)'; }}
-          onMouseLeave={e => { e.currentTarget.style.transform = ''; }}>
-            <Camera size={14} color="white" />
+          <button
+            type="button"
+            className="profile-photo-button"
+            onClick={() => fileInputRef.current?.click()}
+            aria-label="Change profile photo"
+          >
+            <Camera size={15} aria-hidden="true" />
           </button>
-          <input ref={fileInputRef} type="file" accept="image/*" onChange={handlePhotoChange} style={{ display: 'none' }} />
+          <input ref={fileInputRef} className="profile-photo-input" type="file" accept="image/*" onChange={handlePhotoChange} />
         </div>
-        <h2 style={{ fontSize: 22, fontWeight: 700, marginTop: 12, color: 'var(--ink-1)' }}>{profile.name}</h2>
-        <p style={{ fontSize: 14, color: 'var(--ink-3)' }}>{profile.email}</p>
-      </div>
+        <h2 className="profile-banner-name">{profile.name}</h2>
+        <p className="profile-banner-email">{profile.email}</p>
+      </section>
 
       {/* Stats */}
-      <div style={{
-        display: 'grid', gridTemplateColumns: '1fr 1fr',
-        gap: 1, background: 'var(--line-1)', margin: '0 20px',
-        borderRadius: 12, overflow: 'hidden', marginTop: 16,
-      }}>
+      <div className="profile-stats" aria-label="Rental and favorite totals">
         {[
-          { label: 'Rentals', value: stats.rentalsCount.toString() },
-          { label: 'Favorites', value: stats.favoritesCount.toString() },
+          { label: 'Rentals', value: stats.rentalsCount.toString(), icon: CalendarDays },
+          { label: 'Favorites', value: stats.favoritesCount.toString(), icon: Heart },
         ].map(stat => (
-          <div key={stat.label} style={{ background: 'var(--surface)', padding: '16px 8px', textAlign: 'center' }}>
-            <p style={{ fontSize: 20, fontWeight: 700, color: 'var(--ink-1)' }}>{stat.value}</p>
-            <p style={{ fontSize: 14, color: 'var(--ink-3)' }}>{stat.label}</p>
-          </div>
+          <article className="profile-stat-card" key={stat.label}>
+            <div className="profile-stat-content">
+              <span className="profile-stat-icon"><stat.icon size={20} aria-hidden="true" /></span>
+              <div className="profile-stat-copy">
+                <strong>{stat.value}</strong>
+                <span className="profile-stat-label">{stat.label}</span>
+              </div>
+            </div>
+          </article>
         ))}
       </div>
 
       {/* Info Fields */}
-      <div style={{ padding: '20px' }}>
-        {[
-          { icon: User, label: 'Name', key: 'name' },
-          { icon: Mail, label: 'Email', key: 'email' },
-          { icon: MapPin, label: 'Location', key: 'location' },
-          { icon: Calendar, label: 'Member since', key: 'joined', readonly: true },
-        ].map(({ icon: Icon, label, key, readonly }) => (
-          <div key={key} style={{
-            display: 'flex', alignItems: 'center', gap: 12,
-            padding: '14px 0',
-            borderBottom: '1px solid var(--line-2)',
-          }}>
-            <div style={{
-              width: 40, height: 40, borderRadius: 10,
-              background: 'var(--surface-2)',
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-            }}>
-              <Icon size={18} color="var(--ink-3)" />
-            </div>
-            <div style={{ flex: 1 }}>
-              <p style={{ fontSize: 14, color: 'var(--ink-4)', marginBottom: 2 }}>{label}</p>
+      <section className="profile-card" aria-labelledby="profile-info-heading">
+        <div className="profile-section-heading">
+          <span className="profile-section-icon"><IdCard size={18} aria-hidden="true" /></span>
+          <h2 id="profile-info-heading">Account information</h2>
+          {editMode && (
+            <button className="profile-info-save" type="button" onClick={toggleEdit}>
+              <Check size={15} aria-hidden="true" /> Save
+            </button>
+          )}
+        </div>
+        <div className="profile-info-list">
+          {[
+            { icon: User, label: 'Name', key: 'name' },
+            { icon: Mail, label: 'Email', key: 'email' },
+            { icon: MapPin, label: 'Location', key: 'location' },
+            { icon: Calendar, label: 'Member since', key: 'joined', readonly: true },
+          ].map(({ icon: Icon, label, key, readonly }) => (
+            <div className="profile-info-row" key={key}>
+              <span className="profile-row-icon"><Icon size={18} aria-hidden="true" /></span>
+              <div className="profile-info-copy">
+                <span className="profile-info-label">{label}</span>
               {editMode && !readonly ? (
                 <input
                   value={profile[key]}
                   onChange={e => setProfile(prev => ({ ...prev, [key]: e.target.value }))}
-                  className="input-field"
-                  style={{ padding: '8px 12px', fontSize: 14, borderRadius: 8 }}
+                  className="input-field profile-info-input"
+                  aria-label={label}
                 />
               ) : (
-                <p style={{ fontSize: 15, fontWeight: 500, color: 'var(--ink-1)' }}>{profile[key]}</p>
+                <span className="profile-info-value">{profile[key]}</span>
+              )}
+              </div>
+              {!editMode && !readonly && (
+                <button
+                  type="button"
+                  className="profile-row-edit"
+                  onClick={() => setEditMode(true)}
+                  aria-label={`Edit ${label}`}
+                >
+                  <Edit2 size={16} aria-hidden="true" />
+                </button>
               )}
             </div>
-            {!editMode && !readonly && (
-              <button onClick={() => setEditMode(true)} style={{ color: 'var(--accent)', transition: 'opacity 0.15s' }}
-              onMouseEnter={e => { e.currentTarget.style.opacity = 0.75; }}
-              onMouseLeave={e => { e.currentTarget.style.opacity = ''; }}>
-                <Edit2 size={16} />
-              </button>
-            )}
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      </section>
 
       {/* Settings Links */}
-      <div style={{ padding: '0 20px' }}>
-        <p style={{ fontSize: 14, fontWeight: 600, color: 'var(--ink-4)', marginBottom: 8, textTransform: 'uppercase', letterSpacing: 0.5 }}>Settings</p>
+      <section className="profile-card" aria-labelledby="profile-settings-heading">
+        <div className="profile-section-heading">
+          <span className="profile-section-icon"><Settings size={18} aria-hidden="true" /></span>
+          <h2 id="profile-settings-heading">Settings</h2>
+        </div>
         {[
           { icon: Shield, label: 'Account Settings', path: '/account-settings' },
           { icon: Bell, label: 'Notifications', path: '/notifications-settings' },
         ].map(({ icon: Icon, label, path }) => (
-          <button key={label} onClick={() => navigate(path)} style={{
-            width: '100%',
-            display: 'flex', alignItems: 'center', gap: 12,
-            padding: '14px 0',
-            borderBottom: '1px solid var(--line-2)',
-            background: 'none', cursor: 'pointer', textAlign: 'left',
-            transition: 'background 0.15s',
-          }}
-          onMouseEnter={e => { e.currentTarget.style.background = 'var(--surface-2)'; }}
-          onMouseLeave={e => { e.currentTarget.style.background = ''; }}>
-            <div style={{
-              width: 40, height: 40, borderRadius: 10,
-              background: 'var(--surface-2)',
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-            }}>
-              <Icon size={18} color="var(--ink-3)" />
-            </div>
-            <span style={{ flex: 1, fontSize: 15, fontWeight: 500, color: 'var(--ink-1)' }}>{label}</span>
-            <span style={{ color: 'var(--line-1)' }}>›</span>
+          <button className="profile-nav-row" key={label} onClick={() => navigate(path)} type="button">
+            <span className="profile-row-icon"><Icon size={18} aria-hidden="true" /></span>
+            <span className="profile-nav-label">{label}</span>
+            <ChevronRight className="profile-nav-chevron" size={18} aria-hidden="true" />
           </button>
         ))}
-      </div>
+      </section>
 
       {/* Danger Zone */}
-      <div style={{ padding: '20px 20px 0' }}>
-        <p style={{ fontSize: 14, fontWeight: 600, color: 'var(--ink-4)', marginBottom: 8, textTransform: 'uppercase', letterSpacing: 0.5 }}>Danger Zone</p>
-        <button onClick={() => navigate('/delete-account')} style={{
-          width: '100%',
-          display: 'flex', alignItems: 'center', gap: 12,
-          padding: '14px 0',
-          background: 'none', cursor: 'pointer', textAlign: 'left',
-          transition: 'background 0.15s',
-        }}
-        onMouseEnter={e => { e.currentTarget.style.background = 'var(--danger-softer)'; }}
-        onMouseLeave={e => { e.currentTarget.style.background = ''; }}>
-          <div style={{
-            width: 40, height: 40, borderRadius: 10,
-            background: 'var(--danger-soft)',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-          }}>
-            <Trash2 size={18} color="var(--danger)" />
-          </div>
-          <span style={{ fontSize: 16, fontWeight: 500, color: 'var(--danger)' }}>Delete Account</span>
+      <section className="profile-danger-card" aria-labelledby="profile-danger-heading">
+        <h2 id="profile-danger-heading">Danger zone</h2>
+        <button className="profile-danger-row profile-delete-row" onClick={() => navigate('/delete-account')} type="button">
+          <span className="profile-row-icon"><Trash2 size={18} aria-hidden="true" /></span>
+          <span>Delete Account</span>
+          <ChevronRight className="profile-nav-chevron" size={18} aria-hidden="true" />
         </button>
-        <button onClick={handleLogout} style={{
-          width: '100%',
-          display: 'flex', alignItems: 'center', gap: 12,
-          padding: '14px 0',
-          background: 'none', cursor: 'pointer', textAlign: 'left',
-          transition: 'background 0.15s',
-        }}
-        onMouseEnter={e => { e.currentTarget.style.background = 'var(--surface-2)'; }}
-        onMouseLeave={e => { e.currentTarget.style.background = ''; }}>
-          <div style={{
-            width: 40, height: 40, borderRadius: 10,
-            background: 'var(--surface-2)',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-          }}>
-            <LogOut size={18} color="var(--ink-3)" />
-          </div>
-          <span style={{ fontSize: 16, fontWeight: 500, color: 'var(--ink-3)' }}>Log Out</span>
+        <button className="profile-danger-row profile-logout-row" onClick={handleLogout} type="button">
+          <span className="profile-row-icon"><LogOut size={18} aria-hidden="true" /></span>
+          <span>Log Out</span>
+          <ChevronRight className="profile-nav-chevron" size={18} aria-hidden="true" />
         </button>
-      </div>
-
-      <div style={{ height: 20 }} />
+      </section>
     </div>
   );
 }
