@@ -65,8 +65,8 @@
 .eyebrow { display: flex; align-items: center; gap: 9px; margin-bottom: 23px; }
 .eyebrow-dot { width: 7px; height: 7px; background: var(--success); border-radius: 50%; box-shadow: 0 0 0 4px var(--accent-soft); }
 .hero-copy h1 { margin: 0; color: var(--ink-1); font-size: clamp(56px, 6.3vw, 84px); line-height: .99; letter-spacing: -.075em; font-weight: 700; }
-.hero-copy h1 span { color: var(--accent); font-family: inherit; font-weight: 600; font-style: italic; letter-spacing: -.065em; }
-.hero-description { max-width: 460px; margin: 24px 0 28px; color: #64748B; font-size: 18px; line-height: 1.65; }
+.hero-copy h1 span { color: #1769D2; font-family: inherit; font-weight: 600; font-style: italic; letter-spacing: -.065em; opacity: 1; }
+.hero-description { max-width: 460px; margin: 24px 0 28px; color: #1E3A5F; font-size: 18px; line-height: 1.65; }
 /* Hero search bar */
 .hero-search {
   width: 100%; max-width: 600px; height: 66px;
@@ -322,10 +322,11 @@
 
 [data-theme="dark"] .hero-copy h1 span {
   color: #5B9AE5;
+  opacity: 1;
 }
 
 [data-theme="dark"] .hero-description {
-  color: #FFFFFF;
+  color: #CBD5E1;
 }
 
 /* Dark mode — hero search colors */
