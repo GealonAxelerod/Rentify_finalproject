@@ -339,6 +339,108 @@
 .profile-logout-row { color: var(--primary); font-size: 14px; font-weight: 650; }
 .profile-logout-row .profile-row-icon { color: var(--primary); background: var(--content-bg); }
 
+.profile-logout-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, .5);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.profile-logout-modal {
+  position: relative;
+  width: min(100%, 420px);
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+}
+
+.profile-logout-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: var(--navy);
+  background: var(--content-bg);
+  font-size: 24px;
+  line-height: 1;
+}
+
+.profile-logout-icon {
+  display: grid;
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 16px;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--primary);
+  background: var(--content-bg);
+}
+
+.profile-logout-modal h2 {
+  color: var(--navy);
+  font-size: 20px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+
+.profile-logout-modal p {
+  margin-top: 8px;
+  color: var(--ink-3);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.profile-logout-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.profile-logout-cancel,
+.profile-logout-confirm {
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  transition: background .15s ease, border-color .15s ease, transform .15s ease;
+}
+
+.profile-logout-cancel {
+  border: 1px solid var(--border);
+  color: var(--navy);
+  background: var(--content-bg);
+}
+
+.profile-logout-confirm {
+  border: 1px solid var(--primary);
+  color: #FFFFFF;
+  background: var(--primary);
+}
+
+.profile-logout-cancel:hover { background: var(--accent-soft); }
+.profile-logout-confirm:hover { background: var(--highlight); transform: translateY(-1px); }
+.profile-logout-close:focus-visible,
+.profile-logout-cancel:focus-visible,
+.profile-logout-confirm:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
 @media (max-width: 480px) {
   .profile-page { gap: 12px; padding-top: 12px; }
   .profile-banner { padding: 22px 14px 20px; }
@@ -353,4 +455,6 @@
   .profile-info-row { grid-template-columns: 34px minmax(0, 1fr) 30px; gap: 9px; }
   .profile-row-icon { width: 34px; height: 34px; }
   .profile-danger-card { padding: 14px 14px 4px; }
+  .profile-logout-modal { padding: 26px 20px 20px; }
+  .profile-logout-actions { gap: 8px; }
 }
