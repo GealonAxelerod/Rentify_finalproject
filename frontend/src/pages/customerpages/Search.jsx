@@ -44,7 +44,7 @@ export default function Search() {
   return (
     <div className="page search-page">
       {/* Sticky Header */}
-      <div className="search-sticky-header">
+      <div className="home-section search-sticky-header">
         <div className="search-title-row">
           <BackButton label="Back to previous page" />
           <h1>Browse rentals</h1>

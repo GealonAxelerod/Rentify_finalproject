@@ -1,12 +1,13 @@
-.my-rentals-content { padding: 20px; }
+.my-rentals-page { padding-top: 16px; }
+.my-rentals-content { padding: 14px 0 0; }
 
-.my-rentals-header { position: sticky; top: 54px; z-index: 50; margin: -24px calc(-1 * var(--page-gutter)) 0; padding: 16px var(--page-gutter); border-bottom: 1px solid var(--border); background: var(--bg); }
+.my-rentals-header { margin-bottom: 12px; }
 .my-rentals-title-row { display: flex; align-items: center; gap: 10px; }
-.my-rentals-title-row h1 { color: var(--navy); font-size: clamp(25px, 2.4vw, 32px); font-weight: 800; }
+.my-rentals-title-row h1 { color: var(--navy); font-size: clamp(24px, 3.5vw, 32px); font-weight: 750; line-height: 1.15; }
 
 .my-rental-tabs { width: 100%; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .my-rental-tabs::-webkit-scrollbar { display: none; }
-.my-rental-tab-list { display: flex; width: max-content; min-width: 100%; align-items: center; justify-content: center; gap: 12px; padding: 20px 20px 8px; box-sizing: border-box; }
+.my-rental-tab-list { display: flex; width: max-content; min-width: 100%; align-items: center; justify-content: center; gap: 12px; padding: 10px 6px 8px; box-sizing: border-box; }
 .my-rental-tab { display: inline-flex; height: 48px; min-width: 138px; flex: 1 0 138px; align-items: center; justify-content: center; gap: 10px; padding: 0 12px; border: 1px solid var(--rental-tab-border); border-radius: 12px; color: var(--rental-tab-color); background: var(--rental-tab-background); font-size: 14px; font-weight: 700; white-space: nowrap; transition: background .15s, border-color .15s, color .15s; }
 .my-rental-tab > svg { width: 22px; height: 22px; flex: 0 0 auto; color: var(--rental-tab-color); }
 .my-rental-tab:hover { background: var(--secondary-bg); }
@@ -236,13 +237,13 @@
 .my-rental-action--danger:hover { border-color: var(--danger-line); background: var(--danger-soft); box-shadow: var(--danger-shadow); }
 
 @media (max-width: 760px) {
-  .my-rentals-content { padding: 16px; }
+  .my-rentals-content { padding: 12px 0 0; }
   .my-rental-card { grid-template-columns: minmax(0, 1fr); }
   .my-rental-process { border-top: 1px solid var(--border); border-left: 0; }
 }
 
 @media (max-width: 480px) {
-  .my-rentals-content { padding: 14px 12px; }
+  .my-rentals-content { padding: 12px 0 0; }
   .my-rental-product { gap: 12px; padding: 14px 12px; }
   .my-rental-image { width: 88px; height: 88px; flex-basis: 88px; }
   .my-rental-product-title { font-size: 14px; }

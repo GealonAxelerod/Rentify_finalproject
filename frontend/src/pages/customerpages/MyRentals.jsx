@@ -77,42 +77,42 @@ export default function MyRentals() {
   const receiptUnitPrice = receiptDayCount && receiptRental ? (receiptRental.total / receiptDayCount) : null;
 
   return (
-    <div className="page">
-      {/* Header */}
-      <div className="my-rentals-header">
-        <div className="my-rentals-title-row">
-          <BackButton label="Back to previous page" />
-          <h1>My Rentals</h1>
-        </div>
-      </div>
+    <div className="page my-rentals-page">
+      <section className="home-section my-rentals-panel" aria-label="My Rentals">
+        <header className="my-rentals-header">
+          <div className="my-rentals-title-row">
+            <BackButton label="Back to previous page" />
+            <h1>My Rentals</h1>
+          </div>
+        </header>
 
-      {/* Tabs */}
-      <div className="my-rental-tabs">
-        <div className="my-rental-tab-list" role="group" aria-label="Rental statuses">
-          {tabs.map(tab => {
-            const Icon = tab.icon;
-            const count = rentals.filter(rental => rental.status === tab.id).length;
-            const isActive = activeTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                className={`my-rental-tab${isActive ? ' is-active' : ''}`}
-                onClick={() => setActiveTab(tab.id)}
-                aria-pressed={isActive}
-              >
-                <Icon aria-hidden="true" />
-                <span>{tab.label}</span>
-                {count > 0 && (
-                  <span className={`my-rental-tab-count${isActive ? ' is-active' : ''}`}>{count}</span>
-                )}
-              </button>
-            );
-          })}
+        {/* Tabs */}
+        <div className="my-rental-tabs">
+          <div className="my-rental-tab-list" role="group" aria-label="Rental statuses">
+            {tabs.map(tab => {
+              const Icon = tab.icon;
+              const count = rentals.filter(rental => rental.status === tab.id).length;
+              const isActive = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  className={`my-rental-tab${isActive ? ' is-active' : ''}`}
+                  onClick={() => setActiveTab(tab.id)}
+                  aria-pressed={isActive}
+                >
+                  <Icon aria-hidden="true" />
+                  <span>{tab.label}</span>
+                  {count > 0 && (
+                    <span className={`my-rental-tab-count${isActive ? ' is-active' : ''}`}>{count}</span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
         </div>
-      </div>
 
-      {/* Content */}
-      <div className="my-rentals-content">
+        {/* Content */}
+        <div className="my-rentals-content">
         {visibleRentals.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '60px 20px' }}>
             <div style={{ fontSize: 56, marginBottom: 12 }}>
@@ -275,6 +275,7 @@ export default function MyRentals() {
           })
         )}
       </div>
+      </section>
 
       {/* Cancel confirmation */}
       {confirmCancel && (
