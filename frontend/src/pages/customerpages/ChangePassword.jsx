@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ChevronLeft, Eye, EyeOff, KeyRound, ShieldCheck, CheckCircle } from 'lucide-react';
-import BackButton from '../../components/BackButton';
+import { Eye, EyeOff, KeyRound, ShieldCheck, CheckCircle } from 'lucide-react';
+import SettingsPageHeader from './SettingsPageHeader';
 
 export default function ChangePassword() {
   const navigate = useNavigate();
@@ -27,10 +27,8 @@ export default function ChangePassword() {
 
   if (saved) {
     return (
-      <div className="page" style={{ minHeight: '100vh', background: 'var(--surface-2)' }}>
-        <div style={{ background: 'var(--surface)', padding: '16px 20px', display: 'flex', alignItems: 'center', gap: 12, borderBottom: '1px solid var(--line-1)', position: 'sticky', top: 0, zIndex: 50 }}>
-          <span style={{ fontWeight: 700, fontSize: 18 }}>Change Password</span>
-        </div>
+      <div className="page settings-page change-password-page" style={{ minHeight: '100vh', background: 'var(--surface-2)' }}>
+        <SettingsPageHeader title="Change Password" />
         <div style={{ textAlign: 'center', padding: '70px 24px' }}>
           <div style={{ width: 80, height: 80, borderRadius: '50%', background: 'var(--success-light)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px' }}>
             <CheckCircle size={40} color="var(--success)" />
@@ -46,14 +44,11 @@ export default function ChangePassword() {
   }
 
   return (
-    <div className="page" style={{ minHeight: '100vh', background: 'var(--surface-2)' }}>
-      <div style={{ background: 'var(--surface)', padding: '16px 20px', display: 'flex', alignItems: 'center', gap: 12, borderBottom: '1px solid var(--line-1)', position: 'sticky', top: 0, zIndex: 50 }}>
-        <BackButton label="Back to account settings" />
-        <span style={{ fontWeight: 700, fontSize: 18 }}>Change Password</span>
-      </div>
+    <div className="page settings-page change-password-page" style={{ minHeight: '100vh', background: 'var(--surface-2)' }}>
+      <SettingsPageHeader title="Change Password" />
 
-      <div style={{ padding: 20 }}>
-        <div style={{ background: 'var(--surface)', borderRadius: 16, border: '1px solid var(--line-1)', padding: 20, marginBottom: 16 }}>
+      <div className="change-password-content">
+        <div style={{ background: 'var(--surface)', borderRadius: 16, border: '1px solid var(--line-1)', padding: 20 }}>
           <p style={{ fontSize: 13, fontWeight: 600, color: 'var(--ink-4)', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 16 }}>Update Password</p>
 
           {[

@@ -1,10 +1,11 @@
 import { useState, useEffect, useRef } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
-import { ChevronLeft, User, Mail, MapPin, Camera, CheckCircle, X } from 'lucide-react';
+import { useSearchParams } from 'react-router-dom';
+import { User, Mail, MapPin, Camera, CheckCircle, X } from 'lucide-react';
 import { useApp } from '../../contexts/AppContext';
+import BackButton from '../../components/BackButton';
+import './PersonalInfo.css';
 
 export default function PersonalInfo() {
-  const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const { user, setUser, addNotification, updateUser } = useApp();
   const fileInputRef = useRef(null);
@@ -116,270 +117,216 @@ export default function PersonalInfo() {
     { id: 'location', label: 'Location', icon: MapPin },
   ];
 
+  const avatarImage = profileImage || profile.avatar;
+
   return (
-    <div className="page">
-      {/* Header */}
-      <div style={{
-        background: 'var(--surface)', padding: '16px 20px',
-        display: 'flex', alignItems: 'center', gap: 12,
-        borderBottom: '1px solid var(--line-1)', position: 'sticky', top: 0, zIndex: 50,
-      }}>
-        <button onClick={() => navigate(-1)} style={{ padding: 4, transition: 'all 0.15s' }}
-          onMouseEnter={e => { e.currentTarget.style.transform = 'scale(1.05)'; }}
-          onMouseLeave={e => { e.currentTarget.style.transform = ''; }}>
-          <ChevronLeft size={24} color="var(--ink-1)" />
-        </button>
-        <span style={{ fontWeight: 700, fontSize: 18 }}>Personal Info</span>
-      </div>
+    <div className="page personal-info-page">
+      <header className="home-section personal-info-header">
+        <div className="search-title-row personal-info-title-row">
+          <BackButton label="Back to previous page" />
+          <h1>Personal Info</h1>
+        </div>
+      </header>
 
       {/* Tabs */}
-      <div style={{
-        display: 'flex', background: 'var(--surface)', borderBottom: '1px solid var(--line-1)',
-        position: 'sticky', top: 56, zIndex: 40, padding: '0 20px',
-      }}>
+      <nav className="personal-info-tabs" role="tablist" aria-label="Personal information sections">
         {tabs.map(tab => (
           <button
             key={tab.id}
+            id={`personal-info-tab-${tab.id}`}
+            type="button"
+            role="tab"
+            aria-selected={activeTab === tab.id}
+            aria-controls={`personal-info-panel-${tab.id}`}
+            tabIndex={activeTab === tab.id ? 0 : -1}
+            className={`personal-info-tab${activeTab === tab.id ? ' is-active' : ''}`}
             onClick={() => setActiveTab(tab.id)}
-            style={{
-              flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6,
-              padding: '14px 0', borderBottom: `2px solid ${activeTab === tab.id ? 'var(--accent)' : 'transparent'}`,
-              background: 'none', cursor: 'pointer',
-              color: activeTab === tab.id ? 'var(--accent)' : 'var(--ink-3)',
-              fontWeight: activeTab === tab.id ? 600 : 500, fontSize: 14,
-            }}
           >
-            <tab.icon size={16} />
+            <tab.icon size={17} aria-hidden="true" />
             {tab.label}
           </button>
         ))}
-      </div>
+      </nav>
 
-      <div style={{ padding: '20px' }}>
+      <main className="personal-info-content">
         {saved && (
-          <div style={{
-            position: 'fixed', top: 80, left: '50%', transform: 'translateX(-50%)', zIndex: 200,
-            background: 'var(--success)', color: 'white', padding: '12px 24px', borderRadius: 10,
-            display: 'flex', alignItems: 'center', gap: 8, fontWeight: 600, fontSize: 14,
-            boxShadow: 'var(--shadow-lg)',
-          }}>
-            <CheckCircle size={18} /> Changes saved
+          <div className="personal-info-toast" role="status" aria-live="polite">
+            <CheckCircle size={18} aria-hidden="true" /> Changes saved
           </div>
         )}
 
         {/* Profile Tab */}
         {activeTab === 'profile' && (
-          <div>
-            {/* Avatar */}
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginBottom: 24 }}>
-              <div style={{ position: 'relative', marginBottom: 16 }}>
-                {profile.avatar ? (
-                  <>
-                    <img
-                      src={profile.avatar}
-                      alt="Profile"
-                      style={{
-                        width: 100, height: 100, borderRadius: '50%',
-                        objectFit: 'cover',
-                      }}
-                    />
-                    <button
-                      onClick={handleRemoveAvatar}
-                      style={{
-                        position: 'absolute', bottom: 0, right: 0,
-                        width: 32, height: 32, borderRadius: '50%',
-                        background: 'var(--danger)',
-                        display: 'flex', alignItems: 'center', justifyContent: 'center',
-                        border: '2px solid var(--surface)', cursor: 'pointer',
-                        transition: 'all 0.15s',
-                      }}
-                      onMouseEnter={e => { e.currentTarget.style.transform = 'scale(1.1)'; }}
-                      onMouseLeave={e => { e.currentTarget.style.transform = ''; }}
-                    >
-                      <X size={14} color="var(--surface)" />
-                    </button>
-                  </>
+          <section
+            className="personal-info-card personal-info-profile-card"
+            id="personal-info-panel-profile"
+            role="tabpanel"
+            aria-labelledby="personal-info-tab-profile"
+            tabIndex={0}
+          >
+            <div className="personal-info-photo-section">
+              <div className="personal-info-avatar">
+                {avatarImage ? (
+                  <img src={avatarImage} alt={profile.fullName || 'Profile'} />
                 ) : (
-                  <>
-                    <div style={{
-                      width: 100, height: 100, borderRadius: '50%',
-                      background: 'linear-gradient(135deg, #3978D5, #73A7E5)',
-                      display: 'flex', alignItems: 'center', justifyContent: 'center',
-                      color: 'white', fontWeight: 700, fontSize: 36,
-                      overflow: 'hidden',
-                    }}>
-                      {profileImage ? (
-                        <img src={profileImage} alt={profile.fullName} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                      ) : (
-                        initials
-                      )}
-                    </div>
-                    <button type="button" onClick={handleAvatarUpload} aria-label="Change profile photo" style={{
-                      position: 'absolute', bottom: 0, right: 0,
-                      width: 32, height: 32, borderRadius: '50%',
-                      background: 'var(--accent)',
-                      display: 'flex', alignItems: 'center', justifyContent: 'center',
-                      border: '2px solid var(--surface)', cursor: 'pointer',
-                      transition: 'all 0.15s',
-                    }}
-                    onMouseEnter={e => { e.currentTarget.style.transform = 'scale(1.1)'; }}
-                    onMouseLeave={e => { e.currentTarget.style.transform = ''; }}
-                    >
-                      <Camera size={16} color="var(--surface)" />
-                    </button>
-                  </>
+                  <span>{initials}</span>
                 )}
-                <input ref={fileInputRef} type="file" accept="image/*" onChange={handlePhotoChange} style={{ display: 'none' }} />
+                <button
+                  type="button"
+                  className="personal-info-camera-button"
+                  onClick={handleAvatarUpload}
+                  aria-label="Change profile photo"
+                >
+                  <Camera size={16} aria-hidden="true" />
+                </button>
               </div>
-              <p style={{ fontSize: 13, color: 'var(--ink-3)' }}>Tap to change photo</p>
+              <input
+                ref={fileInputRef}
+                className="personal-info-photo-input"
+                type="file"
+                accept="image/*"
+                onChange={handlePhotoChange}
+              />
+              <p className="personal-info-photo-caption">Tap the camera icon to change your photo</p>
+              {profile.avatar && (
+                <button className="personal-info-remove-photo" type="button" onClick={handleRemoveAvatar}>
+                  <X size={15} aria-hidden="true" /> Remove photo
+                </button>
+              )}
             </div>
 
-            {/* Form Fields */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-              {[
-                { key: 'fullName', label: 'Full Name', type: 'text', placeholder: 'Enter your full name' },
-                { key: 'username', label: 'Username', type: 'text', placeholder: '@username', prefix: '@' },
-                { key: 'bio', label: 'Bio', type: 'textarea', placeholder: 'Tell others about yourself', rows: 3 },
-                { key: 'phone', label: 'Phone Number', type: 'tel', placeholder: '+1 (555) 000-0000' },
-              ].map(field => (
-                <div key={field.key}>
-                  <label style={{ display: 'block', fontSize: 13, fontWeight: 600, color: 'var(--ink-2)', marginBottom: 6 }}>
-                    {field.label}
-                  </label>
-                  {field.type === 'textarea' ? (
-                    <textarea
-                      value={profile[field.key]}
-                      onChange={e => setProfile(prev => ({ ...prev, [field.key]: e.target.value }))}
-                      placeholder={field.placeholder}
-                      rows={field.rows}
-                      style={{
-                        width: '100%', padding: '12px', borderRadius: 10,
-                        border: '1px solid var(--line-1)', fontSize: 15, fontFamily: 'inherit',
-                        boxSizing: 'border-box', resize: 'vertical',
-                        background: 'var(--surface)', color: 'var(--ink-1)',
-                        transition: 'border-color 0.15s',
-                      }}
-                      onFocus={e => { e.currentTarget.style.borderColor = 'var(--accent)'; }}
-                      onBlur={e => { e.currentTarget.style.borderColor = ''; }}
-                    />
-                  ) : (
-                    <div style={{ display: 'flex', alignItems: 'center' }}>
-                      {field.prefix && <span style={{ padding: '0 12px', color: 'var(--ink-4)', fontSize: 15 }}>{field.prefix}</span>}
-                      <input
-                        type={field.type}
+            <div className="personal-info-form">
+              <div className="personal-info-fields">
+                {[
+                  { key: 'fullName', label: 'Full Name', type: 'text', placeholder: 'Enter your full name' },
+                  { key: 'username', label: 'Username', type: 'text', placeholder: '@username', prefix: '@' },
+                  { key: 'bio', label: 'Bio', type: 'textarea', placeholder: 'Tell others about yourself', rows: 3, wide: true },
+                  { key: 'phone', label: 'Phone Number', type: 'tel', placeholder: '+1 (555) 000-0000', wide: true },
+                ].map(field => (
+                  <div className={`personal-info-field${field.wide ? ' is-wide' : ''}`} key={field.key}>
+                    <label htmlFor={`personal-info-${field.key}`}>{field.label}</label>
+                    {field.type === 'textarea' ? (
+                      <textarea
+                        id={`personal-info-${field.key}`}
+                        className="personal-info-input personal-info-textarea"
                         value={profile[field.key]}
                         onChange={e => setProfile(prev => ({ ...prev, [field.key]: e.target.value }))}
                         placeholder={field.placeholder}
-                        style={{
-                          flex: 1, padding: '12px', borderRadius: field.prefix ? '0 10px 10px 0' : 10,
-                          border: '1px solid var(--line-1)', fontSize: 15, boxSizing: 'border-box',
-                          borderLeft: field.prefix ? 'none' : undefined,
-                          background: 'var(--surface)', color: 'var(--ink-1)',
-                          transition: 'border-color 0.15s',
-                        }}
-                        onFocus={e => { e.currentTarget.style.borderColor = 'var(--accent)'; }}
-                        onBlur={e => { e.currentTarget.style.borderColor = ''; }}
+                        rows={field.rows}
                       />
-                    </div>
-                  )}
-                </div>
-              ))}
+                    ) : (
+                      <div className={`personal-info-control${field.prefix ? ' has-prefix' : ''}`}>
+                        {field.prefix && <span className="personal-info-prefix">{field.prefix}</span>}
+                        <input
+                          id={`personal-info-${field.key}`}
+                          className="personal-info-input"
+                          type={field.type}
+                          value={profile[field.key]}
+                          onChange={e => setProfile(prev => ({ ...prev, [field.key]: e.target.value }))}
+                          placeholder={field.placeholder}
+                        />
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
 
               <button
-                className="btn-primary"
+                className="btn-primary personal-info-save"
                 onClick={handleSave}
                 disabled={saving}
-                style={{ marginTop: 8 }}
+                type="button"
               >
                 {saving ? 'Saving...' : 'Save Changes'}
               </button>
             </div>
-          </div>
+          </section>
         )}
 
         {/* Email Tab */}
         {activeTab === 'email' && (
-          <div>
-            <div style={{ marginBottom: 24 }}>
-              <label style={{ display: 'block', fontSize: 13, fontWeight: 600, color: 'var(--ink-2)', marginBottom: 6 }}>
-                Email Address
-              </label>
-              <input
-                type="email"
-                value={profile.email}
-                onChange={e => setProfile(prev => ({ ...prev, email: e.target.value }))}
-                style={{
-                  width: '100%', padding: '12px', borderRadius: 10,
-                  border: '1px solid var(--line-1)', fontSize: 15, boxSizing: 'border-box',
-                  background: 'var(--surface)', color: 'var(--ink-1)',
-                  transition: 'border-color 0.15s',
-                }}
-                onFocus={e => { e.currentTarget.style.borderColor = 'var(--accent)'; }}
-                onBlur={e => { e.currentTarget.style.borderColor = ''; }}
-              />
-              <p style={{ fontSize: 12, color: 'var(--ink-3)', marginTop: 8 }}>
-                We'll send a verification email to the new address.
-              </p>
+          <section
+            className="personal-info-card personal-info-single-card"
+            id="personal-info-panel-email"
+            role="tabpanel"
+            aria-labelledby="personal-info-tab-email"
+            tabIndex={0}
+          >
+            <div className="personal-info-section-heading">
+              <span><Mail size={18} aria-hidden="true" /></span>
+              <h2>Email address</h2>
             </div>
-
-            <button
-              className="btn-primary"
-              onClick={handleSave}
-              disabled={saving}
-            >
-              {saving ? 'Saving...' : 'Save Changes'}
-            </button>
-          </div>
+            <div className="personal-info-single-form">
+              <div className="personal-info-field">
+                <label htmlFor="personal-info-email">Email Address</label>
+                <input
+                  id="personal-info-email"
+                  className="personal-info-input"
+                  type="email"
+                  value={profile.email}
+                  onChange={e => setProfile(prev => ({ ...prev, email: e.target.value }))}
+                />
+                <p className="personal-info-help">We'll send a verification email to the new address.</p>
+              </div>
+              <button
+                className="btn-primary personal-info-save"
+                onClick={handleSave}
+                disabled={saving}
+                type="button"
+              >
+                {saving ? 'Saving...' : 'Save Changes'}
+              </button>
+            </div>
+          </section>
         )}
 
         {/* Location Tab */}
         {activeTab === 'location' && (
-          <div>
-            <div style={{ marginBottom: 24 }}>
-              <label style={{ display: 'block', fontSize: 13, fontWeight: 600, color: 'var(--ink-2)', marginBottom: 6 }}>
-                Current Location
-              </label>
-              <input
-                type="text"
-                value={profile.location}
-                onChange={e => setProfile(prev => ({ ...prev, location: e.target.value }))}
-                placeholder="City, State"
-                style={{
-                  width: '100%', padding: '12px', borderRadius: 10,
-                  border: '1px solid var(--line-1)', fontSize: 15, boxSizing: 'border-box',
-                  background: 'var(--surface)', color: 'var(--ink-1)',
-                  transition: 'border-color 0.15s',
-                }}
-                onFocus={e => { e.currentTarget.style.borderColor = 'var(--accent)'; }}
-                onBlur={e => { e.currentTarget.style.borderColor = ''; }}
-              />
-              <p style={{ fontSize: 12, color: 'var(--ink-3)', marginTop: 8 }}>
-                Used to show nearby items and calculate distances.
-              </p>
+          <section
+            className="personal-info-card personal-info-single-card"
+            id="personal-info-panel-location"
+            role="tabpanel"
+            aria-labelledby="personal-info-tab-location"
+            tabIndex={0}
+          >
+            <div className="personal-info-section-heading">
+              <span><MapPin size={18} aria-hidden="true" /></span>
+              <h2>Location</h2>
             </div>
+            <div className="personal-info-single-form">
+              <div className="personal-info-field">
+                <label htmlFor="personal-info-location">Current Location</label>
+                <input
+                  id="personal-info-location"
+                  className="personal-info-input"
+                  type="text"
+                  value={profile.location}
+                  onChange={e => setProfile(prev => ({ ...prev, location: e.target.value }))}
+                  placeholder="City, State"
+                />
+                <p className="personal-info-help">Used to show nearby items and calculate distances.</p>
+              </div>
 
-            <div style={{ padding: 16, background: 'var(--surface-2)', borderRadius: 10, marginBottom: 16 }}>
-              <p style={{ fontSize: 13, fontWeight: 600, color: 'var(--ink-1)', marginBottom: 8 }}>
-                Location Privacy
-              </p>
-              <label style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer' }}>
-                <input type="checkbox" defaultChecked style={{ width: 20, height: 20, accentColor: 'var(--accent)' }} />
-                <span style={{ fontSize: 14, color: 'var(--ink-2)' }}>Show my city on public profile</span>
-              </label>
+              <div className="personal-info-privacy">
+                <p>Location Privacy</p>
+                <label>
+                  <input type="checkbox" defaultChecked />
+                  <span>Show my city on public profile</span>
+                </label>
+              </div>
+
+              <button
+                className="btn-primary personal-info-save"
+                onClick={handleSave}
+                disabled={saving}
+                type="button"
+              >
+                {saving ? 'Saving...' : 'Save Changes'}
+              </button>
             </div>
-
-            <button
-              className="btn-primary"
-              onClick={handleSave}
-              disabled={saving}
-            >
-              {saving ? 'Saving...' : 'Save Changes'}
-            </button>
-          </div>
+          </section>
         )}
-
-        <div style={{ height: 100 }} />
-      </div>
+      </main>
     </div>
   );
 }

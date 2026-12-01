@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ChevronLeft, Database, Download, Trash2, CheckCircle, AlertCircle, ChevronRight } from 'lucide-react';
-import BackButton from '../../components/BackButton';
+import { Database, Download, Trash2, CheckCircle, AlertCircle, ChevronRight } from 'lucide-react';
+import SettingsPageHeader from './SettingsPageHeader';
 
 export default function DataPermissions() {
   const navigate = useNavigate();
@@ -38,18 +38,10 @@ export default function DataPermissions() {
   };
 
   return (
-    <div className="page" style={{ minHeight: '100vh', background: 'var(--surface-2)' }}>
-      {/* Header */}
-      <div style={{
-        background: 'var(--surface)', padding: '16px 20px',
-        display: 'flex', alignItems: 'center', gap: 12,
-        borderBottom: '1px solid var(--line-1)', position: 'sticky', top: 0, zIndex: 50,
-      }}>
-        <BackButton label="Back to privacy settings" />
-        <span style={{ fontWeight: 700, fontSize: 18, color: 'var(--ink-1)' }}>Data Permissions</span>
-      </div>
+    <div className="page settings-page" style={{ minHeight: '100vh', background: 'var(--surface-2)' }}>
+      <SettingsPageHeader title="Data Permissions" backLabel="Back to privacy settings" />
 
-      <div style={{ padding: '20px' }}>
+      <div className="settings-page-body">
         {saved && (
           <div style={{
             position: 'fixed', top: 80, left: '50%', transform: 'translateX(-50%)', zIndex: 200,

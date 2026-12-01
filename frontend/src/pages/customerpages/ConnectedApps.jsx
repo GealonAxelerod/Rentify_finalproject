@@ -1,7 +1,6 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { ChevronLeft, Shield, X } from 'lucide-react';
-import BackButton from '../../components/BackButton';
+import { Shield, X } from 'lucide-react';
+import SettingsPageHeader from './SettingsPageHeader';
 
 const apps = [
   { id: 1, name: 'Google', desc: 'Sign in & profile sync', connected: 'Jan 2025', scope: 'Profile, Email' },
@@ -9,19 +8,15 @@ const apps = [
 ];
 
 export default function ConnectedApps() {
-  const navigate = useNavigate();
   const [connections, setConnections] = useState(apps);
 
   const revoke = (id) => setConnections(prev => prev.filter(a => a.id !== id));
 
   return (
-    <div className="page" style={{ minHeight: '100vh', background: 'var(--surface-2)' }}>
-      <div style={{ background: 'var(--surface)', padding: '16px 20px', display: 'flex', alignItems: 'center', gap: 12, borderBottom: '1px solid var(--line-1)', position: 'sticky', top: 0, zIndex: 50 }}>
-        <BackButton label="Back to account settings" />
-        <span style={{ fontWeight: 700, fontSize: 18 }}>Connected Apps</span>
-      </div>
+    <div className="page settings-page" style={{ minHeight: '100vh', background: 'var(--surface-2)' }}>
+      <SettingsPageHeader title="Connected Apps" />
 
-      <div style={{ padding: 20 }}>
+      <div className="settings-page-body">
         <div style={{ background: 'var(--accent-softer)', borderRadius: 14, padding: 14, display: 'flex', gap: 10, alignItems: 'flex-start', marginBottom: 20 }}>
           <Shield size={20} color="var(--accent)" style={{ flexShrink: 0, marginTop: 2 }} />
           <p style={{ fontSize: 13, color: 'var(--accent)', lineHeight: 1.5 }}>

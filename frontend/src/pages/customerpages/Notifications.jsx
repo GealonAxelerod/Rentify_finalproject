@@ -2,6 +2,7 @@ import { Bell, Trash2, XCircle, AlertTriangle } from 'lucide-react';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { useApp } from '../../contexts/AppContext';
 import BackButton from '../../components/BackButton';
+import './SettingsPages.css';
 
 export default function Notifications() {
   const {
@@ -67,53 +68,24 @@ export default function Notifications() {
   };
 
   return (
-    <div className="page" onClick={closeContext}>
-      {/* Header */}
-      <div style={{
-        background: 'var(--surface)',
-        padding: '16px 20px',
-        display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-        borderBottom: '1px solid var(--border)',
-        position: 'sticky', top: 0, zIndex: 50,
-      }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+    <div className="page settings-page notifications-page" onClick={closeContext}>
+      <header className="home-section settings-page-header notifications-page-header">
+        <div className="search-title-row settings-page-title-row">
           <BackButton label="Back to previous page" />
-          <h1 style={{ fontSize: 20, fontWeight: 700, color: 'var(--ink-1)' }}>Notifications</h1>
+          <h1>Notifications</h1>
         </div>
         {notifications.some(n => !n.read) && (
-          <button
-            onClick={markAllNotificationsRead}
-            style={{
-              fontSize: 13, color: 'var(--primary)', fontWeight: 600,
-              background: 'none', border: 'none', cursor: 'pointer',
-              padding: '6px 10px', borderRadius: 8,
-              transition: 'background 0.15s',
-            }}
-            onMouseEnter={e => e.currentTarget.style.background = 'var(--accent-soft)'}
-            onMouseLeave={e => e.currentTarget.style.background = 'none'}
-          >
+          <button className="notifications-page-action" onClick={markAllNotificationsRead} type="button">
             Mark all read
           </button>
         )}
-      </div>
+      </header>
 
-      <div style={{ padding: '16px 20px' }}>
-
+      <main className="notifications-content">
         {/* Clear All button */}
         {notifications.length > 0 && !showClearConfirm && (
-          <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: 12 }}>
-            <button
-              onClick={() => setShowClearConfirm(true)}
-              style={{
-                display: 'flex', alignItems: 'center', gap: 5,
-                fontSize: 13, color: 'var(--danger)', fontWeight: 500,
-                background: 'none', border: 'none', cursor: 'pointer',
-                padding: '6px 10px', borderRadius: 8,
-                transition: 'background 0.15s',
-              }}
-              onMouseEnter={e => e.currentTarget.style.background = 'var(--danger-soft)'}
-              onMouseLeave={e => e.currentTarget.style.background = 'none'}
-            >
+          <div className="notifications-clear-actions">
+            <button className="notifications-clear-button" onClick={() => setShowClearConfirm(true)} type="button">
               <Trash2 size={14} /> Clear all
             </button>
           </div>
@@ -121,11 +93,7 @@ export default function Notifications() {
 
         {/* Clear All confirmation */}
         {showClearConfirm && (
-          <div style={{
-            padding: 16, background: 'var(--danger-soft)', borderRadius: 12,
-            border: '1px solid var(--danger-line)', marginBottom: 16,
-            display: 'flex', flexDirection: 'column', gap: 12,
-          }}>
+          <div className="notifications-clear-confirm">
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
               <XCircle size={20} color="var(--danger)" />
               <span style={{ fontSize: 14, fontWeight: 600, color: 'var(--ink-1)' }}>
@@ -159,17 +127,18 @@ export default function Notifications() {
           </div>
         )}
 
-        {/* Empty state */}
-        {notifications.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '60px 20px' }}>
-            <Bell size={48} color="var(--ink-4)" style={{ margin: '0 auto 16px' }} />
-            <p style={{ color: 'var(--secondary-text)', fontWeight: 600 }}>No notifications</p>
-            <p style={{ color: 'var(--ink-4)', fontSize: 13, marginTop: 4 }}>You're all caught up!</p>
-          </div>
-        ) : (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-            {notifications.map(notif => (
-              <div key={notif.id}>
+        <section className="settings-section-card notifications-list-card">
+          <h2 className="notifications-list-heading">All Notifications</h2>
+          {notifications.length === 0 ? (
+            <div className="notifications-empty-state">
+              <Bell className="notifications-empty-icon" size={44} aria-hidden="true" />
+              <p className="notifications-empty-title">No notifications</p>
+              <p className="notifications-empty-description">You're all caught up!</p>
+            </div>
+          ) : (
+            <div className="notifications-list">
+              {notifications.map(notif => (
+                <div key={notif.id}>
                 {/* Notification row */}
                 <div
                   onClick={() => { markNotificationRead(notif.id); setDeleteConfirmId(null); }}
@@ -284,11 +253,12 @@ export default function Notifications() {
                     </div>
                   </div>
                 )}
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+      </main>
 
       {/* Right-click context menu */}
       {contextMenu && (

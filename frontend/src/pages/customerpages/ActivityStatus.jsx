@@ -1,9 +1,8 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { ChevronLeft, Eye, EyeOff, Clock, CheckCircle } from 'lucide-react';
+import { Eye, EyeOff, Clock, CheckCircle } from 'lucide-react';
+import SettingsPageHeader from './SettingsPageHeader';
 
 export default function ActivityStatus() {
-  const navigate = useNavigate();
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [status, setStatus] = useState('on'); // on, off
@@ -29,22 +28,10 @@ export default function ActivityStatus() {
   ];
 
   return (
-    <div className="page" style={{ minHeight: '100vh', background: 'var(--surface-2)' }}>
-      {/* Header */}
-      <div style={{
-        background: 'var(--surface)', padding: '16px 20px',
-        display: 'flex', alignItems: 'center', gap: 12,
-        borderBottom: '1px solid var(--line-1)', position: 'sticky', top: 0, zIndex: 50,
-      }}>
-        <button onClick={() => navigate(-1)} style={{ padding: 4, transition: 'all 0.15s' }}
-          onMouseEnter={e => { e.currentTarget.style.transform = 'scale(1.05)'; }}
-          onMouseLeave={e => { e.currentTarget.style.transform = ''; }}>
-          <ChevronLeft size={24} color="var(--ink-1)" />
-        </button>
-        <span style={{ fontWeight: 700, fontSize: 18, color: 'var(--ink-1)' }}>Activity Status</span>
-      </div>
+    <div className="page settings-page" style={{ minHeight: '100vh', background: 'var(--surface-2)' }}>
+      <SettingsPageHeader title="Activity Status" />
 
-      <div style={{ padding: '20px' }}>
+      <div className="settings-page-body">
         {saved && (
           <div style={{
             position: 'fixed', top: 80, left: '50%', transform: 'translateX(-50%)', zIndex: 200,

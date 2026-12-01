@@ -1,21 +1,16 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { ChevronLeft, ShieldCheck, QrCode, Smartphone, MessageSquare, CheckCircle } from 'lucide-react';
-import BackButton from '../../components/BackButton';
+import { ShieldCheck, QrCode, Smartphone, MessageSquare, CheckCircle } from 'lucide-react';
+import SettingsPageHeader from './SettingsPageHeader';
 
 export default function TwoFactorAuth() {
-  const navigate = useNavigate();
   const [enabled, setEnabled] = useState(false);
   const [method, setMethod] = useState('app');
 
   return (
-    <div className="page" style={{ minHeight: '100vh', background: 'var(--surface-2)' }}>
-      <div style={{ background: 'var(--surface)', padding: '16px 20px', display: 'flex', alignItems: 'center', gap: 12, borderBottom: '1px solid var(--line-1)', position: 'sticky', top: 0, zIndex: 50 }}>
-        <BackButton label="Back to account settings" />
-        <span style={{ fontWeight: 700, fontSize: 18 }}>Two-Factor Authentication</span>
-      </div>
+    <div className="page settings-page" style={{ minHeight: '100vh', background: 'var(--surface-2)' }}>
+      <SettingsPageHeader title="Two-Factor Authentication" />
 
-      <div style={{ padding: 20 }}>
+      <div className="settings-page-body">
         <div style={{ background: 'var(--surface)', borderRadius: 16, border: '1px solid var(--line-1)', overflow: 'hidden', marginBottom: 16 }}>
           <div style={{ padding: 20 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>

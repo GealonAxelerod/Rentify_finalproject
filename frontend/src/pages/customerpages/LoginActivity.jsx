@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { ChevronLeft, Monitor, Smartphone, ShieldCheck, Laptop, Globe, CheckCircle } from 'lucide-react';
+import { Monitor, Smartphone, ShieldCheck, Laptop, Globe, CheckCircle } from 'lucide-react';
 import { useApp } from '../../contexts/AppContext';
+import SettingsPageHeader from './SettingsPageHeader';
 
 const sessions = [
   { id: 1, device: 'Current session', icon: Monitor, os: 'Windows 11 · Chrome 126', location: 'Berlin, Germany', ip: '88.214.6.12', last: 'Now', current: true },
@@ -10,7 +10,6 @@ const sessions = [
 ];
 
 export default function LoginActivity() {
-  const navigate = useNavigate();
   const { addNotification } = useApp();
   const [signedOut, setSignedOut] = useState({});
 
@@ -24,17 +23,10 @@ export default function LoginActivity() {
   };
 
   return (
-    <div className="page" style={{ minHeight: '100vh', background: 'var(--surface-2)' }}>
-      <div style={{ background: 'var(--surface)', padding: '16px 20px', display: 'flex', alignItems: 'center', gap: 12, borderBottom: '1px solid var(--line-1)', position: 'sticky', top: 0, zIndex: 50 }}>
-        <button onClick={() => navigate(-1)} style={{ padding: 4, transition: 'all 0.15s' }}
-          onMouseEnter={e => { e.currentTarget.style.transform = 'scale(1.05)'; }}
-          onMouseLeave={e => { e.currentTarget.style.transform = ''; }}>
-          <ChevronLeft size={24} color="var(--ink-1)" />
-        </button>
-        <span style={{ fontWeight: 700, fontSize: 18 }}>Login Activity</span>
-      </div>
+    <div className="page settings-page" style={{ minHeight: '100vh', background: 'var(--surface-2)' }}>
+      <SettingsPageHeader title="Login Activity" />
 
-      <div style={{ padding: 20 }}>
+      <div className="settings-page-body">
         <div style={{ background: 'var(--accent-softer)', borderRadius: 14, padding: 14, display: 'flex', gap: 10, alignItems: 'flex-start', marginBottom: 20 }}>
           <ShieldCheck size={20} color="var(--accent)" style={{ flexShrink: 0, marginTop: 2 }} />
           <p style={{ fontSize: 13, color: 'var(--accent)', lineHeight: 1.5 }}>

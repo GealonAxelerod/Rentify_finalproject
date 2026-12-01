@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ChevronLeft, AlertTriangle, XCircle, User } from 'lucide-react';
-import BackButton from '../../components/BackButton';
+import { AlertTriangle, XCircle, User } from 'lucide-react';
+import SettingsPageHeader from './SettingsPageHeader';
 
 export default function DeleteAccount() {
   const navigate = useNavigate();
@@ -18,13 +18,10 @@ export default function DeleteAccount() {
   };
 
   return (
-    <div className="page" style={{ minHeight: '100vh', background: 'var(--surface-2)' }}>
-      <div style={{ background: 'var(--surface)', padding: '16px 20px', display: 'flex', alignItems: 'center', gap: 12, borderBottom: '1px solid var(--line-1)', position: 'sticky', top: 0, zIndex: 50 }}>
-        <BackButton label="Back to account settings" />
-        <span style={{ fontWeight: 700, fontSize: 18, color: 'var(--ink-1)' }}>Delete Account</span>
-      </div>
+    <div className="page settings-page" style={{ minHeight: '100vh', background: 'var(--surface-2)' }}>
+      <SettingsPageHeader title="Delete Account" />
 
-      <div style={{ padding: 20 }}>
+      <div className="settings-page-body">
         <div style={{ background: 'var(--surface)', borderRadius: 16, border: '1px solid var(--danger-line)', overflow: 'hidden', marginBottom: 16 }}>
           <div style={{ background: 'var(--danger-soft)', padding: 20, display: 'flex', alignItems: 'center', gap: 14 }}>
             <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'var(--danger-softer)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
