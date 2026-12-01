@@ -9,7 +9,6 @@ export default function Profile() {
   const navigate = useNavigate();
   const { logout, user, updateUser, rentals, favorites } = useApp();
   const fileInputRef = useRef(null);
-  const logoutTriggerRef = useRef(null);
   const logoutCancelRef = useRef(null);
   const logoutModalRef = useRef(null);
   const [editMode, setEditMode] = useState(false);
@@ -237,7 +236,6 @@ export default function Profile() {
           <ChevronRight className="profile-nav-chevron" size={18} aria-hidden="true" />
         </button>
         <button
-          ref={logoutTriggerRef}
           className="profile-danger-row profile-logout-row"
           onClick={() => setLogoutConfirmationOpen(true)}
           type="button"
