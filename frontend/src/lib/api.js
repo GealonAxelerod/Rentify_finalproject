@@ -1,7 +1,10 @@
 import { mockItems } from '../data/mockData'
 import { resolveApiConfig } from './apiConfig'
 
-const appConfig = resolveApiConfig(import.meta.env || {})
+const appConfig = resolveApiConfig({
+  VITE_API_BASE_URL: import.meta.env?.VITE_API_BASE_URL,
+  VITE_DEMO_MODE: import.meta.env?.VITE_DEMO_MODE,
+})
 export const API_BASE_URL = appConfig.apiBaseUrl
 export const isDemoMode = appConfig.demoMode
 
