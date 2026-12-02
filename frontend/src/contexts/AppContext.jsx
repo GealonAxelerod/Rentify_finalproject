@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import { mockItems, mockNotifications, mockRentals } from '../data/mockData';
 import { apiFetch, isDemoMode } from '../lib/api';
+import { getApiErrorMessage } from '../lib/apiErrors';
 
 const AppContext = createContext();
 
@@ -69,11 +70,10 @@ export function AppProvider({ children }) {
   });
   const [favorites, setFavorites] = useState(readStoredFavorites);
   const [rentals, setRentals] = useState(() => [
-    ...Object.values(mockRentals).flat(),
-    ...readStoredRentals(),
+    ...(isDemoMode ? [...Object.values(mockRentals).flat(), ...readStoredRentals()] : []),
   ]);
   const [notifications, setNotifications] = useState(isDemoMode ? mockNotifications : []);
-  const [items, setItems] = useState(mockItems);
+  const [items, setItems] = useState(isDemoMode ? mockItems : []);
   const [cart, setCart] = useState(readStoredCart);
   const [theme, setTheme] = useState(() => {
     const stored = localStorage.getItem('rentify_theme');
@@ -84,9 +84,21 @@ export function AppProvider({ children }) {
 
   useEffect(() => {
     apiFetch('/api/items')
-      .then(response => response.ok ? response.json() : Promise.reject())
+      .then(async response => {
+        if (!response.ok) {
+          throw new Error(await getApiErrorMessage(response, 'Unable to load listings.'));
+        }
+        return response.json();
+      })
       .then(setItems)
-      .catch(() => setItems(mockItems));
+      .catch(error => {
+        if (isDemoMode) {
+          setItems(mockItems);
+          return;
+        }
+        setItems([]);
+        console.error('Unable to load listings from the API.', error);
+      });
   }, []);
 
   useEffect(() => {
@@ -103,14 +115,14 @@ export function AppProvider({ children }) {
       body: JSON.stringify({ email, password }),
     });
     const data = await response.json();
-    if (!response.ok) throw new Error(data.error);
-    setUser(data.user);
+    if (!response.ok) throw new Error(data.error || data.message || 'Unable to sign in.');
+    setUser(data.user ?? data.User);
     setIsLoggedIn(true);
     localStorage.removeItem('rentify_user');
     sessionStorage.removeItem('rentify_user');
-    (remember ? localStorage : sessionStorage).setItem('rentify_user', JSON.stringify(data.user));
+    (remember ? localStorage : sessionStorage).setItem('rentify_user', JSON.stringify(data.user ?? data.User));
     // Record last login time
-    upsertLoginLog(data.user.email, 'lastLogin', new Date().toISOString());
+    upsertLoginLog(data.User?.email, 'lastLogin', new Date().toISOString());
   };
 
   const updateUser = (updates) => {
@@ -132,8 +144,8 @@ export function AppProvider({ children }) {
       body: JSON.stringify({ name, email, password }),
     });
     const data = await response.json();
-    if (!response.ok) throw new Error(data.error);
-    return data.user;
+    if (!response.ok) throw new Error(data.error || data.message || 'Unable to create the account.');
+    return data.User;
   };
 
   const logout = () => {
@@ -186,11 +198,12 @@ export function AppProvider({ children }) {
   const addRental = (rental) => {
     const newRental = {
       ...rental,
-      item: rental.item.title,
-      image: rental.item.image,
+      item: rental.itemTitle || rental.item.title,
+      itemId: rental.itemId || rental.item.id,
+      image: rental.image || rental.item.image,
       startDate: new Date(rental.startDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
       endDate: new Date(rental.endDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
-      status: 'upcoming',
+      status: rental.status || 'upcoming',
     };
     setRentals(prev => {
       const next = [newRental, ...prev];

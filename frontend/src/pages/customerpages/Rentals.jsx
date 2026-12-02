@@ -1,20 +1,15 @@
 import "./Rentals.css";
-import { useState } from "react";
-
-const initialRows = [
-  ["RL001", "Digital Camera", "Mika Santos", "₱500/day", "Pending"],
-  ["RL002", "Mountain Bike", "John Reyes", "₱350/day", "Approved"],
-  ["RL003", "Camping Tent", "Aira Cruz", "₱250/day", "Pending"],
-  ["RL004", "Laptop", "Mark Dela", "₱800/day", "Approved"],
-  ["RL005", "Projector", "Nina Flores", "₱600/day", "Rejected"],
-];
+import { useState, useEffect } from "react";
+import { apiFetch } from "../../lib/api";
 
 export default function Rentals() {
-  const [rows, setRows] = useState(initialRows);
+  const [rows, setRows] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState("All statuses");
   const [showAddForm, setShowAddForm] = useState(false);
   const [selectedListing, setSelectedListing] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   const [newListing, setNewListing] = useState({
     item: "",
@@ -22,6 +17,39 @@ export default function Rentals() {
     price: "",
     status: "Pending",
   });
+
+  useEffect(() => {
+    fetchItems();
+  }, []);
+
+  const fetchItems = async () => {
+    setIsLoading(true);
+    setError(null);
+    try {
+      const response = await apiFetch("/api/admin/items");
+      if (response.ok) {
+        const items = await response.json();
+        // Convert API responses to table row format: [ID, Item, Owner, Price, Status]
+        const rowItems = items.map((item) => [
+          item.id.toString(),
+          item.title,
+          item.owner,
+          item.pricePeriod || "₱0/day",
+          item.isActive ? (item.isFeatured ? "Active" : "Pending") : "Rejected",
+        ]);
+        setRows(rowItems);
+      } else {
+        const err = await response.json();
+        setError(err.error || "Failed to load listings");
+        setRows([]);
+      }
+    } catch (e) {
+      setError(e.message || "Failed to load listings");
+      setRows([]);
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   const filteredRows = rows.filter((row) => {
     const matchesSearch = row
@@ -36,18 +64,27 @@ export default function Rentals() {
     return matchesSearch && matchesStatus;
   });
 
-  const handleAddListing = (e) => {
+  const handleAddListing = async (e) => {
     e.preventDefault();
 
-    const newRow = [
-      `RL${String(Date.now()).slice(-6)}`,
-      newListing.item.trim(),
-      newListing.owner.trim(),
-      newListing.price.trim(),
-      newListing.status,
-    ];
-
-    setRows((prev) => [...prev, newRow]);
+    try {
+      await apiFetch("/api/admin/items", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: newListing.item.trim(),
+          owner: newListing.owner.trim(),
+          price: newListing.price.trim(),
+          pricePeriod: "/day",
+          isFeatured: false,
+          isActive: true,
+        }),
+      });
+      await fetchItems();
+    } catch (e) {
+      setError(e.message || "Failed to create listing");
+      return;
+    }
 
     setNewListing({
       item: "",
@@ -59,38 +96,66 @@ export default function Rentals() {
     setShowAddForm(false);
   };
   const handleReview = (row) => {
-  setSelectedListing(row);
-};
+    setSelectedListing(row);
+  };
 
-const handleUpdateStatus = (newStatus) => {
-  setRows((prev) =>
-    prev.map((row) =>
-      row[0] === selectedListing[0]
-        ? [...row.slice(0, 4), newStatus]
-        : row
-    )
-  );
+  const handleUpdateStatus = (newStatus) => {
+    setRows((prev) =>
+      prev.map((row) =>
+        row[0] === selectedListing?.[0]
+          ? [...row.slice(0, 4), newStatus]
+          : row
+      )
+    );
 
-  setSelectedListing(null);
-};
+    setSelectedListing(null);
+  };
+
+  if (isLoading) {
+    return (
+      <section className="page">
+        <div className="page-title">
+          <div>
+            <h1>Rental Listings</h1>
+            <p>Review and manage items listed for rent.</p>
+          </div>
+        </div>
+        <div className="loading">Loading listings...</div>
+      </section>
+    );
+  }
+
+  if (error) {
+    return (
+      <section className="page">
+        <div className="page-title">
+          <div>
+            <h1>Rental Listings</h1>
+            <p>Review and manage items listed for rent.</p>
+          </div>
+        </div>
+        <div className="error">{error}</div>
+      </section>
+    );
+  }
 
   return (
     <section className="page">
-      
+
       <div className="page-title">
         <div>
           <h1>Rental Listings</h1>
           <p>Review and manage items listed for rent.</p>
         </div>
-
-        <button className="primary" onClick={() => setShowAddForm(true)}>
-          + Add listing
-        </button>
       </div>
 
+      <button className="primary" onClick={() => setShowAddForm(true)}>
+        + Add listing
+      </button>
+
       {showAddForm && (
-  <div className="rentals-modal-overlay">
-    <div className="rentals-form-panel">
+      <div className="rentals-modal-overlay">
+        <div className="rentals-form-panel">
           <h2>Add New Listing</h2>
 
           <form onSubmit={handleAddListing}>
@@ -141,57 +206,59 @@ const handleUpdateStatus = (newStatus) => {
 
             <div className="rentals-form-actions">
               <button type="submit" className="rentals-save-btn">
-  Save Listing
-</button>
+                Save Listing
+              </button>
 
               <button
-  type="button"
-  className="rentals-cancel-btn"
-  onClick={() => setShowAddForm(false)}
->
-  Cancel
-</button>
+                type="button"
+                className="rentals-cancel-btn"
+                onClick={() => setShowAddForm(false)}
+              >
+                Cancel
+              </button>
             </div>
           </form>
         </div>
-  </div>
-)}
-    {selectedListing && (
-  <div className="rentals-modal-overlay">
-    <div className="rentals-review-panel">
-    <h2>Review Listing</h2>
-
-    <p><strong>Listing ID:</strong> {selectedListing[0]}</p>
-    <p><strong>Item:</strong> {selectedListing[1]}</p>
-    <p><strong>Owner:</strong> {selectedListing[2]}</p>
-    <p><strong>Rental Price:</strong> {selectedListing[3]}</p>
-    <p><strong>Status:</strong> {selectedListing[4]}</p>
-
-    <div className="rentals-review-actions">
-      <button
-  className="rentals-approve-btn"
-  onClick={() => handleUpdateStatus("Approved")}
->
-  Approve
-</button>
-
-      <button
-  className="rentals-reject-btn"
-  onClick={() => handleUpdateStatus("Rejected")}
->
-  Reject
-</button>
-
-      <button
-  className="rentals-close-btn"
-  onClick={() => setSelectedListing(null)}
->
-  Close
-</button>
-    </div>
       </div>
-  </div>
-)}
+    )}
+
+    {selectedListing ? (
+      <div className="rentals-modal-overlay">
+        <div className="rentals-review-panel">
+          <h2>Review Listing</h2>
+
+          <p><strong>Listing ID:</strong> {selectedListing[0]}</p>
+          <p><strong>Item:</strong> {selectedListing[1]}</p>
+          <p><strong>Owner:</strong> {selectedListing[2]}</p>
+          <p><strong>Rental Price:</strong> {selectedListing[3]}</p>
+          <p><strong>Status:</strong> {selectedListing[4]}</p>
+
+          <div className="rentals-review-actions">
+            <button
+              className="rentals-approve-btn"
+              onClick={() => handleUpdateStatus("Approved")}
+            >
+              Approve
+            </button>
+
+            <button
+              className="rentals-reject-btn"
+              onClick={() => handleUpdateStatus("Rejected")}
+            >
+              Reject
+            </button>
+
+            <button
+              className="rentals-close-btn"
+              onClick={() => setSelectedListing(null)}
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    ) : null}
+
       <div className="panel table-panel">
         <div className="toolbar">
           <input
@@ -242,11 +309,11 @@ const handleUpdateStatus = (newStatus) => {
 
                   <td>
                     <button
-                    className="textbtn"
-                    onClick={() => handleReview(row)}
-                  >
-                    Review
-                  </button>
+                      className="textbtn"
+                      onClick={() => handleReview(row)}
+                    >
+                      Review
+                    </button>
                   </td>
                 </tr>
               ))

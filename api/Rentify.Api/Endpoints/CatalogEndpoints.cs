@@ -9,8 +9,15 @@ public static class CatalogEndpoints
 {
     public static IEndpointRouteBuilder MapCatalogEndpoints(this IEndpointRouteBuilder endpoints)
     {
-        endpoints.MapGet("/api/items", GetItemsAsync);
-        endpoints.MapGet("/api/items/{id:int}", GetItemAsync);
+        endpoints.MapGet("/api/items", GetItemsAsync)
+            .WithTags("Catalog")
+            .WithSummary("List available rental items")
+            .Produces<IReadOnlyList<ItemResponse>>();
+        endpoints.MapGet("/api/items/{id:int}", GetItemAsync)
+            .WithTags("Catalog")
+            .WithSummary("Get a rental item")
+            .Produces<ItemResponse>()
+            .Produces(StatusCodes.Status404NotFound);
         return endpoints;
     }
 
@@ -46,7 +53,7 @@ public static class CatalogEndpoints
         return Results.Ok(items[0]);
     }
 
-    private static async Task<IReadOnlyList<ItemResponse>> BuildResponsesAsync(
+    public static async Task<IReadOnlyList<ItemResponse>> BuildResponsesAsync(
         RentifyDbContext db,
         IReadOnlyList<LegacyListing> listings,
         CancellationToken cancellationToken)
@@ -67,7 +74,7 @@ public static class CatalogEndpoints
         var categories = await db.Categories.AsNoTracking()
             .Where(category => categoryIds.Contains(category.Id))
             .ToDictionaryAsync(category => category.Id, cancellationToken);
-        var owners = await db.AdminUsers.AsNoTracking()
+        var owners = await db.Users.AsNoTracking()
             .Where(owner => ownerIds.Contains(owner.Id))
             .ToDictionaryAsync(owner => owner.Id, cancellationToken);
         var images = await db.ItemImages.AsNoTracking()

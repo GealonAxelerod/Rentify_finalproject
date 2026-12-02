@@ -9,9 +9,20 @@ public static class RentalEndpoints
 {
     public static IEndpointRouteBuilder MapRentalEndpoints(this IEndpointRouteBuilder endpoints)
     {
-        var group = endpoints.MapGroup("/api/rentals").RequireAuthorization();
-        group.MapPost("/", CreateAsync);
-        group.MapGet("/", GetForCustomerAsync);
+        var group = endpoints.MapGroup("/api/rentals")
+            .RequireAuthorization()
+            .WithTags("Rentals");
+        group.MapPost("/", CreateAsync)
+            .WithSummary("Create a rental reservation")
+            .WithDescription("Accepts item IDs, dates, and a payment method; prices and fees are calculated by the server.")
+            .Produces<RentalCollectionResponse>(StatusCodes.Status201Created)
+            .ProducesValidationProblem()
+            .Produces(StatusCodes.Status401Unauthorized)
+            .Produces(StatusCodes.Status409Conflict);
+        group.MapGet("/", GetForCustomerAsync)
+            .WithSummary("List the current customer's rentals")
+            .Produces<RentalCollectionResponse>()
+            .Produces(StatusCodes.Status401Unauthorized);
         return endpoints;
     }
 

@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "c:\\Users\\Xander\\Rentify_finalproject\\Rentify_finalproject\\api\\Rentify.Api.Tests\\Rentify.Api.Tests.csproj": {}
+    "C:\\Users\\Xander\\Rentify_finalproject\\Rentify_finalproject\\api\\Rentify.Api.Tests\\Rentify.Api.Tests.csproj": {}
   },
   "projects": {
-    "c:\\Users\\Xander\\Rentify_finalproject\\Rentify_finalproject\\api\\Rentify.Api.Tests\\Rentify.Api.Tests.csproj": {
+    "C:\\Users\\Xander\\Rentify_finalproject\\Rentify_finalproject\\api\\Rentify.Api.Tests\\Rentify.Api.Tests.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "c:\\Users\\Xander\\Rentify_finalproject\\Rentify_finalproject\\api\\Rentify.Api.Tests\\Rentify.Api.Tests.csproj",
+        "projectUniqueName": "C:\\Users\\Xander\\Rentify_finalproject\\Rentify_finalproject\\api\\Rentify.Api.Tests\\Rentify.Api.Tests.csproj",
         "projectName": "Rentify.Api.Tests",
-        "projectPath": "c:\\Users\\Xander\\Rentify_finalproject\\Rentify_finalproject\\api\\Rentify.Api.Tests\\Rentify.Api.Tests.csproj",
+        "projectPath": "C:\\Users\\Xander\\Rentify_finalproject\\Rentify_finalproject\\api\\Rentify.Api.Tests\\Rentify.Api.Tests.csproj",
         "packagesPath": "C:\\Users\\Xander\\.nuget\\packages\\",
-        "outputPath": "c:\\Users\\Xander\\Rentify_finalproject\\Rentify_finalproject\\api\\Rentify.Api.Tests\\obj\\",
+        "outputPath": "C:\\Users\\Xander\\Rentify_finalproject\\Rentify_finalproject\\api\\Rentify.Api.Tests\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Xander\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -27,8 +27,8 @@
             "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {
-              "c:\\Users\\Xander\\Rentify_finalproject\\Rentify_finalproject\\api\\Rentify.Api\\Rentify.Api.csproj": {
-                "projectPath": "c:\\Users\\Xander\\Rentify_finalproject\\Rentify_finalproject\\api\\Rentify.Api\\Rentify.Api.csproj"
+              "C:\\Users\\Xander\\Rentify_finalproject\\Rentify_finalproject\\api\\Rentify.Api\\Rentify.Api.csproj": {
+                "projectPath": "C:\\Users\\Xander\\Rentify_finalproject\\Rentify_finalproject\\api\\Rentify.Api\\Rentify.Api.csproj"
               }
             }
           }
@@ -367,14 +367,14 @@
         }
       }
     },
-    "c:\\Users\\Xander\\Rentify_finalproject\\Rentify_finalproject\\api\\Rentify.Api\\Rentify.Api.csproj": {
+    "C:\\Users\\Xander\\Rentify_finalproject\\Rentify_finalproject\\api\\Rentify.Api\\Rentify.Api.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "c:\\Users\\Xander\\Rentify_finalproject\\Rentify_finalproject\\api\\Rentify.Api\\Rentify.Api.csproj",
+        "projectUniqueName": "C:\\Users\\Xander\\Rentify_finalproject\\Rentify_finalproject\\api\\Rentify.Api\\Rentify.Api.csproj",
         "projectName": "Rentify.Api",
-        "projectPath": "c:\\Users\\Xander\\Rentify_finalproject\\Rentify_finalproject\\api\\Rentify.Api\\Rentify.Api.csproj",
+        "projectPath": "C:\\Users\\Xander\\Rentify_finalproject\\Rentify_finalproject\\api\\Rentify.Api\\Rentify.Api.csproj",
         "packagesPath": "C:\\Users\\Xander\\.nuget\\packages\\",
-        "outputPath": "c:\\Users\\Xander\\Rentify_finalproject\\Rentify_finalproject\\api\\Rentify.Api\\obj\\",
+        "outputPath": "C:\\Users\\Xander\\Rentify_finalproject\\Rentify_finalproject\\api\\Rentify.Api\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Xander\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -418,6 +418,10 @@
             "Microsoft.EntityFrameworkCore.SqlServer": {
               "target": "Package",
               "version": "[10.0.0, )"
+            },
+            "Swashbuckle.AspNetCore": {
+              "target": "Package",
+              "version": "[10.3.1, )"
             },
             "System.Security.Cryptography.Pkcs": {
               "target": "Package",

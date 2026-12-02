@@ -2,13 +2,33 @@ using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.OpenApi;
 using Rentify.Api.Data;
 using Rentify.Api.Data.Entities;
 using Rentify.Api.Endpoints;
+using Rentify.Api.OpenApi;
 using Rentify.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
+var corsOrigins = builder.Configuration.GetSection("Cors:Origins").Get<string[]>()
+    ?? ["http://localhost:5173", "http://127.0.0.1:5173"];
+builder.Services.AddCors(options => options.AddPolicy("Frontend", policy => policy
+    .WithOrigins(corsOrigins)
+    .AllowAnyHeader()
+    .AllowAnyMethod()
+    .AllowCredentials()));
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen(options =>
+{
+    options.SwaggerDoc("v1", new OpenApiInfo
+    {
+        Title = "Rentify API",
+        Version = "v1",
+        Description = "Development verification interface for Rentify's customer, catalog, and rental APIs."
+    });
+    options.OperationFilter<AntiforgeryHeaderOperationFilter>();
+});
 builder.Services.AddDbContext<RentifyDbContext>((services, options) =>
 {
     var connectionString = services.GetRequiredService<IConfiguration>()
@@ -24,7 +44,7 @@ builder.Services.AddAntiforgery(options =>
     options.HeaderName = "X-CSRF-TOKEN";
     options.Cookie.Name = "Rentify.Antiforgery";
     options.Cookie.HttpOnly = true;
-    options.Cookie.SameSite = SameSiteMode.Strict;
+    options.Cookie.SameSite = SameSiteMode.Lax;
     options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
 });
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
@@ -51,12 +71,20 @@ builder.Services.AddAuthorization();
 
 var app = builder.Build();
 
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
+
 app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
+app.UseCors("Frontend");
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapCatalogEndpoints();
 app.MapAuthEndpoints();
 app.MapRentalEndpoints();
+app.MapAdminEndpoints();
 
 app.Run();
 

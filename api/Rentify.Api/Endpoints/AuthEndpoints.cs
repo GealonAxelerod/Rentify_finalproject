@@ -16,12 +16,31 @@ public static class AuthEndpoints
 {
     public static IEndpointRouteBuilder MapAuthEndpoints(this IEndpointRouteBuilder endpoints)
     {
-        var group = endpoints.MapGroup("/api/auth");
-        group.MapGet("/csrf", GetCsrfToken);
-        group.MapPost("/register", RegisterAsync).AllowAnonymous();
-        group.MapPost("/login", LoginAsync).AllowAnonymous();
-        group.MapGet("/me", GetCurrentUserAsync).RequireAuthorization();
-        group.MapPost("/logout", LogoutAsync).RequireAuthorization();
+        var group = endpoints.MapGroup("/api/auth").WithTags("Authentication");
+        group.MapPost("/admin-login", AdminLoginAsync).AllowAnonymous()
+            .WithSummary("Sign in as an admin")
+            .Produces<AdminLoginResponse>()
+            .ProducesValidationProblem()
+            .Produces(StatusCodes.Status401Unauthorized);
+        group.MapGet("/csrf", GetCsrfToken)
+            .WithSummary("Get an antiforgery request token")
+            .WithDescription("Call before a state-changing request and send the returned token in X-CSRF-TOKEN.");
+        group.MapPost("/register", RegisterAsync).AllowAnonymous()
+            .WithSummary("Create a customer account")
+            .Produces<CustomerResponse>(StatusCodes.Status201Created)
+            .ProducesValidationProblem()
+            .Produces(StatusCodes.Status409Conflict);
+        group.MapPost("/login", LoginAsync).AllowAnonymous()
+            .WithSummary("Sign in with a customer account")
+            .Produces<CustomerResponse>()
+            .ProducesValidationProblem()
+            .Produces(StatusCodes.Status401Unauthorized);
+        group.MapGet("/me", GetCurrentUserAsync).RequireAuthorization()
+            .WithSummary("Get the current customer");
+        group.MapPost("/logout", LogoutAsync).RequireAuthorization()
+            .WithSummary("Sign out the current customer")
+            .Produces(StatusCodes.Status200OK)
+            .Produces(StatusCodes.Status401Unauthorized);
         return endpoints;
     }
 
@@ -86,7 +105,6 @@ public static class AuthEndpoints
         {
             FullName = name!,
             Email = email!,
-            PasswordHash = string.Empty,
             Status = "active",
             JoinedDate = DateOnly.FromDateTime(now),
             CreatedAt = now,
@@ -173,6 +191,82 @@ public static class AuthEndpoints
 
         await SignInAsync(httpContext, user);
         return Results.Ok(ToCustomerResponse(user, null));
+    }
+
+    private static async Task<IResult> AdminLoginAsync(
+        AdminLoginRequest? request,
+        HttpContext httpContext,
+        IAntiforgery antiforgery,
+        RentifyDbContext db,
+        IPasswordHasher<LegacyUser> passwordHasher,
+        CancellationToken cancellationToken)
+    {
+        var csrfError = await ValidateAntiforgeryAsync(httpContext, antiforgery);
+        if (csrfError is not null)
+        {
+            return csrfError;
+        }
+
+        var email = request?.Email?.Trim();
+        var password = request?.Password;
+        if (string.IsNullOrWhiteSpace(email) || password is null)
+        {
+            return Results.ValidationProblem(new Dictionary<string, string[]>
+            {
+                ["credentials"] = ["Email and password are required."]
+            });
+        }
+
+        var normalizedEmail = NormalizeEmail(email);
+        var credential = await db.CustomerCredentials
+            .SingleOrDefaultAsync(
+                item => item.NormalizedEmail == normalizedEmail,
+                cancellationToken);
+        var user = credential is null
+            ? null
+            : await db.Users.SingleOrDefaultAsync(item => item.Id == credential.UserId, cancellationToken);
+
+        if (credential is null
+            || user is null
+            || !string.Equals(user.Status, "active", StringComparison.OrdinalIgnoreCase)
+            || !string.Equals(user.Role, "admin", StringComparison.OrdinalIgnoreCase)
+            || passwordHasher.VerifyHashedPassword(user, credential.PasswordHash, password)
+                == PasswordVerificationResult.Failed)
+        {
+            return Results.Unauthorized();
+        }
+
+        if (passwordHasher.VerifyHashedPassword(user, credential.PasswordHash, password)
+            == PasswordVerificationResult.SuccessRehashNeeded)
+        {
+            var updatedHash = passwordHasher.HashPassword(user, password);
+            credential.PasswordHash = updatedHash;
+            user.PasswordHash = updatedHash;
+            await db.SaveChangesAsync(cancellationToken);
+        }
+
+        await SignInAsAdminAsync(httpContext, user);
+        return Results.Ok(new AdminLoginResponse(
+            "Signed in as admin.",
+            user.Id,
+            user.FullName,
+            user.Email));
+    }
+
+    private static async Task SignInAsAdminAsync(HttpContext httpContext, LegacyUser user)
+    {
+        var claims = new[]
+        {
+            new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
+            new Claim(ClaimTypes.Name, user.FullName),
+            new Claim(ClaimTypes.Email, user.Email),
+            new Claim(ClaimTypes.Role, "Admin")
+        };
+        var principal = new ClaimsPrincipal(new ClaimsIdentity(
+            claims,
+            CookieAuthenticationDefaults.AuthenticationScheme));
+
+        await httpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal);
     }
 
     private static async Task<IResult> GetCurrentUserAsync(
@@ -262,4 +356,8 @@ public static class AuthEndpoints
     private sealed record RegisterRequest(string? Name, string? Email, string? Password);
 
     private sealed record LoginRequest(string? Email, string? Password);
+
+    private sealed record AdminLoginRequest(string? Email, string? Password);
+
+    private sealed record AdminLoginResponse(string Message, int UserId, string Name, string Email);
 }

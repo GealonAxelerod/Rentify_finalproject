@@ -97,12 +97,6 @@ export default function AdminLogin() {
           </form>
         </section>
 
-        <div className="admin-demo-note" role="note">
-          <strong>Demo only.</strong> This login runs in your browser and is not
-          real security. Demo account: <code>admin@rentify.demo</code> /{' '}
-          <code>admin123</code>
-        </div>
-
         <div className="auth-footer">
           <Link to="/">← Back to Rentify</Link>
         </div>
