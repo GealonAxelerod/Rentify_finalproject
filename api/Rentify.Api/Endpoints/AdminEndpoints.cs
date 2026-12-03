@@ -10,6 +10,7 @@ public static class AdminEndpoints
 {
     public static IEndpointRouteBuilder MapAdminEndpoints(this IEndpointRouteBuilder endpoints)
     {
+        // ── Items ──────────────────────────────────────────────────────────
         var group = endpoints.MapGroup("/api/admin/items")
             .RequireAuthorization(policy => policy.RequireRole("Admin"));
 
@@ -37,6 +38,21 @@ public static class AdminEndpoints
             .WithSummary("Delete a listing")
             .Produces(StatusCodes.Status204NoContent)
             .Produces(StatusCodes.Status404NotFound);
+
+        // ── Bookings ───────────────────────────────────────────────────────
+        var bookingsGroup = endpoints.MapGroup("/api/admin/bookings")
+            .RequireAuthorization(policy => policy.RequireRole("Admin"))
+            .WithTags("Admin - Bookings");
+
+        bookingsGroup.MapGet("", GetAdminBookingsAsync)
+            .WithSummary("List all rental bookings (admin)")
+            .Produces<IReadOnlyList<AdminBookingResponse>>();
+
+        bookingsGroup.MapPatch("{id:int}/status", UpdateBookingStatusAsync)
+            .WithSummary("Update a booking status (approve / decline)")
+            .Produces<AdminBookingResponse>()
+            .Produces(StatusCodes.Status404NotFound)
+            .ProducesValidationProblem();
 
         return endpoints;
     }
@@ -268,4 +284,99 @@ public static class AdminEndpoints
         int? LocationId);
 
     #endregion
+
+    // ── Admin Bookings handlers ────────────────────────────────────────────
+
+    private static async Task<IResult> GetAdminBookingsAsync(RentifyDbContext db, CancellationToken ct)
+    {
+        var bookings = await db.RentalBookings.AsNoTracking()
+            .OrderByDescending(b => b.CreatedAt)
+            .ToListAsync(ct);
+
+        if (bookings.Count == 0) return Results.Ok(Array.Empty<AdminBookingResponse>());
+
+        var listingIds = bookings.Select(b => b.ListingId).Distinct().ToArray();
+        var renterIds  = bookings.Select(b => b.RenterId).Distinct().ToArray();
+
+        var listings = await db.Listings.AsNoTracking()
+            .Where(l => listingIds.Contains(l.Id))
+            .ToDictionaryAsync(l => l.Id, ct);
+
+        var renters = await db.Users.AsNoTracking()
+            .Where(u => renterIds.Contains(u.Id))
+            .ToDictionaryAsync(u => u.Id, ct);
+
+        var responses = bookings.Select(b =>
+        {
+            listings.TryGetValue(b.ListingId, out var listing);
+            renters.TryGetValue(b.RenterId, out var renter);
+            return new AdminBookingResponse(
+                b.Id,
+                renter?.FullName ?? "Unknown",
+                renter?.Email ?? "",
+                listing?.Title ?? "Unknown Item",
+                b.StartDate,
+                b.EndDate,
+                b.Status,
+                b.PaymentMethod,
+                b.Total,
+                b.CreatedAt);
+        }).ToArray();
+
+        return Results.Ok(responses);
+    }
+
+    private static async Task<IResult> UpdateBookingStatusAsync(
+        int id,
+        UpdateBookingStatusRequest? request,
+        HttpContext httpContext,
+        IAntiforgery antiforgery,
+        RentifyDbContext db,
+        CancellationToken ct)
+    {
+        var csrfError = await ValidateCsrf(httpContext, antiforgery);
+        if (csrfError is not null) return csrfError;
+
+        var allowed = new[] { "submitted", "under_review", "ready", "active", "completed", "cancelled" };
+        if (request?.Status is null || !allowed.Contains(request.Status))
+            return Results.ValidationProblem(new Dictionary<string, string[]>
+            {
+                ["status"] = [$"Status must be one of: {string.Join(", ", allowed)}"]
+            });
+
+        var booking = await db.RentalBookings.FindAsync([id], ct);
+        if (booking is null) return Results.NotFound();
+
+        booking.Status = request.Status;
+        await db.SaveChangesAsync(ct);
+
+        var listing = await db.Listings.AsNoTracking().FirstOrDefaultAsync(l => l.Id == booking.ListingId, ct);
+        var renter  = await db.Users.AsNoTracking().FirstOrDefaultAsync(u => u.Id == booking.RenterId, ct);
+
+        return Results.Ok(new AdminBookingResponse(
+            booking.Id,
+            renter?.FullName ?? "Unknown",
+            renter?.Email ?? "",
+            listing?.Title ?? "Unknown Item",
+            booking.StartDate,
+            booking.EndDate,
+            booking.Status,
+            booking.PaymentMethod,
+            booking.Total,
+            booking.CreatedAt));
+    }
+
+    private sealed record AdminBookingResponse(
+        int Id,
+        string RenterName,
+        string RenterEmail,
+        string ItemTitle,
+        DateOnly StartDate,
+        DateOnly EndDate,
+        string Status,
+        string PaymentMethod,
+        decimal Total,
+        DateTime CreatedAt);
+
+    private sealed record UpdateBookingStatusRequest(string? Status);
 }
