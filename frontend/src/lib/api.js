@@ -144,15 +144,12 @@ function resolveApiUrl(path) {
     : `${API_BASE_URL}${path.startsWith('/') ? path : `/${path}`}`
 }
 
-async function getAntiforgeryToken() {
-  const response = await fetch(`${API_BASE_URL}/api/auth/csrf`, {
-    credentials: 'include',
-  })
-  const data = await response.json().catch(() => ({}))
-  if (!response.ok || typeof data.token !== 'string' || !data.token) {
-    throw new Error(data.error || data.message || 'Unable to prepare a secure API request.')
-  }
-  return data.token
+function getStoredToken() {
+  return (
+    localStorage.getItem('rentify_access_token') ||
+    sessionStorage.getItem('rentify_access_token') ||
+    null
+  )
 }
 
 export async function apiFetch(url, options = {}) {
@@ -163,9 +160,12 @@ export async function apiFetch(url, options = {}) {
   if (options.body && !headers.has('Content-Type')) {
     headers.set('Content-Type', 'application/json')
   }
-  if (!['GET', 'HEAD', 'OPTIONS', 'TRACE'].includes(method)
-      && !headers.has('X-CSRF-TOKEN')) {
-    headers.set('X-CSRF-TOKEN', await getAntiforgeryToken())
+  // Inject JWT Bearer token for authenticated requests
+  if (!headers.has('Authorization')) {
+    const token = getStoredToken()
+    if (token) {
+      headers.set('Authorization', `Bearer ${token}`)
+    }
   }
 
   return fetch(resolveApiUrl(url), {

@@ -14,6 +14,8 @@ namespace demo_webapi_api.Models
         public string? Phone { get; set; }
         public string PasswordHash { get; set; } = string.Empty;
         public string? AvatarUrl { get; set; }
+        // Stored in DB as the 'role' column; Location does not exist in the DB schema.
+        public string Role { get; set; } = "User";
         public string? Location { get; set; }
         public string Status { get; set; } = "active";
         public DateOnly JoinedDate { get; set; }

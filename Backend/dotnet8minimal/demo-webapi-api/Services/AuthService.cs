@@ -117,6 +117,11 @@ public sealed class AuthService : IAuthService
 
     private async Task<string> GetRoleAsync(User user, CancellationToken cancellationToken)
     {
+        // The users table has a role column; use it directly.
+        // Also promote to Admin if the user appears in the admin_users table.
+        if (string.Equals(user.Role, "Admin", StringComparison.OrdinalIgnoreCase))
+            return "Admin";
+
         var isAdmin = await db.AdminUsers.AsNoTracking().AnyAsync(admin =>
             admin.Email != null
             && admin.Email.ToLower() == user.Email.ToLower()
