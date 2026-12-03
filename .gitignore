@@ -27,3 +27,9 @@ dist-ssr
 *.sw?
 data/
 !frontend/src/data/
+
+# .NET build artifacts (never commit these)
+**/bin/
+**/obj/
+*.user
+*.suo
