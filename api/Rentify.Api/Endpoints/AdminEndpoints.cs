@@ -39,6 +39,20 @@ public static class AdminEndpoints
             .Produces(StatusCodes.Status204NoContent)
             .Produces(StatusCodes.Status404NotFound);
 
+        // ── Customers ─────────────────────────────────────────────────────
+        var customersGroup = endpoints.MapGroup("/api/admin/customers")
+            .RequireAuthorization(policy => policy.RequireRole("Admin"))
+            .WithTags("Admin - Customers");
+
+        customersGroup.MapGet("", GetAdminCustomersAsync)
+            .WithSummary("List all registered customers (admin)")
+            .Produces<IReadOnlyList<AdminCustomerResponse>>();
+
+        customersGroup.MapPatch("{id:int}/status", UpdateCustomerStatusAsync)
+            .WithSummary("Activate or deactivate a customer account")
+            .Produces<AdminCustomerResponse>()
+            .Produces(StatusCodes.Status404NotFound);
+
         // ── Bookings ───────────────────────────────────────────────────────
         var bookingsGroup = endpoints.MapGroup("/api/admin/bookings")
             .RequireAuthorization(policy => policy.RequireRole("Admin"))
@@ -379,4 +393,65 @@ public static class AdminEndpoints
         DateTime CreatedAt);
 
     private sealed record UpdateBookingStatusRequest(string? Status);
+
+    // ── Admin Customers handlers ──────────────────────────────────────────
+
+    private static async Task<IResult> GetAdminCustomersAsync(RentifyDbContext db, CancellationToken ct)
+    {
+        var users = await db.Users.AsNoTracking()
+            .Where(u => u.Role == "user")
+            .OrderByDescending(u => u.CreatedAt)
+            .ToListAsync(ct);
+
+        var responses = users.Select(u => new AdminCustomerResponse(
+            u.Id,
+            u.FullName,
+            u.Email,
+            u.Phone,
+            u.Status,
+            u.JoinedDate.ToDateTime(TimeOnly.MinValue)
+        )).ToArray();
+
+        return Results.Ok(responses);
+    }
+
+    private static async Task<IResult> UpdateCustomerStatusAsync(
+        int id,
+        UpdateCustomerStatusRequest? request,
+        HttpContext httpContext,
+        IAntiforgery antiforgery,
+        RentifyDbContext db,
+        CancellationToken ct)
+    {
+        var csrfError = await ValidateCsrf(httpContext, antiforgery);
+        if (csrfError is not null) return csrfError;
+
+        var allowed = new[] { "active", "inactive" };
+        if (request?.Status is null || !allowed.Contains(request.Status))
+            return Results.ValidationProblem(new Dictionary<string, string[]>
+            {
+                ["status"] = ["Status must be 'active' or 'inactive'."]
+            });
+
+        var user = await db.Users.FindAsync([id], ct);
+        if (user is null) return Results.NotFound();
+
+        user.Status = request.Status;
+        user.UpdatedAt = DateTime.UtcNow;
+        await db.SaveChangesAsync(ct);
+
+        return Results.Ok(new AdminCustomerResponse(
+            user.Id, user.FullName, user.Email, user.Phone,
+            user.Status, user.JoinedDate.ToDateTime(TimeOnly.MinValue)));
+    }
+
+    private sealed record AdminCustomerResponse(
+        int Id,
+        string Name,
+        string Email,
+        string? Phone,
+        string Status,
+        DateTime JoinedDate);
+
+    private sealed record UpdateCustomerStatusRequest(string? Status);
 }

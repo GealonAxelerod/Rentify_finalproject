@@ -1,13 +1,65 @@
-import React from 'react';
+import { useState, useEffect, useCallback } from 'react'
+import { apiFetch } from '../../lib/api'
 
-const rows = [
-  ['BK001', 'Mika Santos', 'Camera', 'Nov 25, 2026', 'Confirmed'],
-  ['BK002', 'John Reyes', 'Bike', 'Nov 24, 2026', 'Completed'],
-  ['BK003', 'Aira Cruz', 'Tent', 'Nov 23, 2026', 'Pending'],
-  ['BK004', 'Mark Dela', 'Laptop', 'Nov 22, 2026', 'Cancelled']
-];
+function formatDate(dateStr) {
+  if (!dateStr) return ''
+  return new Date(dateStr).toLocaleDateString('en-PH', { month: 'short', day: 'numeric', year: 'numeric' })
+}
+
+function statusLabel(status) {
+  const map = {
+    submitted:    'Pending',
+    under_review: 'Under Review',
+    ready:        'Ready',
+    active:       'Confirmed',
+    completed:    'Completed',
+    cancelled:    'Cancelled',
+  }
+  return map[status] ?? status
+}
+
+function statusClass(status) {
+  const map = {
+    submitted:    'pending',
+    under_review: 'pending',
+    ready:        'approved',
+    active:       'confirmed',
+    completed:    'completed',
+    cancelled:    'cancelled',
+  }
+  return map[status] ?? status
+}
 
 export default function Bookings() {
+  const [bookings, setBookings] = useState([])
+  const [loading, setLoading]   = useState(true)
+  const [error, setError]       = useState('')
+  const [search, setSearch]     = useState('')
+
+  const fetchBookings = useCallback(async () => {
+    setLoading(true)
+    setError('')
+    try {
+      const res = await apiFetch('/api/admin/bookings')
+      if (!res.ok) throw new Error('Failed to load bookings')
+      setBookings(await res.json())
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setLoading(false)
+    }
+  }, [])
+
+  useEffect(() => { fetchBookings() }, [fetchBookings])
+
+  const filtered = bookings.filter(b => {
+    const q = search.toLowerCase()
+    return !q ||
+      b.renterName?.toLowerCase().includes(q) ||
+      b.itemTitle?.toLowerCase().includes(q) ||
+      String(b.id).includes(q)
+  })
+
   return (
     <section className="page">
       <div className="page-title">
@@ -19,43 +71,50 @@ export default function Bookings() {
 
       <div className="panel table-panel">
         <div className="toolbar">
-          <input placeholder="Search bookings..." />
+          <input
+            placeholder="Search bookings..."
+            value={search}
+            onChange={e => setSearch(e.target.value)}
+          />
         </div>
 
-        <table>
-          <thead>
-            <tr>
-              <th>Booking ID</th>
-              <th>Renter</th>
-              <th>Item</th>
-              <th>Date</th>
-              <th>Status</th>
-              <th>Action</th>
-            </tr>
-          </thead>
+        {error && <div className="auth-error" style={{ margin: '12px 20px' }}>{error}</div>}
 
-          <tbody>
-            {rows.map((r, i) => (
-              <tr key={i}>
-                {r.map((v, j) => (
-                  <td key={j}>
-                    {j === 4 ? (
-                      <span className={`status ${v.toLowerCase()}`}>
-                        {v}
-                      </span>
-                    ) : (
-                      v
-                    )}
-                  </td>
-                ))}
-                <td>
-                  <button className="textbtn">Details</button>
-                </td>
+        {loading ? (
+          <div style={{ padding: 24, color: 'var(--ink-3)', textAlign: 'center' }}>Loading bookings…</div>
+        ) : (
+          <table>
+            <thead>
+              <tr>
+                <th>Booking ID</th>
+                <th>Renter</th>
+                <th>Item</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Action</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {filtered.length === 0 ? (
+                <tr><td colSpan={6} style={{ textAlign: 'center', padding: 24, color: 'var(--ink-3)' }}>No bookings found.</td></tr>
+              ) : filtered.map(b => (
+                <tr key={b.id}>
+                  <td>BK{String(b.id).padStart(3, '0')}</td>
+                  <td>{b.renterName}</td>
+                  <td>{b.itemTitle}</td>
+                  <td>{formatDate(b.startDate)}</td>
+                  <td>
+                    <span className={`status ${statusClass(b.status)}`}>
+                      {statusLabel(b.status)}
+                    </span>
+                  </td>
+                  <td><button className="textbtn">Details</button></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
       </div>
     </section>
-  );
+  )
 }
