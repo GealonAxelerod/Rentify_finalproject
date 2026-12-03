@@ -192,7 +192,7 @@ public static class MarketplaceEndpoints
         if (userId is null) return Results.Unauthorized();
         var listing = new Listing
         {
-            OwnerUserId = userId,
+            OwnerId = userId,
             Title = request.Title.Trim(),
             Description = request.Description?.Trim(),
             Price = decimal.Round(request.Price, 2, MidpointRounding.AwayFromZero),
@@ -215,7 +215,7 @@ public static class MarketplaceEndpoints
         var userId = UserId(principal);
         var listing = await db.Listings.FirstOrDefaultAsync(candidate => candidate.Id == id, cancellationToken);
         if (listing is null) return Results.NotFound();
-        if (listing.OwnerUserId != userId && principal.FindFirst("role")?.Value != "Admin")
+        if (listing.OwnerId != userId && principal.FindFirst("role")?.Value != "Admin")
             return Results.Forbid();
 
         listing.Title = request.Title.Trim();
@@ -237,7 +237,7 @@ public static class MarketplaceEndpoints
         var userId = UserId(principal);
         var listing = await db.Listings.FirstOrDefaultAsync(candidate => candidate.Id == id, cancellationToken);
         if (listing is null) return Results.NotFound();
-        if (listing.OwnerUserId != userId && principal.FindFirst("role")?.Value != "Admin")
+        if (listing.OwnerId != userId && principal.FindFirst("role")?.Value != "Admin")
             return Results.Forbid();
         listing.IsActive = false;
         listing.UpdatedAt = DateTime.UtcNow;
