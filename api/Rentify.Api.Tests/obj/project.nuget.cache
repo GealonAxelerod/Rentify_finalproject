@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "Rt8IuT5+Klo=",
+  "dgSpecHash": "jZnUATUufjQ=",
   "success": true,
-  "projectFilePath": "C:\\Users\\Xander\\Rentify_finalproject\\api\\Rentify.Api.Tests\\Rentify.Api.Tests.csproj",
+  "projectFilePath": "C:\\Users\\Xander\\Rentify_finalproject\\Rentify_finalproject\\api\\Rentify.Api.Tests\\Rentify.Api.Tests.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Xander\\.nuget\\packages\\microsoft.aspnetcore.mvc.testing\\10.0.0\\microsoft.aspnetcore.mvc.testing.10.0.0.nupkg.sha512",
     "C:\\Users\\Xander\\.nuget\\packages\\microsoft.aspnetcore.testhost\\10.0.0\\microsoft.aspnetcore.testhost.10.0.0.nupkg.sha512",

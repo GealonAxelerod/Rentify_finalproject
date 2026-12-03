@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Xander\\Rentify_finalproject\\api\\Rentify.Api.Tests\\Rentify.Api.Tests.csproj": {}
+    "C:\\Users\\Xander\\Rentify_finalproject\\Rentify_finalproject\\api\\Rentify.Api.Tests\\Rentify.Api.Tests.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Xander\\Rentify_finalproject\\api\\Rentify.Api.Tests\\Rentify.Api.Tests.csproj": {
+    "C:\\Users\\Xander\\Rentify_finalproject\\Rentify_finalproject\\api\\Rentify.Api.Tests\\Rentify.Api.Tests.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Xander\\Rentify_finalproject\\api\\Rentify.Api.Tests\\Rentify.Api.Tests.csproj",
+        "projectUniqueName": "C:\\Users\\Xander\\Rentify_finalproject\\Rentify_finalproject\\api\\Rentify.Api.Tests\\Rentify.Api.Tests.csproj",
         "projectName": "Rentify.Api.Tests",
-        "projectPath": "C:\\Users\\Xander\\Rentify_finalproject\\api\\Rentify.Api.Tests\\Rentify.Api.Tests.csproj",
+        "projectPath": "C:\\Users\\Xander\\Rentify_finalproject\\Rentify_finalproject\\api\\Rentify.Api.Tests\\Rentify.Api.Tests.csproj",
         "packagesPath": "C:\\Users\\Xander\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Xander\\Rentify_finalproject\\api\\Rentify.Api.Tests\\obj\\",
+        "outputPath": "C:\\Users\\Xander\\Rentify_finalproject\\Rentify_finalproject\\api\\Rentify.Api.Tests\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Xander\\AppData\\Roaming\\NuGet\\NuGet.Config"

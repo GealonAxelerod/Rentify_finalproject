@@ -1371,11 +1371,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Xander\\Rentify_finalproject\\api\\scripts\\_seeder\\Seeder.csproj",
+      "projectUniqueName": "C:\\Users\\Xander\\Rentify_finalproject\\Rentify_finalproject\\api\\scripts\\_seeder\\Seeder.csproj",
       "projectName": "Seeder",
-      "projectPath": "C:\\Users\\Xander\\Rentify_finalproject\\api\\scripts\\_seeder\\Seeder.csproj",
+      "projectPath": "C:\\Users\\Xander\\Rentify_finalproject\\Rentify_finalproject\\api\\scripts\\_seeder\\Seeder.csproj",
       "packagesPath": "C:\\Users\\Xander\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Xander\\Rentify_finalproject\\api\\scripts\\_seeder\\obj\\",
+      "outputPath": "C:\\Users\\Xander\\Rentify_finalproject\\Rentify_finalproject\\api\\scripts\\_seeder\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\Xander\\AppData\\Roaming\\NuGet\\NuGet.Config"
