@@ -112,6 +112,21 @@ async function mockApiFetch(url, options = {}) {
     return jsonResponse({ user })
   }
 
+  if (requestUrl.pathname === '/api/auth/admin-login' && method === 'POST') {
+    const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : ''
+    if (!email) {
+      return jsonResponse({ error: 'Email is required' }, 400)
+    }
+    return jsonResponse({
+      Admin: {
+        id: Date.now(),
+        name: email.split('@')[0].replace(/[._-]+/g, ' '),
+        email,
+        role: 'admin',
+      }
+    })
+  }
+
   if (requestUrl.pathname === '/api/auth/forgot-password' && method === 'POST') {
     return jsonResponse({ message: 'Demo mode: no reset email was sent.' })
   }
