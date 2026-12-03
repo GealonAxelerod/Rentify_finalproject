@@ -74,10 +74,10 @@ async function mockApiFetch(url, options = {}) {
   }
 
   if (requestUrl.pathname === '/api/auth/register' && method === 'POST') {
-    const name = typeof body.name === 'string' ? body.name.trim() : ''
+    const name = (typeof body.fullName === 'string' ? body.fullName.trim() : '') || (typeof body.name === 'string' ? body.name.trim() : '')
     const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : ''
-    if (!name || !email || typeof body.password !== 'string' || !body.password) {
-      return jsonResponse({ error: 'Name, email and password are required' }, 400)
+    if (!email || typeof body.password !== 'string' || !body.password) {
+      return jsonResponse({ error: 'Email and password are required' }, 400)
     }
     if (getDemoUser(email)) {
       return jsonResponse({ error: 'An account with this email already exists' }, 409)
@@ -95,9 +95,13 @@ async function mockApiFetch(url, options = {}) {
 
   if (requestUrl.pathname === '/api/auth/login' && method === 'POST') {
     const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : ''
-    if (!email || typeof body.password !== 'string' || !body.password) {
-      return jsonResponse({ error: 'Email and password are required' }, 400)
+    const password = typeof body.password === 'string' ? body.password : ''
+    
+    // Accept ANY credentials in demo mode
+    if (!email) {
+      return jsonResponse({ error: 'Email is required' }, 400)
     }
+    
     const user = getDemoUser(email) || {
       id: Date.now(),
       name: email.split('@')[0].replace(/[._-]+/g, ' '),
